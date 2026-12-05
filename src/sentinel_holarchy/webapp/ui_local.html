@@ -2012,7 +2012,7 @@
       // File tag
       ctx.fillStyle = '#7dd3fc';
       ctx.font = '10px Consolas, monospace';
-      const shortFile = n.files[0].split('/').pop();
+      const shortFile = n.files[0].includes('.py') ? n.files[0].split('/').pop() : n.files[0];
       ctx.fillText(shortFile, n.x + 10, n.y + 51);
 
       // Live dynamic value pill
