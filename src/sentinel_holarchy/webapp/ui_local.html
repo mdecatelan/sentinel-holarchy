@@ -434,6 +434,14 @@
             <div class="c-sub">Comment 1 machine à 3 250 € finance toutes les suivantes</div>
           </div>
         </button>
+
+        <button class="chap-btn" onclick="goToChapter(6)" style="margin-top:6px; border:1px dashed #7c3aed; background:#f5f3ff;">
+          <div class="chap-num" style="background:#7c3aed; color:#fff;">&#9889;</div>
+          <div class="chap-meta">
+            <div class="c-title" style="color:#5b21b6;">Synoptique Dynamique Global</div>
+            <div class="c-sub">Graphe vivant : Entrées &rarr; Code Python &rarr; Sorties</div>
+          </div>
+        </button>
       </div>
     </div>
 
@@ -870,7 +878,96 @@
 
       <div class="chapter-footer">
         <button class="btn btn-secondary" onclick="goToChapter(4)">&larr; Chapitre 5</button>
-        <button class="btn" onclick="goToChapter(0)">Revenir au Chapitre 1 &#8634;</button>
+        <button class="btn" style="background:#7c3aed;" onclick="goToChapter(6)">Ouvrir le Synoptique Dynamique Global &#9889; &rarr;</button>
+      </div>
+    </article>
+
+    <!-- ========================================================================= -->
+    <!-- VUE 7 : SYNOPTIQUE DYNAMIQUE GLOBAL (ENTRÉES -> CODE PYTHON -> SORTIES)   -->
+    <!-- ========================================================================= -->
+    <article class="chapter-pane" id="chap-6">
+      <span class="eyebrow" style="background:#f5f3ff; color:#6d28d9; border-color:#ddd6fe;">Vue Systémique Temps Réel &bull; Rayons-X du Jumeau Numérique</span>
+      <h2 class="lesson-title">Architecture Vivante : des Intrants Physiques aux Fichiers Python et aux Sorties</h2>
+      <p class="lesson-lead" style="margin-bottom:16px;">
+        Voici <strong>l'intégralité de votre Jumeau Numérique sur un seul plan animé</strong>. Les billes lumineuses montrent où circulent la matière et l'information à chaque heure du cycle. <strong>Cliquez sur n'importe lequel des 14 blocs</strong> pour inspecter ses variables d'entrée, son code Python exact et ses sorties en temps réel !
+      </p>
+
+      <div class="lab-box" style="padding:18px 20px;">
+        <!-- Top Interactive Controls -->
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid var(--border);">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label style="font-size:0.8rem; font-weight:700;">Programme :
+              <select id="syn-prog" onchange="loadSynopticSim()" style="margin-left:4px; padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-weight:700; font-size:0.8rem;">
+                <option value="PROG_1_PHBV_COSMETIC_PIEZO">1. Poudre Cosmétique PHBV</option>
+                <option value="PROG_2_CHIRAL_R3HB_MONOMER">2. Briques Pharma (R)-3HB</option>
+                <option value="PROG_3_CAPROIC_C6_OIL">3. Huile Sans Palme C6/C8</option>
+                <option value="PROG_4_RHAMNOLIPIDS_COFFEE">4. Savon au Marc de Café</option>
+              </select>
+            </label>
+
+            <label style="font-size:0.8rem; font-weight:700; display:flex; align-items:center; gap:6px;">
+              Seau : <input type="range" id="syn-waste" min="1.5" max="10.0" step="0.5" value="5.0" oninput="loadSynopticSim()" style="width:90px;" />
+              <span id="syn-waste-lbl" style="color:var(--blue); min-width:44px;">5,0 kg</span>
+            </label>
+          </div>
+
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn" style="padding:7px 14px; font-size:0.8rem;" id="syn-play-btn" onclick="toggleSynPlay()">&#9654; Animer 0h &rarr; 73h</button>
+            <button class="btn btn-secondary" style="padding:7px 12px; font-size:0.8rem; border-color:#f59e0b; color:#b45309;" id="syn-alert-btn" onclick="toggleSynAcidAlert()">&#9889; Simuler Alerte Acide (Boucle Auto)</button>
+          </div>
+        </div>
+
+        <!-- Time Scrubber -->
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+          <span style="font-size:0.78rem; font-weight:800; color:var(--ink-body); white-space:nowrap;" id="syn-time-lbl">Instant : 18,0 h / 73 h (Étape 2 : Digestion sans air)</span>
+          <input type="range" id="syn-time" min="0" max="146" value="36" oninput="onSynTimeChange()" style="flex:1;" />
+        </div>
+
+        <!-- Full Dynamic Block Diagram Canvas -->
+        <div style="overflow-x:auto;">
+          <canvas id="canvas-synoptic" width="940" height="500" style="width:100%; min-width:820px; height:auto; background:#0b1120; border-radius:12px; display:block; cursor:pointer; border:1px solid #1e293b;"></canvas>
+        </div>
+
+        <!-- X-Ray Live Block Inspector -->
+        <div style="margin-top:16px; background:#0f172a; color:#f1f5f9; border-radius:12px; padding:18px 20px; border:1px solid #334155;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #1e293b;">
+            <div>
+              <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#38bdf8;" id="insp-cat">BLOC SÉLECTIONNÉ (CLIQUEZ SUR UN AUTRE BLOC DU SCHÉMA POUR L'INSPECTER)</span>
+              <h3 style="font-size:1.08rem; font-weight:800; color:#ffffff; margin-top:2px;" id="insp-title">--</h3>
+            </div>
+            <div id="insp-files"></div>
+          </div>
+
+          <div class="three-col">
+            <div style="background:#1e293b; border-radius:10px; padding:12px 14px; border-left:3px solid #38bdf8;">
+              <div style="font-size:0.72rem; font-weight:800; color:#7dd3fc; text-transform:uppercase; margin-bottom:6px;">1. Ce qui ENTRE dans ce bloc (à t)</div>
+              <div style="font-size:0.83rem; color:#e2e8f0; line-height:1.55;" id="insp-in">--</div>
+            </div>
+
+            <div style="background:#1e293b; border-radius:10px; padding:12px 14px; border-left:3px solid #a855f7;">
+              <div style="font-size:0.72rem; font-weight:800; color:#d8b4fe; text-transform:uppercase; margin-bottom:6px;">2. Règle / Calcul exécuté par Python</div>
+              <div style="font-size:0.83rem; color:#e2e8f0; line-height:1.55;" id="insp-logic">--</div>
+            </div>
+
+            <div style="background:#1e293b; border-radius:10px; padding:12px 14px; border-left:3px solid #10b981;">
+              <div style="font-size:0.72rem; font-weight:800; color:#6ee7b7; text-transform:uppercase; margin-bottom:6px;">3. Ce qui SORT de ce bloc (à t)</div>
+              <div style="font-size:0.83rem; color:#e2e8f0; line-height:1.55;" id="insp-out">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout aha">
+        <div class="callout-title">Pourquoi ce synoptique à blocs vous servira concrètement en Mars 2027 ?</div>
+        <p>
+          1. <strong>Compréhension causale immédiate</strong> : vous voyez comment chaque fichier Python dépend des autres.<br/>
+          2. <strong>Diagnostic de panne en 2 secondes (Mode SCADA)</strong> : quand votre vrai tambour sera branché en USB/Wi-Fi, si une sonde dérive ou si l'acidité monte trop vite (testez le bouton <em>« Simuler Alerte Acide »</em> ci-dessus !), vous voyez immédiatement la boucle de sécurité orange renvoyer un ordre correctif au tambour.
+        </p>
+      </div>
+
+      <div class="chapter-footer">
+        <button class="btn btn-secondary" onclick="goToChapter(5)">&larr; Retour au Chapitre 6</button>
+        <button class="btn btn-secondary" onclick="goToChapter(0)">Lire le Cours depuis le Chapitre 1</button>
       </div>
     </article>
 
@@ -982,9 +1079,9 @@
       if (visitedChapters.has(i)) btn.classList.add('visited');
     });
 
-    const pct = (visitedChapters.size / 6) * 100;
+    const pct = Math.min(100, (visitedChapters.size / 7) * 100);
     document.getElementById('prog-fill').style.width = `${pct}%`;
-    document.getElementById('prog-text').textContent = `${visitedChapters.size} / 6 chapitres explorés`;
+    document.getElementById('prog-text').textContent = `${visitedChapters.size} / 7 vues explorées`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (idx === 1) runSaltExperiment();
@@ -995,6 +1092,7 @@
     }
     if (idx === 4 && !c5LatestCoA) c5RunLaser();
     if (idx === 5) c6RunScale();
+    if (idx === 6) initSynopticOnce();
   }
 
   // ==================== CHAP 1: HOLONS ====================
@@ -1475,8 +1573,465 @@
     );
   }
 
+  // ==================== VUE 7: DYNAMIC 14-BLOCK SYNOPTIC ENGINE ====================
+  let synSim = null;
+  let synSelectedNodeId = 'PY_KINETICS';
+  let synHoveredNodeId = null;
+  let synAnimFrame = null;
+  let synPlayTimer = null;
+  let synAcidAlert = false;
+  let synInitialized = false;
+
+  const SYN_NODES = [
+    // Col 1: Physical Inputs (Amber)
+    {
+      id: 'IN_WASTE', col: 'INTRANTS', title: 'Seau Biodéchets', x: 14, y: 46, w: 152, h: 78, color: '#f59e0b',
+      files: ['Règle Compost 1/3 - 2/3'],
+      live: (s) => `${s.feedstock.waste_kg} kg (C/N ${s.feedstock.cn_ratio})`,
+      inspect: (s) => ({
+        inTxt: `Déchets bruts jetés : <strong>${s.feedstock.waste_kg} kg</strong><br/>Matière sèche : <strong>${s.feedstock.dry_matter_pct} %</strong>`,
+        logicTxt: `Aucune analyse labo requise : le mélange visuel (~1/3 pain/féculents + ~2/3 épluchures/café) garantit un rapport Carbone/Azote optimal.`,
+        outTxt: `Glucides : <strong>${s.feedstock.carbohydrates_g_l} g/L</strong><br/>Azote : <strong>${s.feedstock.nitrogen_g_l} g/L</strong><br/>Fibres : <strong>${s.feedstock.grade_c_wet_cake_kg} kg</strong>`
+      })
+    },
+    {
+      id: 'IN_WATER', col: 'INTRANTS', title: 'Eau & Sel Initial', x: 14, y: 144, w: 152, h: 78, color: '#0ea5e9',
+      files: ['Vanne Eau + Tare EC0'],
+      live: (s) => `+${s.feedstock.auto_water_injected_l} L | EC0=${s.events.ec0_locked_ms_cm}`,
+      inspect: (s) => ({
+        inTxt: `Poids pesé HX711 : <strong>${s.feedstock.waste_kg} kg</strong><br/>Sel de cuisine inconnu dans le seau`,
+        logicTxt: `Injection automatique d'eau à <code>1,5 × masse déchets</code>, puis mesure de la conductivité saline de départ <code>EC0</code> à t = 30 min.`,
+        outTxt: `Volume liquide total : <strong>${s.feedstock.effective_volume_l} L</strong><br/>Tare EC0 verrouillée : <strong>${s.events.ec0_locked_ms_cm} mS/cm</strong>`
+      })
+    },
+    {
+      id: 'IN_SHELLS', col: 'INTRANTS', title: 'Coquilles CaCO3', x: 14, y: 242, w: 152, h: 78, color: '#eab308',
+      files: ['Panier Passif 250 g'],
+      live: (s) => `-${s.cartridge_status.dissolved_this_batch_g} g fondus`,
+      inspect: (s, pt) => ({
+        inTxt: `Réserve initiale : <strong>250 g</strong> de coquilles d'œufs/huîtres<br/>pH actuel du bain : <strong>${pt.ph}</strong>`,
+        logicTxt: `Loi chimique passive (Ksp = 3,3×10⁻⁹) : <code>2 R-COOH + CaCO3 → Ca²⁺ + 2 R-COO⁻ + CO2</code>. Ne fond que si pH &lt; 5,8 !`,
+        outTxt: `Coquilles restantes : <strong>${s.cartridge_status.remaining_cartridge_g} g</strong><br/>Calcium libéré dans l'engrais B`
+      })
+    },
+    {
+      id: 'IN_PROG', col: 'CONSIGNE', title: 'Bouton Programme', x: 14, y: 340, w: 152, h: 78, color: '#8b5cf6',
+      files: ['Sélecteur 1..4'],
+      live: (s) => `${s.program.code} (${s.trajectory[s.trajectory.length - 1].t}h)`,
+      inspect: (s) => ({
+        inTxt: `Choix opérateur : <strong>${s.program.code}</strong>`,
+        logicTxt: `${s.program.process_summary_fr}`,
+        outTxt: `Cible commerciale : <strong>${s.products.grade_a_label}</strong>`
+      })
+    },
+
+    // Col 2: Hardware ESP32 & Tambour (Cyan/Blue)
+    {
+      id: 'HW_SENSORS', col: 'MATÉRIEL ESP32', title: 'Sondes Physiques', x: 202, y: 88, w: 158, h: 112, color: '#0284c7',
+      files: ['telemetry.py', 'ESP32 HTTP POST'],
+      live: (s, pt) => `EC ${pt.ec_ms} | DO ${pt.do_mg_l}`,
+      inspect: (s, pt) => ({
+        inTxt: `Bain réel dans le tambour à <strong>t = ${pt.t} h</strong>`,
+        logicTxt: `Lecture toutes les secondes par le microcontrôleur ESP32 et envoi JSON vers <code>POST /api/telemetry/ingest</code>.`,
+        outTxt: `pH = <strong>${pt.ph}</strong> | EC brute = <strong>${pt.ec_ms} mS/cm</strong><br/>DO = <strong>${pt.do_mg_l} mg/L</strong> | CO2 = <strong>${pt.co2_ml_min} mL/min</strong>`
+      })
+    },
+    {
+      id: 'HW_DRUM', col: 'ACTIONNEURS', title: 'Tambour Inox 60 L', x: 202, y: 248, w: 158, h: 122, color: '#0369a1',
+      files: ['pid_controller.py', 'Relais SSR'],
+      live: (s, pt, al) => al ? `ALERTE: Eau +26% !` : `${pt.rpm} tr/m | ${pt.temp_c}°C`,
+      inspect: (s, pt, al) => ({
+        inTxt: al
+          ? `<strong style="color:#fbbf24;">Ordre d'urgence reçu de nmpc_autopilot.py : Dilution +26 % d'eau + T° 24 °C !</strong>`
+          : `Consigne étape : <strong>${pt.fsm_state}</strong>`,
+        logicTxt: `Pilote le moteur (8 tr/min brassage, 650 tr/min essorage), le bulleur d'air et la résistance 2000 W via relais SSR.`,
+        outTxt: `Vitesse = <strong>${pt.rpm} tr/min</strong> (${pt.rcf_g} G)<br/>Température = <strong>${pt.temp_c} °C</strong> | Bulleur = <strong>${pt.aerated ? 'ACTIF' : 'COUPÉ'}</strong>`
+      })
+    },
+
+    // Col 3: Core Python Modules (Emerald / Violet / Slate)
+    {
+      id: 'PY_DOSING', col: 'CODE PYTHON', title: 'auto_dosing.py', x: 398, y: 36, w: 192, h: 86, color: '#10b981',
+      files: ['holon1_hardware/auto_dosing.py'],
+      live: (s, pt) => `ΔEC = +${pt.delta_ec_ms} mS/cm`,
+      inspect: (s, pt) => ({
+        inTxt: `EC brute = <strong>${pt.ec_ms} mS/cm</strong><br/>Tare sel EC0 = <strong>${pt.ec0_ms} mS/cm</strong> | CO2 = <strong>${pt.co2_ml_min} mL/min</strong>`,
+        logicTxt: `Calcule <code>ΔEC(t) = EC(t) - EC0</code> (100 % insensible au sel NaCl) et détecte le plateau d'acides ainsi que le bond d'oxygène <code>DO Spike</code>.`,
+        outTxt: `AGV mesurés = <strong>${pt.stoich_vfa_g_l} g/L</strong><br/>Plateau ΔEC : <strong>${pt.delta_ec_plateau ? 'OUI' : 'En cours'}</strong> | DO Spike : <strong>${pt.do_spike ? 'OUI' : 'Non'}</strong>`
+      })
+    },
+    {
+      id: 'PY_KINETICS', col: 'CODE PYTHON', title: 'kinetics.py & multi_mol', x: 398, y: 140, w: 192, h: 94, color: '#10b981',
+      files: ['holon0_microbial/kinetics.py', 'multi_molecules.py'],
+      live: (s, pt) => `AGV ${pt.vfa} → Cible ${pt.target_mol_g_l} g/L`,
+      inspect: (s, pt) => ({
+        inTxt: `Sucres = <strong>${pt.carb} g/L</strong> | Oxygène = <strong>${pt.do_mg_l} mg/L</strong><br/>Constantes : μ_max = ${s.parameters_used.mu_max_acid} h⁻¹`,
+        logicTxt: `Intégrateur numérique Runge-Kutta d'ordre 4 (RK4) résolvant la croissance bactérienne, l'inhibition acide et la synthèse des 4 molécules.`,
+        outTxt: `AGV = <strong>${pt.vfa} g/L</strong> (Impairs 3HV : ${s.vfa_spectrum.odd_chain_pct} %)<br/>Molécule Grade A dans cuve = <strong>${pt.target_mol_g_l} g/L</strong>`
+      })
+    },
+    {
+      id: 'PY_NMPC', col: 'CODE PYTHON (IA)', title: 'nmpc_autopilot.py', x: 398, y: 252, w: 192, h: 88, color: '#f59e0b',
+      files: ['soft_sensor.py', 'nmpc_autopilot.py'],
+      live: (s, pt, al) => al ? `CORRECTION ACTIVE !` : `EKF=${pt.ekf_vfa} g/L | R.A.S`,
+      inspect: (s, pt, al) => ({
+        inTxt: `pH = <strong>${pt.ph}</strong> | ORP = <strong>${pt.orp_mv} mV</strong> | DO = <strong>${pt.do_mg_l} mg/L</strong>`,
+        logicTxt: `Filtre de Kalman Étendu (EKF) + Prédicteur glissant à 6 heures dans le futur : vérifie à chaque pas qu'aucun crash pH &lt; 4,4 ou colmatage n'approche.`,
+        outTxt: al
+          ? `<strong style="color:#fbbf24;">Boucle de rétroaction activée → ouverture vanne eau (+26 %) vers Tambour 60 L !</strong>`
+          : `État sain confirmé sur horizon +6h (Estimation EKF AGV = <strong>${pt.ekf_vfa} g/L</strong>)`
+      })
+    },
+    {
+      id: 'PY_EXTRACT', col: 'CODE PYTHON', title: 'openraman & digital_twin', x: 398, y: 358, w: 192, h: 106, color: '#38bdf8',
+      files: ['thermodynamics_flux.py', 'openraman.py', 'digital_twin.py'],
+      live: (s) => `Carbone ${s.carbon_balance.mass_balance_closure_pct}% | SQLite`,
+      inspect: (s) => ({
+        inTxt: `Récolte brute + Spectre laser 532 nm + Base <code>clamart_digital_twin.db</code>`,
+        logicTxt: `1) Vérifie 100,0 % de conservation du carbone.<br/>2) Déconvolue les pics Raman 1724/1740 cm⁻¹.<br/>3) Auto-calibre le modèle (Nelder-Mead) et signe en SHA-256.`,
+        outTxt: `Pureté = <strong>${s.products.grade_a_purity_pct} %</strong> | Carbone bouclé = <strong>${s.carbon_balance.mass_balance_closure_pct} %</strong><br/>Lot archivé : <code>${s.batch_id}</code>`
+      })
+    },
+
+    // Col 4: Certified Outputs (Emerald)
+    {
+      id: 'OUT_A', col: 'SORTIE NOBLE', title: 'Produit A Purifié', x: 628, y: 52, w: 146, h: 94, color: '#059669',
+      files: ['downstream_extraction.py'],
+      live: (s) => `${s.products.grade_a_mass_g} g (+${s.products.grade_a_value_eur} €)`,
+      inspect: (s) => ({
+        inTxt: `Lavage aux cristaux de soude Na2CO3 à 70–80 °C (0,0 mL solvant chloré)`,
+        logicTxt: `Séparation centrifuge et séchage doux préservant la masse molaire (${s.products.grade_a_mw_kda} kDa).`,
+        outTxt: `<strong>${s.products.grade_a_mass_g} g</strong> de ${s.products.grade_a_label}<br/>Valeur marchande : <strong>${s.products.grade_a_value_eur} €</strong>`
+      })
+    },
+    {
+      id: 'OUT_BC', col: 'SORTIES B & C', title: 'Engrais B & Pleurotes C', x: 628, y: 170, w: 146, h: 94, color: '#16a34a',
+      files: ['ecocert_validator.py'],
+      live: (s) => `${s.products.grade_b_biostimulant_l} L + ${s.products.grade_c_substrate_kg} kg`,
+      inspect: (s) => ({
+        inTxt: `Gâteau fibreux essoré à 36h + Surnageant peptidique calcique à 73h`,
+        logicTxt: `Contrôle automatique de conformité Agriculture Biologique (UE 2018/848 &amp; NF U 42-001).`,
+        outTxt: `Grade B : <strong>${s.products.grade_b_biostimulant_l} L</strong> | Grade C : <strong>${s.products.grade_c_substrate_kg} kg</strong><br/>Revenu co-produits : <strong>+${s.products.secondary_co_products_eur} €</strong>`
+      })
+    },
+    {
+      id: 'OUT_DPP', col: 'PREUVE CLIENT', title: 'Passeport Laser UE', x: 628, y: 288, w: 146, h: 94, color: '#0d9488',
+      files: ['knowledge_ledger.py', 'impact_metrics.py'],
+      live: (s) => `-${s.lca.total_co2_eq_avoided_kg} kg CO2e`,
+      inspect: (s) => ({
+        inTxt: `Spectre OpenRAMAN + Bilan énergétique (${s.economics.energy_kwh} kWh)`,
+        logicTxt: `Génère le Passeport Numérique Européen (ESPR 2024/1781) scellé par empreinte cryptographique SHA-256.`,
+        outTxt: `CO2 évité (ISO-14040) : <strong>${s.lca.total_co2_eq_avoided_kg} kg CO2e</strong><br/>Garantie 0 % microplastique pétrochimique`
+      })
+    },
+
+    // Col 5: City-Scale Bioeconomy (Violet)
+    {
+      id: 'CITY_NET', col: 'ÉCHELLE VILLE', title: 'bioeconomy_os.py', x: 804, y: 152, w: 122, h: 132, color: '#7c3aed',
+      files: ['holon4_territory/bioeconomy_os.py'],
+      live: (s) => `+${s.economics.net_margin_batch_eur} € / cycle`,
+      inspect: (s) => ({
+        inTxt: `Marge nette de ce cycle : <strong>+${s.economics.net_margin_batch_eur} €</strong> (OpEx déduit : ${s.economics.opex_batch_eur} €)`,
+        logicTxt: `Réinvestit 65 % des gains nets dans de nouveaux tambours à 1 100 € et répartit les commandes B2B sur les 6 quartiers de Clamart.`,
+        outTxt: `1 tambour = <strong>+${s.economics.annual_net_cashflow_1drum_eur} €/an</strong><br/>À 36 mois (autofinancé) : <strong>48 machines &amp; +374 k€/an</strong>`
+      })
+    }
+  ];
+
+  const SYN_EDGES = [
+    { from: 'IN_WASTE', to: 'HW_SENSORS', active: (t) => t <= 36.5, col: '#f59e0b' },
+    { from: 'IN_WASTE', to: 'HW_DRUM', active: (t) => t <= 5.0, col: '#f59e0b' },
+    { from: 'IN_WATER', to: 'HW_SENSORS', active: (t) => t <= 36.5, col: '#38bdf8' },
+    { from: 'IN_WATER', to: 'HW_DRUM', active: (t) => t <= 3.0, col: '#38bdf8' },
+    { from: 'IN_SHELLS', to: 'HW_DRUM', active: (t) => t >= 2.0 && t <= 36.5, col: '#eab308' },
+    { from: 'IN_PROG', to: 'PY_KINETICS', active: () => true, col: '#a855f7' },
+
+    { from: 'HW_SENSORS', to: 'PY_DOSING', active: () => true, col: '#38bdf8' },
+    { from: 'HW_SENSORS', to: 'PY_KINETICS', active: () => true, col: '#38bdf8' },
+    { from: 'HW_SENSORS', to: 'PY_NMPC', active: () => true, col: '#38bdf8' },
+    { from: 'HW_DRUM', to: 'PY_KINETICS', active: () => true, col: '#0ea5e9' },
+
+    { from: 'PY_DOSING', to: 'PY_KINETICS', active: () => true, col: '#10b981' },
+    { from: 'PY_KINETICS', to: 'PY_EXTRACT', active: (t) => t >= 36.0, col: '#10b981' },
+
+    // Feedback Loop from Python NMPC Autopilot back to Hardware Drum!
+    { from: 'PY_NMPC', to: 'HW_DRUM', feedback: true, active: (t, al) => al || t >= 2.0, col: '#f59e0b' },
+
+    { from: 'PY_KINETICS', to: 'OUT_A', active: (t) => t >= 45.0, col: '#10b981' },
+    { from: 'PY_KINETICS', to: 'OUT_BC', active: (t) => t >= 35.5, col: '#22c55e' },
+    { from: 'PY_EXTRACT', to: 'OUT_A', active: (t) => t >= 70.0, col: '#38bdf8' },
+    { from: 'PY_EXTRACT', to: 'OUT_DPP', active: (t) => t >= 68.0, col: '#38bdf8' },
+
+    { from: 'OUT_A', to: 'CITY_NET', active: (t) => t >= 68.0, col: '#a855f7' },
+    { from: 'OUT_BC', to: 'CITY_NET', active: (t) => t >= 36.0, col: '#a855f7' },
+    { from: 'OUT_DPP', to: 'CITY_NET', active: (t) => t >= 70.0, col: '#a855f7' }
+  ];
+
+  function initSynopticOnce() {
+    if (!synInitialized) {
+      synInitialized = true;
+      const cv = document.getElementById('canvas-synoptic');
+      cv.addEventListener('click', (e) => {
+        const rect = cv.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) * (cv.width / rect.width);
+        const my = (e.clientY - rect.top) * (cv.height / rect.height);
+        const hit = SYN_NODES.find(n => mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h);
+        if (hit) {
+          synSelectedNodeId = hit.id;
+          updateSynInspector();
+        }
+      });
+      cv.addEventListener('mousemove', (e) => {
+        const rect = cv.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) * (cv.width / rect.width);
+        const my = (e.clientY - rect.top) * (cv.height / rect.height);
+        const hit = SYN_NODES.find(n => mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h);
+        synHoveredNodeId = hit ? hit.id : null;
+      });
+      loadSynopticSim();
+    }
+    if (!synAnimFrame) {
+      const loop = () => {
+        if (document.getElementById('chap-6').classList.contains('active')) {
+          drawSynopticCanvas();
+          synAnimFrame = requestAnimationFrame(loop);
+        } else {
+          synAnimFrame = null;
+        }
+      };
+      synAnimFrame = requestAnimationFrame(loop);
+    }
+  }
+
+  async function loadSynopticSim() {
+    const prog = document.getElementById('syn-prog').value;
+    const w = parseFloat(document.getElementById('syn-waste').value);
+    document.getElementById('syn-waste-lbl').textContent = w.toFixed(1).replace('.', ',') + ' kg';
+
+    const res = await fetch('/api/twin/simulate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ program_id: prog, hx711_waste_kg: w, brown_starch_ratio: 0.33, coffee_grounds_fraction: 0.30 })
+    });
+    synSim = await res.json();
+    document.getElementById('syn-time').max = synSim.trajectory.length - 1;
+    onSynTimeChange();
+  }
+
+  function onSynTimeChange() {
+    if (!synSim) return;
+    const idx = parseInt(document.getElementById('syn-time').value);
+    const pt = synSim.trajectory[Math.min(idx, synSim.trajectory.length - 1)];
+    const stepNames = ['Étape 1 : Dépôt & Tare Eau', 'Étape 2 : Digestion sans air', 'Étape 3 : Essorage 650 tr/min', 'Étape 4 : Gavage avec bulles d’air', 'Étape 5 : Lavage soude & Scan Laser'];
+    const sIdx = pt.t < 2 ? 0 : (pt.t < 36 ? 1 : (pt.t < 37 ? 2 : (pt.t < 72 ? 3 : 4)));
+    document.getElementById('syn-time-lbl').textContent =
+      `Instant : ${pt.t.toFixed(1).replace('.', ',')} h / ${synSim.trajectory[synSim.trajectory.length - 1].t} h (${stepNames[sIdx]})`;
+    updateSynInspector();
+  }
+
+  function toggleSynPlay() {
+    const btn = document.getElementById('syn-play-btn');
+    if (synPlayTimer) {
+      clearInterval(synPlayTimer); synPlayTimer = null;
+      btn.innerHTML = '&#9654; Animer 0h &rarr; 73h';
+      return;
+    }
+    btn.innerHTML = '&#9208; Pause';
+    const sl = document.getElementById('syn-time');
+    if (parseInt(sl.value) >= parseInt(sl.max)) sl.value = 0;
+    synPlayTimer = setInterval(() => {
+      let v = parseInt(sl.value) + 1;
+      if (v >= parseInt(sl.max)) {
+        sl.value = sl.max; onSynTimeChange();
+        clearInterval(synPlayTimer); synPlayTimer = null;
+        btn.innerHTML = '&#9654; Rejouer 0h &rarr; 73h';
+        return;
+      }
+      sl.value = v; onSynTimeChange();
+    }, 65);
+  }
+
+  function toggleSynAcidAlert() {
+    synAcidAlert = !synAcidAlert;
+    const btn = document.getElementById('syn-alert-btn');
+    if (synAcidAlert) {
+      btn.style.background = '#fef3c7';
+      btn.textContent = '⚡ Alerte Acide Active (Cliquez pour arrêter)';
+      synSelectedNodeId = 'PY_NMPC';
+    } else {
+      btn.style.background = '';
+      btn.textContent = '⚡ Simuler Alerte Acide (Boucle Auto)';
+    }
+    updateSynInspector();
+  }
+
+  function updateSynInspector() {
+    if (!synSim) return;
+    const idx = parseInt(document.getElementById('syn-time').value);
+    const pt = synSim.trajectory[Math.min(idx, synSim.trajectory.length - 1)];
+    const node = SYN_NODES.find(n => n.id === synSelectedNodeId) || SYN_NODES[7];
+    const info = node.inspect(synSim, pt, synAcidAlert);
+
+    document.getElementById('insp-cat').textContent = `${node.col} — BLOC INSPECTÉ EN DIRECT (À T = ${pt.t} H)`;
+    document.getElementById('insp-title').textContent = node.title;
+    document.getElementById('insp-files').innerHTML = node.files.map(f => `<span class="file-pill">${f}</span>`).join('');
+    document.getElementById('insp-in').innerHTML = info.inTxt;
+    document.getElementById('insp-logic').innerHTML = info.logicTxt;
+    document.getElementById('insp-out').innerHTML = info.outTxt;
+  }
+
+  function bezierPt(p0, p1, p2, p3, u) {
+    const m = 1 - u;
+    return {
+      x: m*m*m*p0.x + 3*m*m*u*p1.x + 3*m*u*u*p2.x + u*u*u*p3.x,
+      y: m*m*m*p0.y + 3*m*m*u*p1.y + 3*m*u*u*p2.y + u*u*u*p3.y
+    };
+  }
+
+  function drawSynopticCanvas() {
+    if (!synSim) return;
+    const cv = document.getElementById('canvas-synoptic');
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const idx = parseInt(document.getElementById('syn-time').value);
+    const pt = synSim.trajectory[Math.min(idx, synSim.trajectory.length - 1)];
+    const nowSec = performance.now() / 1000.0;
+
+    // Column Header Titles
+    const headers = [
+      { x: 90, t: '1. INTRANTS RÉELS' },
+      { x: 281, t: '2. TAMBOUR & SONDES' },
+      { x: 494, t: '3. MODULES PYTHON (.PY)' },
+      { x: 701, t: '4. SORTIES CERTIFIÉES' },
+      { x: 865, t: '5. VILLE' }
+    ];
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 10px Inter, Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    headers.forEach(h => ctx.fillText(h.t, h.x, 20));
+    ctx.textAlign = 'left';
+
+    const nodeMap = {};
+    SYN_NODES.forEach(n => { nodeMap[n.id] = n; });
+
+    // 1. Draw Edges + Flowing Particles
+    SYN_EDGES.forEach((e, eIdx) => {
+      const n1 = nodeMap[e.from], n2 = nodeMap[e.to];
+      const isAct = e.active(pt.t, synAcidAlert);
+      const isRelated = (synSelectedNodeId === e.from || synSelectedNodeId === e.to);
+
+      let p0, p1, p2, p3;
+      if (e.feedback) {
+        // Feedback loop curving cleanly underneath from PY_NMPC bottom to HW_DRUM bottom
+        p0 = { x: n1.x + 40, y: n1.y + n1.h };
+        p3 = { x: n2.x + n2.w / 2, y: n2.y + n2.h };
+        p1 = { x: p0.x - 20, y: 478 };
+        p2 = { x: p3.x + 10, y: 478 };
+      } else {
+        p0 = { x: n1.x + n1.w, y: n1.y + n1.h / 2 };
+        p3 = { x: n2.x, y: n2.y + n2.h / 2 };
+        const dx = Math.max(24, (p3.x - p0.x) * 0.52);
+        p1 = { x: p0.x + dx, y: p0.y };
+        p2 = { x: p3.x - dx, y: p3.y };
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+
+      const highlightFeedback = e.feedback && synAcidAlert;
+      ctx.strokeStyle = highlightFeedback
+        ? '#f59e0b'
+        : (isRelated ? e.col : (isAct ? 'rgba(148, 163, 184, 0.42)' : 'rgba(51, 65, 85, 0.45)'));
+      ctx.lineWidth = highlightFeedback ? 3.2 : (isRelated ? 2.4 : 1.5);
+      if (e.feedback) ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Moving glowing particles when active!
+      if (isAct) {
+        const count = highlightFeedback ? 4 : 2;
+        const speed = highlightFeedback ? 0.75 : 0.36;
+        for (let k = 0; k < count; k++) {
+          const u = (nowSec * speed + k / count + eIdx * 0.13) % 1.0;
+          const pos = bezierPt(p0, p1, p2, p3, u);
+          ctx.fillStyle = highlightFeedback ? '#fbbf24' : e.col;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, highlightFeedback ? 4.2 : (isRelated ? 3.5 : 2.6), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (e.feedback) {
+        ctx.fillStyle = highlightFeedback ? '#fbbf24' : '#94a3b8';
+        ctx.font = 'bold 10px Inter, Segoe UI, sans-serif';
+        ctx.fillText(
+          highlightFeedback ? '⚡ RÉTROACTION AUTO ACTIVE : DILUTION EAU +26% !' : '↺ Boucle de sécurité temps réel (Autopilote 6h → Tambour)',
+          225,
+          490
+        );
+      }
+      ctx.restore();
+    });
+
+    // 2. Draw Nodes
+    SYN_NODES.forEach(n => {
+      const isSel = (n.id === synSelectedNodeId);
+      const isHov = (n.id === synHoveredNodeId);
+      const alertGlow = synAcidAlert && (n.id === 'PY_NMPC' || n.id === 'HW_DRUM');
+
+      ctx.save();
+      ctx.fillStyle = isSel ? '#1e293b' : '#111827';
+      ctx.strokeStyle = alertGlow ? '#fbbf24' : (isSel ? '#ffffff' : (isHov ? n.color : 'rgba(148,163,184,0.35)'));
+      ctx.lineWidth = (isSel || alertGlow) ? 2.6 : 1.3;
+
+      ctx.beginPath();
+      ctx.roundRect(n.x, n.y, n.w, n.h, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      // Top colored accent bar inside card
+      ctx.fillStyle = n.color;
+      ctx.beginPath();
+      ctx.roundRect(n.x + 1, n.y + 1, n.w - 2, 5, [9, 9, 0, 0]);
+      ctx.fill();
+
+      // Category micro-label
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 8.5px Inter, Segoe UI, sans-serif';
+      ctx.fillText(n.col, n.x + 10, n.y + 19);
+
+      // Node Title
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 11.5px Inter, Segoe UI, sans-serif';
+      ctx.fillText(n.title, n.x + 10, n.y + 36);
+
+      // File tag
+      ctx.fillStyle = '#7dd3fc';
+      ctx.font = '10px Consolas, monospace';
+      const shortFile = n.files[0].split('/').pop();
+      ctx.fillText(shortFile, n.x + 10, n.y + 51);
+
+      // Live dynamic value pill
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.beginPath();
+      ctx.roundRect(n.x + 8, n.y + n.h - 24, n.w - 16, 18, 5);
+      ctx.fill();
+
+      ctx.fillStyle = alertGlow ? '#fbbf24' : '#34d399';
+      ctx.font = 'bold 10px Consolas, monospace';
+      ctx.fillText(n.live(synSim, pt, synAcidAlert), n.x + 12, n.y + n.h - 11);
+
+      ctx.restore();
+    });
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     renderHolons();
+    goToChapter(6);
   });
 </script>
 </body>
