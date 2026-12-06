@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio d'Analyse Systémique — Jumeau Numérique Bioraffinerie de Clamart</title>
+  <title>Studio d'Analyse Systémique (22 Blocs Détaillés) — Bioraffinerie de Clamart</title>
   <style>
     :root {
       --bg: #060a12;
-      --canvas-bg: #090f1c;
+      --board-bg: #080e1a;
       --panel: #0f172a;
-      --panel-2: #162033;
+      --panel-2: #162136;
       --panel-3: #1e293b;
-      --border: #26354d;
-      --border-light: #384e70;
+      --border: #283852;
+      --border-strong: #435b82;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --dim: #64748b;
       --emerald: #10b981;
       --cyan: #06b6d4;
       --sky: #38bdf8;
@@ -30,12 +29,11 @@
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.42;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    /* Top Control Ribbon */
+    /* ==================== TOP COMMAND RIBBONS ==================== */
     header.top-ribbon {
       background: #0b1221;
       border-bottom: 1px solid var(--border);
@@ -47,15 +45,11 @@
       gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
-    .brand-cluster { display: flex; align-items: center; gap: 10px; }
-    .brand-cluster h1 {
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-    }
+    .brand-cluster { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .brand-cluster h1 { font-size: 0.96rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+
     .chip {
       font-size: 0.7rem;
       font-weight: 700;
@@ -74,10 +68,10 @@
     select.ribbon-select {
       background: var(--panel-2);
       color: var(--text);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border-strong);
       border-radius: 7px;
       padding: 5px 9px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -86,13 +80,13 @@
       color: #022c22;
       border: none;
       font-weight: 700;
-      font-size: 0.77rem;
-      padding: 6px 12px;
+      font-size: 0.76rem;
+      padding: 6px 11px;
       border-radius: 7px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: filter 0.15s;
       white-space: nowrap;
     }
@@ -103,45 +97,28 @@
       color: #cbd5e1;
       border: 1px solid var(--border);
     }
-    .btn-ghost:hover { border-color: var(--border-light); color: #fff; }
+    .btn-ghost:hover { border-color: var(--border-strong); color: #fff; }
     .btn-ghost.active {
       background: rgba(56, 189, 248, 0.16);
       color: #38bdf8;
       border-color: #38bdf8;
     }
-    .btn-violet { background: var(--violet); color: #ffffff; }
+    .btn-violet { background: var(--violet); color: #fff; }
 
-    /* Sub-bar: Input Sliders + Timeline Transport */
     .param-bar {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
-      padding: 8px 18px;
+      padding: 7px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.76rem;
+      gap: 12px;
+      font-size: 0.75rem;
     }
-    .inline-slider {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-    .inline-slider input[type="range"] {
-      width: 78px;
-      accent-color: var(--emerald);
-      cursor: pointer;
-      height: 5px;
-    }
-    .inline-slider .v {
-      font-family: Consolas, monospace;
-      color: var(--sky);
-      font-weight: 700;
-      min-width: 44px;
-    }
+    .inline-slider { display: flex; align-items: center; gap: 6px; color: #cbd5e1; font-weight: 600; }
+    .inline-slider input[type="range"] { width: 74px; accent-color: var(--emerald); cursor: pointer; height: 5px; }
+    .inline-slider .v { font-family: Consolas, monospace; color: var(--sky); font-weight: 700; min-width: 42px; }
 
     .transport-bar {
       background: #0a101d;
@@ -149,10 +126,9 @@
       padding: 7px 18px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .phase-Step-btns { display: flex; gap: 4px; }
     .phase-mini {
       background: var(--panel);
       color: var(--muted);
@@ -165,163 +141,275 @@
     }
     .phase-mini.active { background: var(--emerald); color: #022c22; border-color: var(--emerald); font-weight: 800; }
 
-    /* Main Graph Stage */
-    .graph-wrapper {
-      padding: 10px 16px 8px;
-      position: relative;
-    }
-    .filter-row {
+    /* ==================== GRAPH TOOLBAR & ZOOMABLE BOARD ==================== */
+    .graph-section { padding: 10px 16px 8px; }
+    .toolbar-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
-    .layer-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .hint-txt { font-size: 0.74rem; color: var(--muted); }
 
-    .canvas-scroll {
+    .board-viewport {
       width: 100%;
-      overflow-x: auto;
+      max-height: 66vh;
+      overflow: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
       background:
-        radial-gradient(circle, rgba(148, 163, 184, 0.09) 1px, transparent 1px) 0 0 / 18px 18px,
-        var(--canvas-bg);
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.45);
-    }
-    canvas#synoptic-master {
-      width: 100%;
-      min-width: 1180px;
-      height: auto;
-      display: block;
-      cursor: pointer;
+        radial-gradient(circle, rgba(148, 163, 184, 0.11) 1px, transparent 1px) 0 0 / 20px 20px,
+        var(--board-bg);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+      position: relative;
     }
 
-    /* Bottom 3-Panel Analytical Dock */
-    .analysis-dock {
-      padding: 6px 16px 24px;
+    /* Inner unclipped canvas holding SVG wires + 6 HTML Columns */
+    .board-inner {
+      position: relative;
       display: grid;
-      grid-template-columns: 1.15fr 1.25fr 0.9fr;
-      gap: 12px;
-      align-items: stretch;
+      grid-template-columns: repeat(6, 336px);
+      gap: 62px;
+      padding: 20px 28px 66px;
+      width: max-content;
+      transform-origin: top left;
     }
-    @media (max-width: 1180px) {
-      .analysis-dock { grid-template-columns: 1fr; }
+
+    svg#wires-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
     }
+
+    @keyframes dashPulse {
+      from { stroke-dashoffset: 32; }
+      to { stroke-dashoffset: 0; }
+    }
+    .wire-flow {
+      stroke-dasharray: 5 27;
+      stroke-linecap: round;
+      animation: dashPulse 1.15s linear infinite;
+    }
+    .wire-flow.fast {
+      stroke-dasharray: 7 21;
+      animation: dashPulse 0.55s linear infinite;
+    }
+
+    .board-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 2;
+    }
+    .col-header {
+      text-align: center;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    /* ==================== RICH 4-SECTION BLOCK CARD ==================== */
+    .node-card {
+      position: relative;
+      background: #0f172a;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-radius: 11px;
+      padding: 0;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, opacity 0.2s;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .node-card:hover { border-color: #94a3b8; }
+    .node-card.selected {
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28), 0 8px 24px rgba(0, 0, 0, 0.55);
+      background: #131f38;
+    }
+    .node-card.upstream {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+    }
+    .node-card.downstream {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
+    }
+    .node-card.dimmed { opacity: 0.22; }
+
+    /* Connection Ports */
+    .port-in, .port-out {
+      position: absolute;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 2px solid #64748b;
+      transform: translateY(-50%);
+      z-index: 3;
+    }
+    .port-in { left: -6.5px; }
+    .port-out { right: -6.5px; }
+    .node-card.selected .port-in, .node-card.upstream .port-out { border-color: var(--sky); background: var(--sky); }
+    .node-card.selected .port-out, .node-card.downstream .port-in { border-color: var(--emerald); background: var(--emerald); }
+
+    .nc-top-bar {
+      height: 5px;
+      border-radius: 9px 9px 0 0;
+      width: 100%;
+    }
+    .nc-head {
+      padding: 9px 12px 7px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .nc-holon {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .nc-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+    .nc-file {
+      font-family: Consolas, monospace;
+      font-size: 0.69rem;
+      color: #7dd3fc;
+      background: #17253d;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      border: 1px solid #263b5e;
+    }
+
+    /* The 4 Explicit Visible Sections inside EVERY Block */
+    .nc-body {
+      padding: 8px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.74rem;
+    }
+    .sec-block {
+      border-radius: 6px;
+      padding: 5px 8px;
+      background: rgba(9, 15, 28, 0.65);
+      border-left: 2.5px solid #475569;
+    }
+    .sec-block.s-desc { border-left-color: #94a3b8; background: rgba(30, 41, 59, 0.38); }
+    .sec-block.s-in   { border-left-color: #38bdf8; }
+    .sec-block.s-out  { border-left-color: #10b981; }
+    .sec-block.s-tf   { border-left-color: #a855f7; background: rgba(88, 28, 135, 0.14); }
+
+    .sec-lbl {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+      display: block;
+    }
+    .s-desc .sec-lbl { color: #cbd5e1; }
+    .s-in .sec-lbl   { color: #7dd3fc; }
+    .s-out .sec-lbl  { color: #6ee7b7; }
+    .s-tf .sec-lbl   { color: #d8b4fe; }
+
+    .sec-txt {
+      color: #e2e8f0;
+      line-height: 1.38;
+      font-size: 0.73rem;
+    }
+    .sec-txt strong { color: #ffffff; font-weight: 700; }
+    .sec-txt code {
+      font-family: Consolas, monospace;
+      font-size: 0.7rem;
+      color: #fde047;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+    .val-live {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #34d399;
+    }
+    .val-in {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    /* Feedback corridor banner inside board-inner */
+    .feedback-legend-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 16px;
+      margin-top: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed #334155;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      z-index: 2;
+    }
+
+    /* ==================== BOTTOM OSCILLOSCOPE & GLOBAL KPI DOCK ==================== */
+    .bottom-dock {
+      padding: 4px 16px 24px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 1080px) { .bottom-dock { grid-template-columns: 1fr; } }
 
     .dock-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 13px 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 12px 16px;
     }
     .dock-hdr {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      padding-bottom: 8px;
-      margin-bottom: 9px;
-      border-bottom: 1px solid var(--panel-3);
-    }
-    .dock-eyebrow {
-      font-size: 0.67rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--sky);
-    }
-    .dock-title { font-size: 0.96rem; font-weight: 800; color: #fff; margin-top: 1px; }
-    .py-badge {
-      font-family: Consolas, monospace;
-      font-size: 0.71rem;
-      background: #1e293b;
-      color: #7dd3fc;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid #334155;
-      display: inline-block;
-      margin-left: 4px;
-    }
-
-    .io-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
     }
-    .io-pane {
-      background: var(--panel-2);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.77rem;
-    }
-    .io-pane.in { border-left: 3px solid var(--sky); }
-    .io-pane.out { border-left: 3px solid var(--emerald); }
-    .io-lbl {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      letter-spacing: 0.04em;
-    }
-    .io-pane.in .io-lbl { color: #7dd3fc; }
-    .io-pane.out .io-lbl { color: #6ee7b7; }
-    .formula-box {
-      background: #090f1c;
-      border: 1px solid var(--panel-3);
-      border-left: 3px solid var(--violet);
-      border-radius: 7px;
-      padding: 7px 10px;
-      font-size: 0.76rem;
-      color: #e2e8f0;
-    }
-    .formula-box code {
-      font-family: Consolas, monospace;
-      color: #d8b4fe;
-      font-size: 0.75rem;
-    }
-
     canvas#block-scope {
       width: 100%;
-      height: 182px;
+      height: 175px;
       display: block;
       background: #080d19;
       border-radius: 8px;
       border: 1px solid #1e293b;
     }
-
-    .kpi-table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
-    .kpi-table td { padding: 5px 4px; border-bottom: 1px solid #1a263b; }
+    .kpi-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .kpi-table td { padding: 6px 4px; border-bottom: 1px solid #1a263b; }
     .kpi-table td:last-child { text-align: right; font-weight: 700; font-family: Consolas, monospace; }
-
-    /* Help Slide-over Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.75);
-      z-index: 50;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--panel);
-      border: 1px solid var(--border-light);
-      border-radius: 14px;
-      max-width: 780px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 22px 26px;
-    }
   </style>
 </head>
 <body>
@@ -329,7 +417,7 @@
 <!-- ==================== 1. TOP COMMAND RIBBON ==================== -->
 <header class="top-ribbon">
   <div class="brand-cluster">
-    <h1>Jumeau Numérique Holarchique &mdash; Synoptique d'Analyse (22 Blocs)</h1>
+    <h1>Synoptique d'Analyse Intégral (22 Blocs Documentés en Direct)</h1>
     <span class="chip" id="chip-carbon">Carbone : 100,0 %</span>
     <span class="chip amber" id="chip-model">Modèle : Constantes Théoriques</span>
     <span class="chip cyan" id="chip-crisis-state">Régime : Nominal</span>
@@ -353,43 +441,37 @@
 
     <button class="btn btn-violet" id="btn-autocal" onclick="triggerLiveCalibration()">&#128300; Auto-Calibrer sur Lot Réel</button>
     <button class="btn btn-ghost" onclick="exportFullSnapshot()">&#128190; Export JSON</button>
-    <button class="btn btn-ghost" onclick="toggleHelpModal()">? Légende</button>
   </div>
 </header>
 
 <!-- ==================== 2. PHYSICAL PARAMETERS BAR ==================== -->
 <div class="param-bar">
-  <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+  <div style="display:flex; gap:15px; flex-wrap:wrap; align-items:center;">
     <label class="inline-slider">
       Biodéchets :
       <input type="range" id="p-waste" min="1.0" max="10.0" step="0.5" value="5.0" oninput="onParamSlide()" />
       <span class="v" id="v-waste">5,0 kg</span>
     </label>
-
     <label class="inline-slider">
       Part Sec (Pain) :
       <input type="range" id="p-brown" min="15" max="55" step="1" value="33" oninput="onParamSlide()" />
       <span class="v" id="v-brown">33 %</span>
     </label>
-
     <label class="inline-slider">
       Marc Café :
       <input type="range" id="p-coffee" min="10" max="65" step="5" value="30" oninput="onParamSlide()" />
       <span class="v" id="v-coffee">30 %</span>
     </label>
-
     <label class="inline-slider">
       Sel Départ EC<sub>0</sub> :
       <input type="range" id="p-ec0" min="2.0" max="9.5" step="0.5" value="4.2" oninput="onParamSlide()" />
       <span class="v" id="v-ec0">4,2 mS</span>
     </label>
-
     <label class="inline-slider">
       Coquilles CaCO<sub>3</sub> :
       <input type="range" id="p-caco3" min="60" max="250" step="10" value="250" oninput="onParamSlide()" />
       <span class="v" id="v-caco3">250 g</span>
     </label>
-
     <label class="inline-slider">
       T° Local :
       <input type="range" id="p-amb" min="5" max="28" step="1" value="16" oninput="onParamSlide()" />
@@ -403,11 +485,11 @@
   </div>
 </div>
 
-<!-- ==================== 3. TIMELINE TRANSPORT & PHASE JUMPERS ==================== -->
+<!-- ==================== 3. TIMELINE TRANSPORT ==================== -->
 <div class="transport-bar">
   <button class="btn" id="btn-play" onclick="togglePlay()" style="min-width:118px; justify-content:center;">&#9654; Lecture Cycle</button>
 
-  <div class="phase-Step-btns" id="phase-btns">
+  <div style="display:flex; gap:4px;" id="phase-btns">
     <button class="phase-mini" onclick="jumpHour(0.5)">1. Tare (0,5h)</button>
     <button class="phase-mini active" onclick="jumpHour(18.0)">2. Acides (18h)</button>
     <button class="phase-mini" onclick="jumpHour(36.0)">3. Essorage (36h)</button>
@@ -415,119 +497,79 @@
     <button class="phase-mini" onclick="jumpHour(72.5)">5. Lyse &amp; Laser (72,5h)</button>
   </div>
 
-  <input type="range" id="t-scrub" min="0" max="146" value="36" oninput="onTimeScrub()" style="flex:1; min-width:180px; accent-color:#38bdf8; cursor:pointer;" />
-  <span style="font-family:Consolas,monospace; font-size:0.82rem; font-weight:800; color:#38bdf8; min-width:185px; text-align:right;" id="lbl-clock">t = 18,0 h / 73,0 h</span>
+  <input type="range" id="t-scrub" min="0" max="146" value="36" oninput="onTimeScrub()" style="flex:1; min-width:160px; accent-color:#38bdf8; cursor:pointer;" />
+  <span style="font-family:Consolas,monospace; font-size:0.82rem; font-weight:800; color:#38bdf8; min-width:175px; text-align:right;" id="lbl-clock">t = 18,0 h / 73,0 h</span>
 </div>
 
-<!-- ==================== 4. MAIN 22-BLOCK INTERACTIVE ARCHITECTURE GRAPH ==================== -->
-<section class="graph-wrapper">
-  <div class="filter-row">
-    <div class="layer-pills" id="layer-pills">
-      <span style="font-size:0.72rem; font-weight:700; color:var(--muted); margin-right:4px;">Isoler une couche :</span>
-      <button class="btn btn-ghost active" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('ALL', this)">Tous les flux (22 blocs)</button>
-      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('MATTER', this)">Flux Matière &amp; Carbone</button>
-      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('CONTROL', this)">Capteurs, EKF &amp; Boucles IA</button>
-      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('VALUE', this)">Qualité Laser &amp; Bioéconomie</button>
+<!-- ==================== 4. MAIN 22-BLOCK DETAILED BOARD ==================== -->
+<section class="graph-section">
+  <div class="toolbar-row">
+    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;" id="layer-pills">
+      <span style="font-size:0.72rem; font-weight:700; color:var(--muted);">Filtrer les couches :</span>
+      <button class="btn btn-ghost active" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('ALL', this)">Tous les blocs (22)</button>
+      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('MATTER', this)">Matière &amp; Carbone</button>
+      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('CONTROL', this)">Capteurs, EKF &amp; IA</button>
+      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('VALUE', this)">Qualité Laser &amp; Valeur</button>
     </div>
-    <div class="hint-txt">
-      Astuce d'analyse : <strong>cliquez sur n'importe quel bloc</strong> pour isoler ses connexions amont/aval et afficher sa courbe dédiée dans l'oscilloscope ci-dessous.
+
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span style="font-size:0.73rem; color:var(--muted); font-weight:600;">Zoom du graphe :</span>
+      <button class="btn btn-ghost" style="padding:3px 8px; font-size:0.71rem;" onclick="setZoom(0.58)">Vue d'ensemble (58%)</button>
+      <button class="btn btn-ghost active" id="z-btn-default" style="padding:3px 8px; font-size:0.71rem;" onclick="setZoom(0.82)">Confort (82%)</button>
+      <button class="btn btn-ghost" style="padding:3px 8px; font-size:0.71rem;" onclick="setZoom(1.0)">100 %</button>
+      <input type="range" id="zoom-slider" min="52" max="110" value="82" oninput="setZoom(this.value / 100)" style="width:80px; accent-color:#38bdf8; cursor:pointer;" />
+      <span id="zoom-lbl" style="font-family:Consolas,monospace; font-size:0.74rem; color:#38bdf8; min-width:36px;">82%</span>
     </div>
   </div>
 
-  <div class="canvas-scroll">
-    <canvas id="synoptic-master" width="1380" height="560"></canvas>
+  <div class="board-viewport" id="board-viewport">
+    <div class="board-inner" id="board-inner" style="zoom: 0.82;">
+      <svg id="wires-svg"></svg>
+      <!-- 6 columns injected dynamically with all 22 rich 4-section cards -->
+      <div class="board-col" id="col-1"><div class="col-header">1. Gisements &amp; Intrants</div></div>
+      <div class="board-col" id="col-2"><div class="col-header">2. Matériel ESP32 (Holon 1)</div></div>
+      <div class="board-col" id="col-3"><div class="col-header">3. Observateurs &amp; Contrôle IA</div></div>
+      <div class="board-col" id="col-4"><div class="col-header">4. Bioréacteur &amp; Extraction</div></div>
+      <div class="board-col" id="col-5"><div class="col-header">5. Qualité Laser &amp; Produits</div></div>
+      <div class="board-col" id="col-6"><div class="col-header">6. Bioéconomie Clamart</div></div>
+
+      <div class="feedback-legend-bar">
+        <span id="fb1-label" style="color:#fbbf24; font-weight:700;">&#8634; Boucle Rétroaction 1 (Orange) : Autopilote Prédictif NMPC (Col. 3) &rarr; Actionneurs Tambour (Col. 2)</span>
+        <span id="fb2-label" style="color:#c084fc; font-weight:700;">&#8634; Boucle Rétroaction 2 (Violet) : Auto-Calibration SQLite (Col. 3) &rarr; Cinétique Acidogenèse RK4 (Col. 4)</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ==================== 5. BOTTOM 3-PANEL ANALYTICAL DOCK ==================== -->
-<section class="analysis-dock">
-  <!-- PANEL 1: X-RAY INPUT / EQUATION / OUTPUT INSPECTOR -->
+<!-- ==================== 5. BOTTOM OSCILLOSCOPE & GLOBAL SUMMARY ==================== -->
+<section class="bottom-dock">
   <div class="dock-card">
-    <div>
-      <div class="dock-hdr">
-        <div>
-          <div class="dock-eyebrow" id="dk-cat">HOLON 0 &bull; BIORÉACTEUR</div>
-          <div class="dock-title" id="dk-title">--</div>
-        </div>
-        <div id="dk-files"></div>
-      </div>
-
-      <div class="io-grid">
-        <div class="io-pane in">
-          <div class="io-lbl">Entrées amont (à t)</div>
-          <div id="dk-in">--</div>
-        </div>
-        <div class="io-pane out">
-          <div class="io-lbl">Sorties aval (à t)</div>
-          <div id="dk-out">--</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="formula-box" id="dk-formula">--</div>
-  </div>
-
-  <!-- PANEL 2: CONTEXTUAL OSCILLOSCOPE FOR THE SELECTED BLOCK -->
-  <div class="dock-card">
-    <div class="dock-hdr" style="margin-bottom:6px;">
+    <div class="dock-hdr">
       <div>
-        <div class="dock-eyebrow">OSCILLOSCOPE CONTEXTUEL DU BLOC SÉLECTIONNÉ</div>
-        <div class="dock-title" style="font-size:0.88rem;" id="scope-title">Courbe temporelle dédiée</div>
+        <div style="font-size:0.67rem; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.05em;" id="scope-eyebrow">OSCILLOSCOPE DU BLOC SÉLECTIONNÉ</div>
+        <div style="font-size:0.9rem; font-weight:800; color:#fff;" id="scope-title">Courbe temporelle dédiée</div>
       </div>
-      <div id="scope-legend" style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.71rem;"></div>
+      <div id="scope-legend" style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.72rem;"></div>
     </div>
-    <canvas id="block-scope" width="540" height="182"></canvas>
+    <canvas id="block-scope" width="760" height="175"></canvas>
   </div>
 
-  <!-- PANEL 3: GLOBAL RUN SYNTHESIS & MASS/ECONOMIC BALANCE -->
   <div class="dock-card">
-    <div>
-      <div class="dock-hdr" style="margin-bottom:6px;">
-        <div>
-          <div class="dock-eyebrow">SYNTHÈSE GLOBALE DU CYCLE ANALYSÉ</div>
-          <div class="dock-title" style="font-size:0.88rem;" id="sum-prog-name">--</div>
-        </div>
-        <span class="chip" id="sum-batch-id">--</span>
+    <div class="dock-hdr">
+      <div>
+        <div style="font-size:0.67rem; font-weight:800; color:#34d399; text-transform:uppercase; letter-spacing:0.05em;">BILAN CONSOLIDÉ DU CYCLE</div>
+        <div style="font-size:0.9rem; font-weight:800; color:#fff;" id="sum-prog-name">--</div>
       </div>
-
-      <table class="kpi-table">
-        <tbody id="sum-kpi-tbody"></tbody>
-      </table>
+      <button class="btn btn-ghost" style="padding:3px 9px; font-size:0.7rem;" onclick="resetCalibration()">Reset Calib.</button>
     </div>
-
-    <div style="margin-top:8px; font-size:0.72rem; color:var(--muted); display:flex; justify-content:space-between;">
-      <span id="sum-triggers">Plateau ΔEC : -- | DO Spike : --</span>
-      <button class="btn btn-ghost" style="padding:2px 8px; font-size:0.69rem;" onclick="resetCalibration()">Reset Calib.</button>
-    </div>
+    <table class="kpi-table">
+      <tbody id="sum-kpi-tbody"></tbody>
+    </table>
   </div>
 </section>
-
-<!-- ==================== HELP / LEGEND MODAL ==================== -->
-<div class="modal-backdrop" id="help-modal" onclick="if(event.target===this) toggleHelpModal()">
-  <div class="modal-card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="font-size:1.1rem;">Guide de lecture de votre Studio d'Analyse (22 Blocs)</h2>
-      <button class="btn btn-ghost" onclick="toggleHelpModal()">Fermer &#10005;</button>
-    </div>
-    <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:12px;">
-      Cette interface représente <strong>l'intégralité des fichiers Python et des organes physiques</strong> de votre bioraffinerie de Clamart, organisée de gauche à droite en <strong>6 colonnes causales</strong> :
-    </p>
-    <ul style="font-size:0.83rem; color:#cbd5e1; padding-left:18px; display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
-      <li><strong style="color:#f59e0b;">Colonne 1 (Intrants)</strong> : Biodéchets (règle 1/3 sec - 2/3 humide), appoint d'eau + tare sel EC<sub>0</sub>, panier passif de coquilles CaCO<sub>3</sub> et conditions d'atelier.</li>
-      <li><strong style="color:#38bdf8;">Colonne 2 (Matériel Holon 1)</strong> : Capteurs de pesée HX711, sondes liquides immergées ESP32, analyseur de gaz CO<sub>2</sub> et actionneurs du tambour 60 L.</li>
-      <li><strong style="color:#22d3ee;">Colonne 3 (Observateurs &amp; IA)</strong> : Loi différentielle ΔEC insensible au sel, Filtre de Kalman Étendu (EKF), Autopilote prédictif 6h (NMPC) et Auto-calibration SQLite.</li>
-      <li><strong style="color:#10b981;">Colonne 4 (Bioréacteur &amp; Extraction)</strong> : Cinétique d'acidogenèse RK4, biosynthèse des 4 molécules, bilan carbone 100,0 % + thermique, et lavage vert au Na<sub>2</sub>CO<sub>3</sub>.</li>
-      <li><strong style="color:#34d399;">Colonne 5 (Qualité &amp; Produits)</strong> : Spectromètre laser OpenRAMAN 532 nm, audit bio Ecocert + registre SHA-256, Produit noble Grade A et Co-produits B &amp; C.</li>
-      <li><strong style="color:#a855f7;">Colonne 6 (Bioéconomie Clamart)</strong> : Arbitrage B2B (dé-pétrolisation) et multiplication autofinancée de 1 à 48 machines sur les 6 quartiers de Clamart.</li>
-    </ul>
-    <p style="font-size:0.82rem; color:#94a3b8;">
-      <strong>Deux boucles de rétroaction fermées</strong> courent en bas du schéma : la boucle orange (sécurité temps réel NMPC &rarr; Actionneurs) et la boucle violette (auto-calibration SQLite &rarr; Constantes biologiques RK4).
-    </p>
-  </div>
-</div>
 
 <script>
-  // ==================== GLOBAL STATE ====================
+  // ==================== STATE ====================
   let simData = null;
   let coaData = null;
   let crisisData = null;
@@ -536,362 +578,203 @@
   let calData = null;
 
   let selectedNodeId = 'PY_BIOSYNTH';
-  let hoveredNodeId = null;
   let activeLayer = 'ALL';
   let playInterval = null;
   let debounceTimer = null;
 
-  // ==================== 22 BLOCKS DEFINITION (6 COLUMNS) ====================
-  // Canvas is 1380 x 560. Columns x = 16, 244, 472, 704, 936, 1168
+  // ==================== ALL 22 BLOCKS WITH EXPLICIT 4 VISIBLE SECTIONS ====================
   const NODES = [
-    // --- COL 1: INTRANTS & ATELIER (x=16, w=182) ---
+    // ================= COL 1: GISEMENTS & INTRANTS =================
     {
-      id: 'IN_BIOWASTE', colIdx: 1, holon: 'H0/H4', cat: 'INTRANT MATIÈRE', title: 'Gisement Biodéchets',
-      x: 16, y: 42, w: 182, h: 102, color: '#f59e0b', layer: 'MATTER',
-      files: ['multi_molecules.py'],
-      status: () => 'ACTIVE',
-      metrics: (s) => [`Masse: ${s.feedstock.waste_kg} kg (${s.feedstock.dry_matter_pct}% MS)`, `C/N: ${s.feedstock.cn_ratio} | Café: ${document.getElementById('p-coffee').value}%`],
-      barPct: (s) => Math.min(100, (s.feedstock.waste_kg / 10.0) * 100),
-      scopeType: 'FEEDSTOCK',
-      inspect: (s) => ({
-        inHtml: `Masse brute jetée : <strong>${s.feedstock.waste_kg} kg</strong><br/>Ratio sec/pain : <strong>${document.getElementById('p-brown').value} %</strong>`,
-        outHtml: `Glucides : <strong>${s.feedstock.carbohydrates_g_l} g/L</strong><br/>Azote : <strong>${s.feedstock.nitrogen_g_l} g/L</strong> | Lipides : <strong>${s.feedstock.lipids_g_l} g/L</strong>`,
-        formulaHtml: `<code>MultiMoleculeEngine.derive_compost_rule_feedstock()</code> — Convertit la règle visuelle 1/3 sec - 2/3 humide en concentrations initiales exactes sans pesée de labo.`
-      })
+      id: 'IN_BIOWASTE', col: 1, holon: 'H0 / H4', title: 'Gisement Biodéchets Urbains',
+      file: 'multi_molecules.py', color: '#f59e0b', layer: 'MATTER', scopeType: 'KINETICS',
+      desc: "Définit le mélange brut jeté dans le tambour sans tri chimique ni pesée préalable en laboratoire.",
+      inputs: (s) => `Seau brut = <span class="val-in">${s.feedstock.waste_kg} kg</span> &bull; Sec (pain) = <span class="val-in">${document.getElementById('p-brown').value}%</span> &bull; Marc = <span class="val-in">${document.getElementById('p-coffee').value}%</span>`,
+      outputs: (s) => `Sucres = <span class="val-live">${s.feedstock.carbohydrates_g_l} g/L</span> &bull; Azote = <span class="val-live">${s.feedstock.nitrogen_g_l} g/L</span> &bull; Fibres = <span class="val-live">${s.feedstock.grade_c_wet_cake_kg} kg</span>`,
+      transform: "La règle visuelle <code>1/3 sec + 2/3 humide</code> fixe automatiquement la matière sèche (~27%) et verrouille le ratio <code>C/N ∈ [22, 36]</code> ainsi que la fraction de précurseurs impairs (3HV)."
     },
     {
-      id: 'IN_WATER_TARE', colIdx: 1, holon: 'H1', cat: 'DILUTION & TARE', title: 'Eau Auto & Tare EC0',
-      x: 16, y: 160, w: 182, h: 102, color: '#0ea5e9', layer: 'CONTROL',
-      files: ['auto_dosing.py'],
-      status: (s, pt) => pt.t <= 2.0 ? 'ACTIVE' : 'OK',
-      metrics: (s) => [`Eau: +${s.feedstock.auto_water_injected_l} L (Tot ${s.feedstock.effective_volume_l}L)`, `Tare sel EC0: ${s.events.ec0_locked_ms_cm} mS/cm`],
-      barPct: (s) => Math.min(100, (s.events.ec0_locked_ms_cm / 10.0) * 100),
-      scopeType: 'SALT_IMMUNITY',
-      inspect: (s) => ({
-        inHtml: `Pesée brute HX711 : <strong>${s.feedstock.waste_kg} kg</strong><br/>Conductivité saline initiale à t=0,5h`,
-        outHtml: `Volume utile cuve : <strong>${s.feedstock.effective_volume_l} L</strong><br/>Référence saline <code>EC0 = ${s.events.ec0_locked_ms_cm} mS/cm</code>`,
-        formulaHtml: `<code>BlindFeedstockInferencer.auto_fill_water(ratio=1.5)</code> + Verrouillage de la tare ionique <code>EC0</code> à 30 min pour immuniser le système contre le NaCl.`
-      })
+      id: 'IN_WATER_TARE', col: 1, holon: 'H1', title: 'Appoint Eau Auto & Tare Sel EC0',
+      file: 'auto_dosing.py', color: '#0ea5e9', layer: 'CONTROL', scopeType: 'STOICH',
+      desc: "Ajuste la fluidité du moût automatiquement et mémorise le sel de cuisine présent au départ.",
+      inputs: (s) => `Masse pesée = <span class="val-in">${s.feedstock.waste_kg} kg</span> &bull; Salinité initiale brute à t=0,5h`,
+      outputs: (s) => `Eau ajoutée = <span class="val-live">+${s.feedstock.auto_water_injected_l} L</span> (Vol. <span class="val-live">${s.feedstock.effective_volume_l} L</span>) &bull; Tare <code>EC0</code> = <span class="val-live">${s.events.ec0_locked_ms_cm} mS/cm</span>`,
+      transform: "Applique le ratio hydraulique <code>Eau = 1,5 × Déchets</code> pour éviter tout blocage moteur, puis fige <code>EC0</code> après 30 min d'homogénéisation comme zéro électrique."
     },
     {
-      id: 'IN_CACO3', colIdx: 1, holon: 'H1', cat: 'TAMPON MINÉRAL PASSIF', title: 'Panier Coquilles CaCO3',
-      x: 16, y: 278, w: 182, h: 102, color: '#eab308', layer: 'MATTER',
-      files: ['auto_dosing.py'],
-      status: (s) => s.cartridge_status.refill_needed ? 'WARN' : 'OK',
-      metrics: (s, pt) => [`En cuve: ${pt.caco3_g_l} g/L`, `Usure: -${s.cartridge_status.dissolved_this_batch_g}g (${s.cartridge_status.cartridge_level_pct}%)`],
-      barPct: (s) => s.cartridge_status.cartridge_level_pct,
-      scopeType: 'PH_BUFFER',
-      inspect: (s, pt) => ({
-        inHtml: `Charge panier : <strong>${document.getElementById('p-caco3').value} g</strong> de coquilles broyées<br/>pH instantané : <strong>${pt.ph}</strong>`,
-        outHtml: `Dissous sur ce lot : <strong>${s.cartridge_status.dissolved_this_batch_g} g</strong><br/>Autonomie restante : <strong>${s.cartridge_status.estimated_batches_remaining} cycles</strong>`,
-        formulaHtml: `<code>PassiveBufferCartridge</code> — Insoluble à pH neutre (<code>Ksp = 3.3e-9</code>). Réaction auto-régulée : <code>2 R-COOH + CaCO3(s) → Ca²⁺ + 2 R-COO⁻ + CO2↑</code>.`
-      })
+      id: 'IN_CACO3', col: 1, holon: 'H1', title: 'Panier Passif Coquilles CaCO3',
+      file: 'auto_dosing.py', color: '#eab308', layer: 'MATTER', scopeType: 'SENSORS',
+      desc: "Panier inox de coquilles d'œufs/huîtres broyées neutralisant l'acidité sans pompe ni risque de surdosage.",
+      inputs: (s, pt) => `Stock panier = <span class="val-in">${document.getElementById('p-caco3').value} g</span> &bull; Acidité du bain pH = <span class="val-in">${pt.ph}</span>`,
+      outputs: (s) => `Coquilles fondues = <span class="val-live">${s.cartridge_status.dissolved_this_batch_g} g</span> &bull; Reste = <span class="val-live">${s.cartridge_status.remaining_cartridge_g} g (${s.cartridge_status.cartridge_level_pct}%)</span>`,
+      transform: "Insoluble à pH neutre (<code>Ksp = 3,3×10⁻⁹</code>). Dès que pH &lt; 5,8, les protons attaquent le calcaire : <code>2 R-COOH + CaCO3 → Ca²⁺ + 2 R-COO⁻ + CO2↑</code> (0,42 g fondu / g d'AGV)."
     },
     {
-      id: 'IN_AMBIENT', colIdx: 1, holon: 'H0/H2', cat: 'ATELIER & RÉACTIFS', title: 'Local & Cristaux Soude',
-      x: 16, y: 396, w: 182, h: 102, color: '#64748b', layer: 'MATTER',
-      files: ['thermodynamics_flux.py'],
-      status: () => 'OK',
-      metrics: (s) => [`Local: ${s.thermal_balance.ambient_workshop_temp_c}°C (Isolé 25mm)`, `Na2CO3: 0.08M | Solvant: 0mL`],
-      barPct: (s) => s.thermal_balance.insulation_energy_saved_pct,
-      scopeType: 'THERMAL',
-      inspect: (s) => ({
-        inHtml: `Température atelier : <strong>${s.thermal_balance.ambient_workshop_temp_c} °C</strong><br/>Manteau liège/néoprène 25 mm : <strong>Actif</strong>`,
-        outHtml: `Économie isolation : <strong>-${s.thermal_balance.insulation_energy_saved_pct} % kWh</strong><br/>Chaleur bactérienne gratuite : <strong>${s.thermal_balance.metabolic_self_heating_kwh} kWh</strong>`,
-        formulaHtml: `<code>ThermalReactorConfig</code> — Pertes conductives <code>U = 2.4 W/m²K</code> (isolé) vs <code>9.5 W/m²K</code> (cuve inox nue) + réactif vert Na2CO3 sans chlore.`
-      })
+      id: 'IN_AMBIENT', col: 1, holon: 'H0 / H2', title: 'Conditions Atelier & Soude Verte',
+      file: 'thermodynamics_flux.py', color: '#64748b', layer: 'MATTER', scopeType: 'CARBON',
+      desc: "Modélise l'environnement thermique du local à Clamart et le réactif écologique d'ouverture cellulaire.",
+      inputs: (s) => `T° local = <span class="val-in">${s.thermal_balance.ambient_workshop_temp_c} °C</span> &bull; Isolant liège 25mm &bull; <code>Na2CO3 0,08 M</code>`,
+      outputs: (s) => `Économie chauffe = <span class="val-live">-${s.thermal_balance.insulation_energy_saved_pct}%</span> &bull; Solvant toxique = <span class="val-live">0,0 mL</span>`,
+      transform: "Abaisse le coefficient de déperdition thermique de la cuve inox de <code>U = 9,5</code> à <code>2,4 W/m²K</code> et remplace le chloroforme par de simples cristaux de soude ménagers."
     },
 
-    // --- COL 2: MATÉRIEL & CAPTEURS ESP32 (x=244, w=182) ---
+    // ================= COL 2: MATÉRIEL ESP32 (HOLON 1) =================
     {
-      id: 'HW_HX711', colIdx: 2, holon: 'H1', cat: 'JAUGES MÉCANIQUES', title: 'Pieds HX711 & Vannes',
-      x: 244, y: 42, w: 182, h: 102, color: '#0284c7', layer: 'CONTROL',
-      files: ['telemetry.py', 'controller.py'],
-      status: () => 'OK',
-      metrics: (s) => [`Masse totale: ${(s.feedstock.waste_kg + s.feedstock.auto_water_injected_l).toFixed(1)} kg`, `Vannes Eau/Purge: Auto`],
-      barPct: () => 75,
-      scopeType: 'SENSORS',
-      inspect: (s, pt) => ({
-        inHtml: `4 cellules de charge 50 kg sous châssis + électrovannes 12V`,
-        outHtml: `Masse liquide + solide : <strong>${(s.feedstock.waste_kg + s.feedstock.auto_water_injected_l).toFixed(2)} kg</strong><br/>État automate : <code>${pt.fsm_state}</code>`,
-        formulaHtml: `<code>BioDrumController</code> — Convertit la flexion des jauges HX711 (ADC 24-bit) en masse exacte et coupe l'électrovanne d'eau au centilitre près.`
-      })
+      id: 'HW_HX711', col: 2, holon: 'H1 MATÉRIEL', title: 'Jauges Pesée HX711 & Vannes',
+      file: 'telemetry.py', color: '#0284c7', layer: 'CONTROL', scopeType: 'SENSORS',
+      desc: "4 capteurs de force sous les pieds du châssis pesant en continu la cuve et pilotant l'électrovanne d'eau.",
+      inputs: (s) => `Déchets (<span class="val-in">${s.feedstock.waste_kg} kg</span>) + Eau (<span class="val-in">${s.feedstock.auto_water_injected_l} L</span>)`,
+      outputs: (s, pt) => `Masse totale = <span class="val-live">${(s.feedstock.waste_kg + s.feedstock.auto_water_injected_l).toFixed(2)} kg</span> &bull; État : <code>${pt.fsm_state.slice(0, 16)}</code>`,
+      transform: "Convertit la micro-déformation des ponts de Wheatstone (ADC 24 bits) en masse gravimétrique exacte et ferme l'arrivée d'eau dès la cible atteinte."
     },
     {
-      id: 'HW_PROBES', colIdx: 2, holon: 'H1', cat: 'SONDES IMMERGÉES ESP32', title: 'Sondes pH, EC, DO, ORP',
-      x: 244, y: 160, w: 182, h: 102, color: '#0284c7', layer: 'CONTROL',
-      files: ['telemetry.py'],
-      status: () => 'ACTIVE',
-      metrics: (s, pt) => [`pH: ${pt.ph} | EC: ${pt.ec_ms} mS`, `DO: ${pt.do_mg_l} mg/L | ${pt.orp_mv}mV`],
-      barPct: (s, pt) => Math.min(100, (pt.do_mg_l / 8.2) * 100),
-      scopeType: 'SENSORS',
-      inspect: (s, pt) => ({
-        inHtml: `Contact direct moût à <strong>t = ${pt.t} h</strong>`,
-        outHtml: `<code>pH = ${pt.ph}</code> | <code>EC = ${pt.ec_ms} mS/cm</code><br/><code>DO = ${pt.do_mg_l} mg/L</code> | <code>ORP = ${pt.orp_mv} mV</code>`,
-        formulaHtml: `<code>POST /api/telemetry/ingest</code> — Acquisition isolée galvaniquement toutes les secondes par l'ESP32-S3 vers le serveur Python.`
-      })
+      id: 'HW_PROBES', col: 2, holon: 'H1 MATÉRIEL', title: 'Sondes Liquides ESP32-S3',
+      file: 'telemetry.py', color: '#0284c7', layer: 'CONTROL', scopeType: 'SENSORS',
+      desc: "Mesure physico-chimique temps réel immergée dans le moût avec isolation galvanique anti-parasites.",
+      inputs: (s, pt) => `Moût en fermentation à l'instant <span class="val-in">t = ${pt.t} h</span>`,
+      outputs: (s, pt) => `pH = <span class="val-live">${pt.ph}</span> &bull; EC = <span class="val-live">${pt.ec_ms} mS</span> &bull; DO = <span class="val-live">${pt.do_mg_l} mg/L</span> &bull; ORP = <span class="val-live">${pt.orp_mv} mV</span>`,
+      transform: "Numérise les potentiels électrochimiques (Nernst pH/Redox, cellule 2 pôles EC K=1.0, sonde galvanique O2) et poste une trame JSON sur <code>/api/telemetry/ingest</code>."
     },
     {
-      id: 'HW_GAS', colIdx: 2, holon: 'H1', cat: 'ÉVENT GAZ & ZÉRO ODEUR', title: 'Débit CO2, T° & Charbon',
-      x: 244, y: 278, w: 182, h: 102, color: '#0369a1', layer: 'CONTROL',
-      files: ['auto_dosing.py'],
-      status: (s, pt) => pt.co2_ml_min > 8 ? 'ACTIVE' : 'OK',
-      metrics: (s, pt) => [`CO2: ${pt.co2_ml_min} mL/min`, `Cuve: ${pt.temp_c}°C | Filtre: Actif`],
-      barPct: (s, pt) => Math.min(100, (pt.co2_ml_min / 60.0) * 100),
-      scopeType: 'STOICH',
-      inspect: (s, pt) => ({
-        inHtml: `Dégazage acide carbonique + respiration bactérienne`,
-        outHtml: `Débit CO2 = <strong>${pt.co2_ml_min} mL/min</strong><br/>Température PT100 = <strong>${pt.temp_c} °C</strong> (COV bloqués à 99% sur charbon actif)`,
-        formulaHtml: `Couplé à ΔEC : lorsque <code>CO2_rate &lt; 8.0 mL/min</code> et <code>ΔEC &gt; 1.2 mS/cm</code>, confirme à 100 % l'épuisement des glucides fermentescibles.`
-      })
+      id: 'HW_GAS', col: 2, holon: 'H1 MATÉRIEL', title: 'Évent CO2, Sonde PT100 & Charbon',
+      file: 'auto_dosing.py', color: '#0369a1', layer: 'CONTROL', scopeType: 'STOICH',
+      desc: "Capte l'activité gazeuse fermentaire tout en neutralisant 99 % des odeurs d'acides gras volatils en ville.",
+      inputs: (s, pt) => `Gaz de fermentation + chaleur du bain (<span class="val-in">${pt.temp_c} °C</span>)`,
+      outputs: (s, pt) => `Débit CO2 = <span class="val-live">${pt.co2_ml_min} mL/min</span> &bull; Odeur rejetée = <span class="val-live">0 % (filtré)</span>`,
+      transform: "Le dégazage de <code>CO2</code> est proportionnel à la vitesse de consommation des sucres et de dissolution des coquilles ; l'air sortant traverse un lit de charbon actif Ø100 mm."
     },
     {
-      id: 'HW_DRUM', colIdx: 2, holon: 'H1', cat: 'ACTIONNEURS PUISSANCE', title: 'Tambour, Air & SSR 2kW',
-      x: 244, y: 396, w: 182, h: 102, color: '#0369a1', layer: 'CONTROL',
-      files: ['pid_controller.py'],
-      status: (s, pt) => crisisData ? 'WARN' : (pt.rpm >= 600 ? 'ACTIVE' : 'OK'),
-      metrics: (s, pt) => [`Rot: ${pt.rpm} tr/m (${pt.rcf_g} G)`, `Air: ${pt.aerated ? 'ON' : 'OFF'} | PWM: ${s.thermal_balance.peak_ssr_pwm_duty_pct}%`],
-      barPct: (s, pt) => Math.min(100, (pt.rpm / 800.0) * 100),
-      scopeType: 'ACTUATORS',
-      inspect: (s, pt) => ({
-        inHtml: crisisData
-          ? `<strong style="color:#fbbf24;">Ordre correctif NMPC actif (${crisisData.interventions_log.length} actions) !</strong>`
-          : `Consigne séquenceur : <code>${pt.fsm_state}</code>`,
-        outHtml: `Vitesse = <strong>${pt.rpm} RPM</strong> (Accélération centrifuge = <strong>${pt.rcf_g} G</strong>)<br/>Bulleur = <strong>${pt.aerated ? 'ON' : 'OFF'}</strong> | Énergie cumulée = <strong>${s.economics.energy_kwh} kWh</strong>`,
-        formulaHtml: `<code>HydrodynamicShearModel</code> — Contrôle l'échelle turbulente de Kolmogorov <code>λ_K</code> pour oxygéner sans cisailler les membranes bactériennes.`
-      })
+      id: 'HW_DRUM', col: 2, holon: 'H1 PUISSANCE', title: 'Tambour Inox, Bulleur & SSR 2kW',
+      file: 'pid_controller.py', color: '#0369a1', layer: 'CONTROL', scopeType: 'KINETICS',
+      desc: "Organes moteurs du lave-linge modifié assurant brassage doux, essorage centrifuge, oxygénation et chauffe.",
+      inputs: (s, pt) => crisisData ? `<span class="val-in" style="color:#fbbf24;">Ordre urgence NMPC reçu !</span>` : `Consigne automate : <code>${pt.rpm} RPM / ${pt.temp_c}°C</code>`,
+      outputs: (s, pt) => `Force = <span class="val-live">${pt.rcf_g} G</span> &bull; Bulleur = <span class="val-live">${pt.aerated ? 'ACTIF' : 'OFF'}</span> &bull; Conso = <span class="val-live">${s.economics.energy_kwh} kWh</span>`,
+      transform: "Régule la puissance résistance par modulation PWM sur relais statique SSR et ajuste le cisaillement hydrodynamique (échelle de Kolmogorov) via <code>HydrodynamicShearModel</code>."
     },
 
-    // --- COL 3: OBSERVATEURS & IA (x=472, w=186) ---
+    // ================= COL 3: OBSERVATEURS & CONTRÔLE IA =================
     {
-      id: 'PY_STOICH', colIdx: 3, holon: 'H1', cat: 'LOI CAPTEUR PRODUIT', title: 'Tracker ΔEC & DO Spike',
-      x: 472, y: 42, w: 186, h: 102, color: '#14b8a6', layer: 'CONTROL',
-      files: ['auto_dosing.py'],
-      status: (s, pt) => (pt.delta_ec_plateau || pt.do_spike) ? 'ACTIVE' : 'OK',
-      metrics: (s, pt) => [`ΔEC: +${pt.delta_ec_ms} mS (${pt.stoich_vfa_g_l}g/L)`, `Plat: ${s.events.acidogenesis_plateau_h || '--'}h | DO: ${s.events.do_spike_harvest_h || '--'}h`],
-      barPct: (s, pt) => Math.min(100, (pt.delta_ec_ms / 3.2) * 100),
-      scopeType: 'STOICH',
-      inspect: (s, pt) => ({
-        inHtml: `EC(t) = <strong>${pt.ec_ms}</strong> | EC0 = <strong>${pt.ec0_ms}</strong> | DO = <strong>${pt.do_mg_l} mg/L</strong>`,
-        outHtml: `AGV stœchiométriques = <strong>${pt.stoich_vfa_g_l} g/L</strong><br/>Fin Phase 1 : <strong>${s.events.acidogenesis_plateau_h || 'N/A'} h</strong> | Récolte DO Spike : <strong>${s.events.do_spike_harvest_h || 'N/A'} h</strong>`,
-        formulaHtml: `<code>StoichiometricProductTracker</code> — <code>AGV ≈ 12.2 × (EC(t) - EC0)</code> et déclenchement récolte dès que <code>DO ≥ 7.8 mg/L</code> et <code>|dDO/dt| &lt; 0.08</code>.`
-      })
+      id: 'PY_STOICH', col: 3, holon: 'H1 LOGICIEL', title: 'Loi Produit ΔEC & DO Spike',
+      file: 'auto_dosing.py', color: '#14b8a6', layer: 'CONTROL', scopeType: 'STOICH',
+      desc: "Traduit les signaux électriques bruts en concentration exacte d'acides produits et détecte la fin des phases.",
+      inputs: (s, pt) => `EC(<span class="val-in">${pt.ec_ms}</span>) &minus; EC0(<span class="val-in">${pt.ec0_ms}</span>) &bull; CO2(<span class="val-in">${pt.co2_ml_min}</span>) &bull; DO(<span class="val-in">${pt.do_mg_l}</span>)`,
+      outputs: (s, pt) => `ΔEC = <span class="val-live">+${pt.delta_ec_ms} mS</span> (<span class="val-live">${pt.stoich_vfa_g_l} g/L</span> AGV) &bull; DO Spike : <span class="val-live">${s.events.do_spike_harvest_h || '--'}h</span>`,
+      transform: "Soustrait le sel initial : chaque <code>+1,0 mS/cm</code> d'ions Ca²⁺/carboxylates correspond à <code>12,2 g/L</code> d'AGV. Déclenche la récolte quand l'O2 rebondit à <code>≥ 7,8 mg/L</code>."
     },
     {
-      id: 'PY_EKF', colIdx: 3, holon: 'H1', cat: 'CAPTEUR LOGICIEL BAYÉSIEN', title: 'Filtre de Kalman (EKF)',
-      x: 472, y: 160, w: 186, h: 102, color: '#06b6d4', layer: 'CONTROL',
-      files: ['soft_sensor.py'],
-      status: () => 'ACTIVE',
-      metrics: (s, pt) => [`EKF AGV: ${pt.ekf_vfa} g/L`, `EKF DO: ${pt.ekf_do} mg/L`],
-      barPct: (s, pt) => Math.min(100, (pt.ekf_vfa / 35.0) * 100),
-      scopeType: 'EKF',
-      inspect: (s, pt) => ({
-        inHtml: `Signaux bruités pH = <strong>${pt.ph}</strong> &amp; ORP = <strong>${pt.orp_mv} mV</strong>`,
-        outHtml: `AGV filtré sans sonde coûteuse = <strong>${pt.ekf_vfa} g/L</strong> (Réel RK4 = ${pt.vfa} g/L)<br/>DO filtré = <strong>${pt.ekf_do} mg/L</strong>`,
-        formulaHtml: `<code>BioprocessEKFSoftSensor.step()</code> — Fusionne la prédiction matricielle Jacobienne et l'innovation Nernstienne pH/ORP pour filtrer le bruit électrique.`
-      })
+      id: 'PY_EKF', col: 3, holon: 'H1 BAYÉSIEN', title: 'Capteur Logiciel Kalman (EKF)',
+      file: 'soft_sensor.py', color: '#06b6d4', layer: 'CONTROL', scopeType: 'EKF',
+      desc: "Estime en continu les concentrations biologiques internes invisibles malgré le bruit des sondes bon marché.",
+      inputs: (s, pt) => `Mesures bruitées pH = <span class="val-in">${pt.ph}</span> et potentiel Redox ORP = <span class="val-in">${pt.orp_mv} mV</span>`,
+      outputs: (s, pt) => `AGV estimés = <span class="val-live">${pt.ekf_vfa} g/L</span> &bull; DO filtré = <span class="val-live">${pt.ekf_do} mg/L</span>`,
+      transform: "Alterne prédiction cinétique et correction matricielle de gain de Kalman <code>K_k = P Hᵀ (H P Hᵀ + R)⁻¹</code> pour reconstruire l'état biochimique sans chromatographe HPLC."
     },
     {
-      id: 'PY_NMPC', colIdx: 3, holon: 'H1+', cat: 'AUTOPILOTE ANTI-CRASH', title: 'Contrôle Prédictif NMPC',
-      x: 472, y: 278, w: 186, h: 102, color: '#f59e0b', layer: 'CONTROL',
-      files: ['nmpc_autopilot.py'],
-      status: () => crisisData ? 'WARN' : 'OK',
-      metrics: () => crisisData
-        ? [`CRISE: +${crisisData.comparison.value_saved_by_nmpc_eur}€ sauvés`, `${crisisData.interventions_log.length} ordres rétroaction`]
-        : [`Horizon +6h : Stable`, `Risque HVFA : 0.0 %`],
-      barPct: () => crisisData ? 100 : 35,
-      scopeType: 'NMPC',
-      inspect: (s, pt) => ({
-        inHtml: crisisData
-          ? `<strong style="color:#fbbf24;">Perturbation : ${crisisData.meta.title_fr}</strong>`
-          : `État courant à t=${pt.t}h (pH=${pt.ph}, DO=${pt.do_mg_l})`,
-        outHtml: crisisData
-          ? `Sans NMPC : <strong>${crisisData.comparison.open_loop_pha_g} g</strong> | Avec NMPC : <strong>${crisisData.comparison.nmpc_autopilot_pha_g} g</strong> (+${crisisData.comparison.value_saved_by_nmpc_eur} €)`
-          : `Aucune correction d'urgence requise sur [t, t+6h]`,
-        formulaHtml: `<code>NMPCAutopilotEngine</code> — Simule un horizon glissant de 6h et pénalise <code>pH &lt; 4.9</code> (toxicité membranaire HVFA) en renvoyant des ordres au Tambour.`
-      })
+      id: 'PY_NMPC', col: 3, holon: 'H1+ AUTOPILOTE', title: 'Autopilote Prédictif NMPC (6h)',
+      file: 'nmpc_autopilot.py', color: '#f59e0b', layer: 'CONTROL', scopeType: 'NMPC',
+      desc: "Cerveau anti-pannes qui simule l'avenir sur 6 heures et corrige automatiquement les dérives avant le crash.",
+      inputs: (s, pt) => crisisData ? `<span class="val-in" style="color:#fbbf24;">Crise : ${crisisData.scenario_id}</span>` : `État filtré pH=<span class="val-in">${pt.ph}</span>, EKF=<span class="val-in">${pt.ekf_vfa}g/L</span>`,
+      outputs: () => crisisData ? `Gain sauvé = <span class="val-live">+${crisisData.comparison.value_saved_by_nmpc_eur} €</span> (${crisisData.interventions_log.length} ordres)` : `Rétroaction = <span class="val-live">Nominale (Risque 0%)</span>`,
+      transform: "Évalue plusieurs politiques d'actionneurs sur <code>[t, t+6h]</code>, pénalise fortement <code>pH &lt; 4,9</code> ou l'anoxie, et renvoie un ordre immédiat (dilution eau, vortex 280 RPM) au Tambour."
     },
     {
-      id: 'PY_CALIB', colIdx: 3, holon: 'H3', cat: 'IDENTIFICATION & SQLITE', title: 'Auto-Calibration & DB',
-      x: 472, y: 396, w: 186, h: 102, color: '#8b5cf6', layer: 'CONTROL',
-      files: ['digital_twin.py'],
-      status: (s) => s.is_calibrated ? 'ACTIVE' : 'OK',
-      metrics: (s) => calData
-        ? [`RMSE: ${calData.rmse_before_pct}% → ${calData.rmse_after_pct}%`, `μ_max appris: ${s.parameters_used.mu_max_acid}`]
-        : [`μ_max=${s.parameters_used.mu_max_acid} | Y=${s.parameters_used.y_vfa_carb}`, `SQLite: ${s.batch_id.slice(-8)}`],
-      barPct: () => calData ? Math.max(15, 100 - calData.rmse_after_pct * 5) : 50,
-      scopeType: 'CALIBRATION',
-      inspect: (s) => ({
-        inHtml: `Historique télémétrie SQLite <code>clamart_digital_twin.db</code> + pesée finale`,
-        outHtml: calData
-          ? `Erreur réduite de <strong>${calData.rmse_before_pct}%</strong> à <strong>${calData.rmse_after_pct}%</strong> !<br/>Constantes recalées envoyées à <code>kinetics.py</code>`
-          : `Constantes actives : <code>μ_max=${s.parameters_used.mu_max_acid}</code>, <code>q_pha=${s.parameters_used.q_pha_max}</code>`,
-        formulaHtml: `<code>ParameterAutoCalibrator.calibrate()</code> — Simplexe de Nelder-Mead borné minimisant l'écart quadratique sur ΔEC(t), DO(t) et masse finale.`
-      })
+      id: 'PY_CALIB', col: 3, holon: 'H3 MÉMOIRE IA', title: 'Auto-Calibration & Base SQLite',
+      file: 'digital_twin.py', color: '#8b5cf6', layer: 'CONTROL', scopeType: 'CALIBRATION',
+      desc: "Archive tous les cycles dans SQLite et ajuste les constantes du modèle au vrai consortium microbien de Clamart.",
+      inputs: (s) => `Courbes sondes <code>ESP32_REAL</code> + Pesée finale récoltée (Lot <span class="val-in">${s.batch_id.slice(-6)}</span>)`,
+      outputs: (s) => calData ? `Erreur RMSE : <span class="val-live">${calData.rmse_before_pct}% &rarr; ${calData.rmse_after_pct}%</span>` : `<code>μ_max=${s.parameters_used.mu_max_acid}</code> &bull; <code>Y_vfa=${s.parameters_used.y_vfa_carb}</code>`,
+      transform: "Exécute l'optimisation du simplexe de <code>Nelder-Mead</code> pour minimiser l'écart entre prédiction et réalité, puis réinjecte les 4 constantes apprises dans le moteur RK4."
     },
 
-    // --- COL 4: BIORÉACTEUR & EXTRACTION (x=704, w=186) ---
+    // ================= COL 4: BIORÉACTEUR & EXTRACTION =================
     {
-      id: 'PY_ACIDO', colIdx: 4, holon: 'H0', cat: 'FERMENTATION ANAÉROBIE', title: 'Cinétique Acidogenèse',
-      x: 704, y: 42, w: 186, h: 102, color: '#10b981', layer: 'MATTER',
-      files: ['kinetics.py', 'metabolic_flux.py'],
-      status: (s, pt) => pt.t < 36.5 ? 'ACTIVE' : 'OK',
-      metrics: (s, pt) => [`Sucres: ${pt.carb} → AGV: ${pt.vfa}g/L`, `Impairs 3HV: ${s.vfa_spectrum.odd_chain_pct}%`],
-      barPct: (s, pt) => Math.min(100, (pt.vfa / Math.max(1, s.events.peak_vfa_g_l)) * 100),
-      scopeType: 'KINETICS',
-      inspect: (s, pt) => ({
-        inHtml: `Glucides restants = <strong>${pt.carb} g/L</strong> | pH = <strong>${pt.ph}</strong>`,
-        outHtml: `AGV totaux = <strong>${pt.vfa} g/L</strong> (Pic = ${s.events.peak_vfa_g_l} g/L)<br/>C2=${s.vfa_spectrum.c2_acetate_g_l} | C3=${s.vfa_spectrum.c3_propionate_g_l} | C4=${s.vfa_spectrum.c4_butyrate_g_l} g/L`,
-        formulaHtml: `<code>Holon0Engine._derivatives()</code> — Cinétique de Monod-Haldane couplée à l'inhibition par acides non dissociés <code>HVFA = VFA / (1 + 10^(pH - pKa))</code>.`
-      })
+      id: 'PY_ACIDO', col: 4, holon: 'H0 BIOLOGIE', title: 'Cinétique Acidogenèse (Phase 1)',
+      file: 'kinetics.py', color: '#10b981', layer: 'MATTER', scopeType: 'KINETICS',
+      desc: "Modélise la digestion anaérobie des glucides solubles en cocktail d'acides gras volatils (C2 à C5).",
+      inputs: (s, pt) => `Glucides = <span class="val-in">${pt.carb} g/L</span> &bull; Biomasse acidogène &bull; pH = <span class="val-in">${pt.ph}</span>`,
+      outputs: (s, pt) => `AGV produits = <span class="val-live">${pt.vfa} g/L</span> &bull; Fraction impaire 3HV = <span class="val-live">${s.vfa_spectrum.odd_chain_pct}%</span>`,
+      transform: "Intègre par Runge-Kutta d'ordre 4 (RK4) la loi de Monod-Haldane freinée par la forme protonée toxique <code>HVFA = VFA / (1 + 10^(pH - 4,76))</code>."
     },
     {
-      id: 'PY_BIOSYNTH', colIdx: 4, holon: 'H0', cat: 'SYNTHÈSE MOLÉCULAIRE', title: 'Moteur 4 Programmes',
-      x: 704, y: 160, w: 186, h: 102, color: '#10b981', layer: 'MATTER',
-      files: ['multi_molecules.py'],
-      status: (s, pt) => pt.t >= 30.0 ? 'ACTIVE' : 'OK',
-      metrics: (s, pt) => [`Cible: ${pt.target_mol_g_l} g/L (${pt.pha_pct}%)`, `3HV: ${s.products.hv_mol_pct}% | d33: ${s.products.d33_pc_n}`],
-      barPct: (s, pt) => Math.min(100, (pt.target_mol_g_l / 10.0) * 100),
-      scopeType: 'KINETICS',
-      inspect: (s, pt) => ({
-        inHtml: `AGV précurseurs + Programme actif <code>${s.program.code}</code>`,
-        outHtml: `Concentration cible = <strong>${pt.target_mol_g_l} g/L</strong><br/>Fraction 3HV = <strong>${s.products.hv_mol_pct} mol%</strong> (Piézo d33 = ${s.products.d33_pc_n} pC/N)`,
-        formulaHtml: `<code>MultiMoleculeEngine.simulate_batch()</code> — Intégration RK4 à sous-pas <code>dt=0.05h</code> pour PHBV, monomère (R)-3HB, élongation C6/C8 ou rhamnolipides.`
-      })
+      id: 'PY_BIOSYNTH', col: 4, holon: 'H0 RAFFINAGE', title: 'Moteur Multi-Molécules (4 Prog.)',
+      file: 'multi_molecules.py', color: '#10b981', layer: 'MATTER', scopeType: 'KINETICS',
+      desc: "Convertit le bouillon d'AGV ou les lipides du marc en la molécule cible correspondant au programme choisi.",
+      inputs: (s, pt) => `AGV = <span class="val-in">${pt.vfa} g/L</span> &bull; O2 = <span class="val-in">${pt.do_mg_l} mg/L</span> &bull; Carence azote (36,5h)`,
+      outputs: (s, pt) => `Molécule cible = <span class="val-live">${pt.target_mol_g_l} g/L</span> &bull; 3HV = <span class="val-live">${s.products.hv_mol_pct}%</span>`,
+      transform: "Sous carence azotée aérobie (Prog 1-2), les bactéries polymérisent les AGV en granules PHBV intracellulaires ; en anaérobie (Prog 3), élongation inverse β en huile C6/C8."
     },
     {
-      id: 'PY_THERMO_C', colIdx: 4, holon: 'H0+', cat: 'CONSERVATION ATOMIQUE', title: 'Bilan Carbone & Therm.',
-      x: 704, y: 278, w: 186, h: 102, color: '#22c55e', layer: 'MATTER',
-      files: ['thermodynamics_flux.py'],
-      status: () => 'OK',
-      metrics: (s) => [`Clôture C: ${s.carbon_balance.mass_balance_closure_pct}% (${s.carbon_balance.total_carbon_input_g}g)`, `Chauffe: ${s.thermal_balance.thermal_heating_kwh} kWh`],
-      barPct: (s) => s.carbon_balance.carbon_sequestered_in_products_pct,
-      scopeType: 'CARBON',
-      inspect: (s) => ({
-        inHtml: `Carbone entrant total = <strong>${s.carbon_balance.total_carbon_input_g} g C</strong> (${s.carbon_balance.c_input_biowaste_g}g déchets + ${s.carbon_balance.c_input_caco3_shells_g}g coquilles)`,
-        outHtml: `Grade A : <strong>${s.carbon_balance.c_out_grade_a_molecule_g} g C</strong> | Grade B : <strong>${s.carbon_balance.c_out_grade_b_biostimulant_g} g C</strong><br/>Grade C : <strong>${s.carbon_balance.c_out_grade_c_myco_substrate_g} g C</strong> | CO2 : <strong>${s.carbon_balance.c_out_biogenic_co2_g} g C</strong>`,
-        formulaHtml: `<code>CarbonAndThermalBalanceEngine</code> — Vérifie <code>∑ C_sortant / ∑ C_entrant = 100.0 %</code> et soustrait l'exothermie aérobie (<code>14.2 kJ/g O2</code>) de la chauffe.`
-      })
+      id: 'PY_THERMO_C', col: 4, holon: 'H0+ PHYSIQUE', title: 'Bilan Carbone 100% & Thermique',
+      file: 'thermodynamics_flux.py', color: '#22c55e', layer: 'MATTER', scopeType: 'CARBON',
+      desc: "Garantit la rigueur physique du jumeau en bouclant 100 % des atomes de carbone et le bilan énergétique.",
+      inputs: (s) => `Carbone total entré = <span class="val-in">${s.carbon_balance.total_carbon_input_g} g C</span> (déchets + CaCO3 fondu)`,
+      outputs: (s) => `Clôture = <span class="val-live">${s.carbon_balance.mass_balance_closure_pct}%</span> &bull; Séquestré A+B+C = <span class="val-live">${s.carbon_balance.carbon_sequestered_in_products_pct}%</span>`,
+      transform: "Comptabilise la fraction massique de carbone de chaque flux (<code>w_C</code>) et résout <code>m·Cp·dT/dt = Q_exothermie_O2 + P_SSR - U·A·ΔT</code>."
     },
     {
-      id: 'PY_DOWNSTREAM', colIdx: 4, holon: 'H2', cat: 'EXTRACTION SANS SOLVANT', title: 'Lyse 70°C & Séparation',
-      x: 704, y: 396, w: 186, h: 102, color: '#059669', layer: 'MATTER',
-      files: ['downstream_extraction.py'],
-      status: (s, pt) => pt.t >= 71.0 ? 'ACTIVE' : 'OK',
-      metrics: (s) => [`Masse molaire: ${s.products.grade_a_mw_kda} kDa`, `Pureté extraite: ${s.products.grade_a_purity_pct}%`],
-      barPct: (s) => s.products.grade_a_purity_pct,
-      scopeType: 'KINETICS',
-      inspect: (s) => ({
-        inHtml: `Biomasse riche en granules + Carbonate de sodium Na2CO3 0,08 M à 70–80 °C`,
-        outHtml: `Masse récupérée = <strong>${s.products.grade_a_mass_g} g</strong> | Pureté = <strong>${s.products.grade_a_purity_pct} %</strong><br/>Masse molaire Mw = <strong>${s.products.grade_a_mw_kda} kDa</strong>`,
-        formulaHtml: `<code>GreenPHAExtractor.simulate_extraction()</code> — Solubilisation thermique des débris NPCM et cinétique de coupure d'ester aléatoire de Kuhn-Mark-Houwink.`
-      })
+      id: 'PY_DOWNSTREAM', col: 4, holon: 'H2 EXTRACTION', title: 'Lyse Alcaline Douce & Lavage',
+      file: 'downstream_extraction.py', color: '#059669', layer: 'MATTER', scopeType: 'KINETICS',
+      desc: "Ouvre les enveloppes bactériennes dans l'eau chaude carbonatée pour récupérer les granules purs sans solvant.",
+      inputs: (s) => `Biomasse chargée + <code>Na2CO3 0,08M</code> à <span class="val-in">70–80 °C</span> + Essorage 800 RPM`,
+      outputs: (s) => `Récupéré = <span class="val-live">${s.products.grade_a_mass_g} g</span> &bull; Pureté = <span class="val-live">${s.products.grade_a_purity_pct}%</span> &bull; Mw = <span class="val-live">${s.products.grade_a_mw_kda} kDa</span>`,
+      transform: "Solubilise les protéines membranaires (NPCM → Grade B) tout en modélisant la coupure aléatoire des liaisons ester (Kuhn-Mark-Houwink) pour préserver le poids moléculaire."
     },
 
-    // --- COL 5: QUALITÉ LASER & PRODUITS (x=936, w=186) ---
+    // ================= COL 5: QUALITÉ LASER & PRODUITS =================
     {
-      id: 'PY_RAMAN', colIdx: 5, holon: 'H3', cat: 'SPECTROMÉTRIE OPTIQUE', title: 'OpenRAMAN 532 nm',
-      x: 936, y: 42, w: 186, h: 102, color: '#06b6d4', layer: 'VALUE',
-      files: ['openraman.py'],
-      status: () => 'ACTIVE',
-      metrics: (s) => coaData
-        ? [`Pur: ${coaData.raman_analysis.purity_estimate_pct}% | Xc: ${coaData.raman_analysis.crystallinity_index_pct}%`, `Amide I (1655): ${coaData.amide_i_1655_protein_residue_pct}%`]
-        : [`Pics 1724/1740 cm⁻¹`, `Cristallinité: ${s.products.crystallinity_pct}%`],
-      barPct: (s) => coaData ? coaData.raman_analysis.purity_estimate_pct : s.products.grade_a_purity_pct,
-      scopeType: 'RAMAN',
-      inspect: () => ({
-        inHtml: `Spectre CCD Toshiba TCD1304 (3648 px, réseau 1800 tr/mm, fente 15 µm)`,
-        outHtml: coaData
-          ? `Pureté Raman = <strong>${coaData.raman_analysis.purity_estimate_pct} %</strong> | Cristallinité Xc = <strong>${coaData.raman_analysis.crystallinity_index_pct} %</strong><br/>Résidu protéique 1655 cm⁻¹ = <strong>${coaData.amide_i_1655_protein_residue_pct} %</strong>`
-          : `Chargement du spectre...`,
-        formulaHtml: `<code>OpenRamanPipeline</code> — Lissage polynomial Savitzky-Golay, soustraction de fluorescence itérative et déconvolution des bandes C=O 1724 / 1740 cm⁻¹.`
-      })
+      id: 'PY_RAMAN', col: 5, holon: 'H3 OPTIQUE', title: 'Spectromètre OpenRAMAN 532nm',
+      file: 'openraman.py', color: '#06b6d4', layer: 'VALUE', scopeType: 'RAMAN',
+      desc: "Vérifie sur place en 30 secondes l'identité moléculaire et l'absence de résidus biologiques avant vente.",
+      inputs: () => `Poudre séchée éclairée à <code>532 nm</code> &bull; Capteur CCD 3648 pixels (11 cm⁻¹)`,
+      outputs: (s) => coaData ? `Pureté = <span class="val-live">${coaData.raman_analysis.purity_estimate_pct}%</span> &bull; Cristallinité = <span class="val-live">${coaData.raman_analysis.crystallinity_index_pct}%</span>` : `Pureté estimée = <span class="val-live">${s.products.grade_a_purity_pct}%</span>`,
+      transform: "Lissage Savitzky-Golay, soustraction polynomiale de la fluorescence, intégration du doublet ester <code>1724/1740 cm⁻¹</code> et contrôle d'absence Amide I à <code>1655 cm⁻¹</code>."
     },
     {
-      id: 'PY_LEDGER', colIdx: 5, holon: 'H2/H3', cat: 'CONFORMITÉ & TRAÇABILITÉ', title: 'Ecocert & Passeport UE',
-      x: 936, y: 160, w: 186, h: 102, color: '#6366f1', layer: 'VALUE',
-      files: ['ecocert_validator.py', 'knowledge_ledger.py'],
-      status: () => 'OK',
-      metrics: (s) => [`UAB Bio: Conforme`, `IC95%: [${s.bayesian_posterior.ci_95_low_g}–${s.bayesian_posterior.ci_95_high_g}g]`],
-      barPct: () => 100,
-      scopeType: 'RAMAN',
-      inspect: (s) => ({
-        inHtml: `Analyse métaux lourds/pathogènes + Empreinte spectrale Raman`,
-        outHtml: `Statut UAB = <strong>APPROVED_UAB</strong> | 100 % Carbone biogénique EN 16640<br/>Hash SHA-256 : <code>${coaData ? coaData.coa_sha256.slice(0, 20) + '...' : 'Prêt'}</code>`,
-        formulaHtml: `<code>EcocertUABAuditor</code> + <code>KnowledgeLedgerManager</code> — Chaînage cryptographique SHA-256 et mise à jour bayésienne conjuguée Normale-Normale.`
-      })
+      id: 'PY_LEDGER', col: 5, holon: 'H2 / H3 AUDIT', title: 'Audit Ecocert & Passeport UE',
+      file: 'ecocert_validator.py', color: '#6366f1', layer: 'VALUE', scopeType: 'RAMAN',
+      desc: "Vérifie la conformité réglementaire européenne et scelle un Certificat d'Analyse cryptographique infalsifiable.",
+      inputs: () => `Spectre Raman + Seuils métaux/pathogènes UE 2019/1009 &amp; ESPR 2024/1781`,
+      outputs: (s) => `Statut = <span class="val-live">APPROVED_UAB</span> &bull; IC95% = <span class="val-live">[${s.bayesian_posterior.ci_95_low_g}–${s.bayesian_posterior.ci_95_high_g}g]</span>`,
+      transform: "Vérifie 0 solvant / 0 OGM / 0 microplastique, met à jour l'espérance bayésienne conjuguée et chaîne le condensat <code>SHA-256</code> au bloc précédent du registre."
     },
     {
-      id: 'OUT_A', colIdx: 5, holon: 'SORTIE A', cat: 'PRODUIT HAUTE VALEUR', title: 'Produit Grade A Pur',
-      x: 936, y: 278, w: 186, h: 102, color: '#10b981', layer: 'VALUE',
-      files: ['UE 2023/2055 Sans Microplastique'],
-      status: () => 'ACTIVE',
-      metrics: (s) => [`Masse: ${s.products.grade_a_mass_g} g`, `Valeur: +${s.products.grade_a_value_eur} € (${s.products.grade_a_unit_price_eur_kg}€/kg)`],
-      barPct: (s) => Math.min(100, (s.products.grade_a_value_eur / 25.0) * 100),
-      scopeType: 'ECONOMICS',
-      inspect: (s) => ({
-        inHtml: `Poudre/huile purifiée et certifiée par OpenRAMAN`,
-        outHtml: `<strong>${s.products.grade_a_mass_g} g</strong> de <em>${s.products.grade_a_label}</em><br/>Chiffre d'affaires Grade A : <strong>+${s.products.grade_a_value_eur} €</strong>`,
-        formulaHtml: `Débouchés directs IDF : <strong>${s.program.target_buyers}</strong> (${s.program.regulatory_driver}).`
-      })
+      id: 'OUT_A', col: 5, holon: 'SORTIE NOBLE A', title: 'Produit Grade A Commercialisable',
+      file: 'Marché B2B IDF', color: '#10b981', layer: 'VALUE', scopeType: 'KINETICS',
+      desc: "Ingrédient biosourcé haute valeur prêt à livrer aux formulateurs cosmétiques, medtech ou chimie fine.",
+      inputs: (s) => `<span class="val-in">${s.products.grade_a_mass_g} g</span> purifiés + Passeport Numérique Européen signé`,
+      outputs: (s) => `CA Grade A = <span class="val-live">+${s.products.grade_a_value_eur.toFixed(2)} €</span> (Prix : <span class="val-live">${s.products.grade_a_unit_price_eur_kg} €/kg</span>)`,
+      transform: "Valorisation directe sur le marché de substitution réglementaire (interdiction européenne des microplastiques UE 2023/2055 et zéro déforestation huile de palme)."
     },
     {
-      id: 'OUT_BC', colIdx: 5, holon: 'SORTIES B&C', cat: 'ÉCONOMIE CIRCULAIRE', title: 'Biostimulant B & Marc C',
-      x: 936, y: 396, w: 186, h: 102, color: '#84cc16', layer: 'VALUE',
-      files: ['NF U 42-001 / Champignonnières'],
-      status: () => 'OK',
-      metrics: (s) => [`B: ${s.products.grade_b_biostimulant_l} L | C: ${s.products.grade_c_substrate_kg} kg`, `Revenu B+C: +${s.products.secondary_co_products_eur} €`],
-      barPct: (s) => Math.min(100, (s.products.secondary_co_products_eur / 50.0) * 100),
-      scopeType: 'ECONOMICS',
-      inspect: (s) => ({
-        inHtml: `Surnageant riche en acides aminés + Ca²⁺ (73h) &amp; Gâteau lignocellulosique essoré (36h)`,
-        outHtml: `Engrais UAB Grade B = <strong>${s.products.grade_b_biostimulant_l} L</strong><br/>Substrat pleurotes Grade C = <strong>${s.products.grade_c_substrate_kg} kg</strong> (+${s.products.secondary_co_products_eur} €)`,
-        formulaHtml: `Zéro déchet liquide ni solide : 100 % de l'eau et des fibres non fermentées deviennent des intrants agricoles urbains à Clamart.`
-      })
+      id: 'OUT_BC', col: 5, holon: 'SORTIES B & C', title: 'Engrais Peptides B & Substrat C',
+      file: 'Circuit Court < 1 km', color: '#84cc16', layer: 'VALUE', scopeType: 'CARBON',
+      desc: "Valorise 100 % de la fraction liquide et fibreuse restante auprès des maraîchers et champignonnières urbaines.",
+      inputs: (s) => `Surnageant lysé (<span class="val-in">${s.products.grade_b_biostimulant_l} L</span>) + Gâteau essoré (<span class="val-in">${s.products.grade_c_substrate_kg} kg</span>)`,
+      outputs: (s) => `Revenu circulaire B+C = <span class="val-live">+${s.products.secondary_co_products_eur.toFixed(2)} € / cycle</span>`,
+      transform: "Les acides aminés bactériens chélatent le calcium dissous des coquilles d'œufs en biostimulant racinaire (4,50 €/L), et la fibre pasteurisée nourrit les pleurotes (1,20–1,60 €/kg)."
     },
 
-    // --- COL 6: BIOÉCONOMIE TERRITORIALE CLAMART (x=1168, w=196) ---
+    // ================= COL 6: BIOÉCONOMIE CLAMART =================
     {
-      id: 'PY_ARBITRAGE', colIdx: 6, holon: 'H4', cat: 'ORDONNANCEUR FLOTTE B2B', title: 'Arbitrage & Substitution',
-      x: 1168, y: 78, w: 196, h: 175, color: '#8b5cf6', layer: 'VALUE',
-      files: ['bioeconomy_os.py', 'clamart_hub.py'],
-      status: () => 'ACTIVE',
-      metrics: () => arbData
-        ? [`Gain vs Compost: ×${arbData.cycle_economics.bioeconomy_value_multiplier_x}`, `Flotte 6 tamb.: +${arbData.cycle_economics.annual_fleet_net_cashflow_eur}€/an`, `Ville: +${arbData.cycle_economics.annual_municipal_savings_eur}€/an sauvés`]
-        : [`Calcul d'arbitrage...`, `--`],
-      barPct: () => 88,
-      scopeType: 'ARBITRAGE',
-      inspect: () => ({
-        inHtml: `5 flux urbains de Clamart (pain, marc café, fruits Trosy, cantines, coquilles) + prix B2B`,
-        outHtml: arbData
-          ? `Multiplicateur vs compostage : <strong>×${arbData.cycle_economics.bioeconomy_value_multiplier_x}</strong><br/>Substitution : <strong>${arbData.petrochemical_substitution_annual.palm_kernel_oil_c6_c8_replaced_kg_yr} kg/an</strong> huile palmiste &amp; <strong>${arbData.petrochemical_substitution_annual.chiral_pharma_building_blocks_kg_yr} kg/an</strong> synthons`
-          : `--`,
-        formulaHtml: `<code>BioeconomyArbitrageOptimizer.optimize_cycle_dispatch()</code> — Alloue dynamiquement les tambours aux molécules maximisant la marge horaire (€/h).`
-      })
+      id: 'PY_ARBITRAGE', col: 6, holon: 'H4 TERRITOIRE', title: 'Arbitrage B2B & Dé-Pétrolisation',
+      file: 'bioeconomy_os.py', color: '#8b5cf6', layer: 'VALUE', scopeType: 'EMERGENCE',
+      desc: "Répartit optimalement les gisements des commerces de Clamart sur une flotte de tambours selon les commandes.",
+      inputs: () => `Gisements boulangeries, cafés, marché du Trosy + Carnet de prix B2B`,
+      outputs: () => arbData ? `Multiplicateur = <span class="val-live">×${arbData.cycle_economics.bioeconomy_value_multiplier_x}</span> vs compost &bull; Ville : <span class="val-live">+${arbData.cycle_economics.annual_municipal_savings_eur}€/an</span>` : `--`,
+      transform: "Classe les 4 programmes par marge nette horaire (€/h de réacteur) sous contrainte de demande et calcule les kg de plastiques fossiles et d'huile de palme évités."
     },
     {
-      id: 'PY_EMERGENCE', colIdx: 6, holon: 'H5', cat: 'ÉMERGENCE 2027-2030 & LCA', title: 'Réseau Clamart & Climat',
-      x: 1168, y: 285, w: 196, h: 175, color: '#ec4899', layer: 'VALUE',
-      files: ['bioeconomy_os.py', 'impact_metrics.py'],
-      status: () => 'ACTIVE',
-      metrics: (s) => emData
-        ? [`Cycle net: +${s.economics.net_margin_batch_eur} €`, `36 mois (0 dette): ${emData.final_month_36.active_drums_clamart} tambours`, `CO2 évité: -${s.lca.total_co2_eq_avoided_kg} kg/lot`]
-        : [`Cycle net: +${s.economics.net_margin_batch_eur} €`, `CO2: -${s.lca.total_co2_eq_avoided_kg} kg`],
-      barPct: () => 95,
-      scopeType: 'EMERGENCE',
-      inspect: (s) => ({
-        inHtml: `Amorçage Mars 2027 = <strong>3 250 €</strong> (1 tambour + OpenRAMAN + local) &amp; 65 % réinvestis`,
-        outHtml: emData
-          ? `Parc autofinancé M+36 = <strong>${emData.final_month_36.active_drums_clamart} machines</strong> sur 6 quartiers<br/>Run-rate net = <strong>+${emData.final_month_36.annualized_runrate_net_eur.toLocaleString('fr-FR')} €/an</strong> (Gain IA fédérée : +${emData.final_month_36.federated_yield_gain_pct}%)`
-          : `VAN 10 ans (1 tambour) = <strong>+${s.economics.npv_10y_eur} €</strong>`,
-        formulaHtml: `<code>ClamartHolarchicNetworkSimulator</code> + <code>SocietalImpactCalculator</code> (ISO-14040) — Croissance fractale autofinancée sans dette bancaire.`
-      })
+      id: 'PY_EMERGENCE', col: 6, holon: 'H5 PARADIGME', title: 'Émergence Autofinancée Clamart',
+      file: 'impact_metrics.py', color: '#ec4899', layer: 'VALUE', scopeType: 'EMERGENCE',
+      desc: "Simule comment 1 machine financée avec 3 250 € en mars 2027 multiplie le réseau sans dette bancaire sur 3 ans.",
+      inputs: (s) => `Marge nette = <span class="val-in">+${s.economics.net_margin_batch_eur.toFixed(2)} €/cycle</span> &bull; 65 % des gains réinvestis`,
+      outputs: (s) => emData ? `À 36 mois : <span class="val-live">${emData.final_month_36.active_drums_clamart} machines</span> &bull; <span class="val-live">+${emData.final_month_36.annualized_runrate_net_eur.toLocaleString('fr-FR')} €/an</span> &bull; <span class="val-live">-${s.lca.total_co2_eq_avoided_kg} kg CO2e/lot</span>` : `--`,
+      transform: "Dès que la cagnotte nette cumulée atteint <code>1 100 €</code>, un nouveau tambour est assemblé ; le partage SHA-256 des lots améliore le rendement global de <code>+22 %</code>."
     }
   ];
 
-  // ==================== DIRECTED CAUSAL EDGES + 2 CLOSED FEEDBACK LOOPS ====================
+  // ==================== DIRECTED CAUSAL WIRES + 2 FEEDBACK LOOPS ====================
   const EDGES = [
-    // Col 1 -> Col 2 / Col 4
     { from: 'IN_BIOWASTE', to: 'HW_HX711', layer: 'MATTER', col: '#f59e0b', active: (t) => t <= 4.0 },
     { from: 'IN_BIOWASTE', to: 'PY_ACIDO', layer: 'MATTER', col: '#f59e0b', active: (t) => t <= 36.5 },
     { from: 'IN_WATER_TARE', to: 'HW_HX711', layer: 'CONTROL', col: '#38bdf8', active: (t) => t <= 3.0 },
@@ -901,7 +784,6 @@
     { from: 'IN_AMBIENT', to: 'PY_THERMO_C', layer: 'MATTER', col: '#94a3b8', active: () => true },
     { from: 'IN_AMBIENT', to: 'PY_DOWNSTREAM', layer: 'MATTER', col: '#94a3b8', active: (t) => t >= 70.0 },
 
-    // Col 2 -> Col 3 & Col 4
     { from: 'HW_HX711', to: 'PY_STOICH', layer: 'CONTROL', col: '#38bdf8', active: () => true },
     { from: 'HW_PROBES', to: 'PY_STOICH', layer: 'CONTROL', col: '#38bdf8', active: () => true },
     { from: 'HW_PROBES', to: 'PY_EKF', layer: 'CONTROL', col: '#06b6d4', active: () => true },
@@ -910,17 +792,14 @@
     { from: 'HW_GAS', to: 'PY_THERMO_C', layer: 'MATTER', col: '#0ea5e9', active: () => true },
     { from: 'HW_DRUM', to: 'PY_BIOSYNTH', layer: 'CONTROL', col: '#0284c7', active: () => true },
 
-    // Col 3 -> Col 3 / Col 4
     { from: 'PY_STOICH', to: 'PY_NMPC', layer: 'CONTROL', col: '#14b8a6', active: () => true },
     { from: 'PY_EKF', to: 'PY_NMPC', layer: 'CONTROL', col: '#06b6d4', active: () => true },
     { from: 'PY_STOICH', to: 'PY_BIOSYNTH', layer: 'CONTROL', col: '#14b8a6', active: () => true },
 
-    // FEEDBACK LOOP 1: NMPC (Col 3) -> HW_DRUM (Col 2)
-    { from: 'PY_NMPC', to: 'HW_DRUM', layer: 'CONTROL', col: '#f59e0b', feedbackBus: 1, active: () => true },
-    // FEEDBACK LOOP 2: Auto-Calibrator SQLite (Col 3) -> Kinetics/Biosynth (Col 4)
-    { from: 'PY_CALIB', to: 'PY_ACIDO', layer: 'CONTROL', col: '#a855f7', feedbackBus: 2, active: () => Boolean(calData) },
+    // Closed Feedback Loops
+    { from: 'PY_NMPC', to: 'HW_DRUM', layer: 'CONTROL', col: '#f59e0b', feedback: 1, active: () => true },
+    { from: 'PY_CALIB', to: 'PY_ACIDO', layer: 'CONTROL', col: '#a855f7', feedback: 2, active: () => Boolean(calData) },
 
-    // Col 4 internal & -> Col 5
     { from: 'PY_ACIDO', to: 'PY_BIOSYNTH', layer: 'MATTER', col: '#10b981', active: () => true },
     { from: 'PY_ACIDO', to: 'OUT_BC', layer: 'MATTER', col: '#84cc16', active: (t) => t >= 35.5 },
     { from: 'PY_BIOSYNTH', to: 'PY_THERMO_C', layer: 'MATTER', col: '#22c55e', active: () => true },
@@ -929,7 +808,6 @@
     { from: 'PY_DOWNSTREAM', to: 'OUT_A', layer: 'VALUE', col: '#10b981', active: (t) => t >= 71.0 },
     { from: 'PY_DOWNSTREAM', to: 'OUT_BC', layer: 'VALUE', col: '#84cc16', active: (t) => t >= 71.0 },
 
-    // Col 5 -> Col 5 & Col 6
     { from: 'PY_RAMAN', to: 'PY_LEDGER', layer: 'VALUE', col: '#6366f1', active: (t) => t >= 71.0 },
     { from: 'PY_LEDGER', to: 'OUT_A', layer: 'VALUE', col: '#6366f1', active: (t) => t >= 71.0 },
     { from: 'OUT_A', to: 'PY_ARBITRAGE', layer: 'VALUE', col: '#8b5cf6', active: () => true },
@@ -938,7 +816,166 @@
     { from: 'OUT_A', to: 'PY_EMERGENCE', layer: 'VALUE', col: '#ec4899', active: () => true }
   ];
 
-  // ==================== API FETCHING & STATE SYNC ====================
+  // ==================== DOM CARDS CREATION & LIVE UPDATES ====================
+  function buildInitialCards() {
+    NODES.forEach(n => {
+      const colEl = document.getElementById(`col-${n.col}`);
+      const card = document.createElement('div');
+      card.className = 'node-card';
+      card.id = `card-${n.id}`;
+      card.onclick = () => {
+        selectedNodeId = n.id;
+        updateCardsAndWires();
+      };
+
+      card.innerHTML = `
+        ${n.col > 1 ? '<span class="port-in"></span>' : ''}
+        ${n.col < 6 ? '<span class="port-out"></span>' : ''}
+        <div class="nc-top-bar" style="background:${n.color};"></div>
+        <div class="nc-head">
+          <div>
+            <div class="nc-holon">${n.holon}</div>
+            <div class="nc-title">${n.title}</div>
+          </div>
+          <span class="nc-file">${n.file}</span>
+        </div>
+        <div class="nc-body">
+          <div class="sec-block s-desc">
+            <span class="sec-lbl">1. Description</span>
+            <div class="sec-txt">${n.desc}</div>
+          </div>
+          <div class="sec-block s-in">
+            <span class="sec-lbl">2. Inputs (Entrées)</span>
+            <div class="sec-txt" id="in-${n.id}">--</div>
+          </div>
+          <div class="sec-block s-out">
+            <span class="sec-lbl">3. Outputs (Sorties)</span>
+            <div class="sec-txt" id="out-${n.id}">--</div>
+          </div>
+          <div class="sec-block s-tf">
+            <span class="sec-lbl">4. Transformation (Inputs &rarr; Outputs)</span>
+            <div class="sec-txt">${n.transform}</div>
+          </div>
+        </div>
+      `;
+      colEl.appendChild(card);
+    });
+  }
+
+  function posRelativeToBoard(el, board) {
+    let x = 0, y = 0, cur = el;
+    while (cur && cur !== board) {
+      x += cur.offsetLeft;
+      y += cur.offsetTop;
+      cur = cur.offsetParent;
+    }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+  }
+
+  function updateCardsAndWires() {
+    if (!simData) return;
+    const idx = parseInt(document.getElementById('t-scrub').value);
+    const pt = simData.trajectory[Math.min(idx, simData.trajectory.length - 1)];
+
+    const upstreamIds = new Set();
+    const downstreamIds = new Set();
+    EDGES.forEach(e => {
+      if (e.to === selectedNodeId) upstreamIds.add(e.from);
+      if (e.from === selectedNodeId) downstreamIds.add(e.to);
+    });
+
+    NODES.forEach(n => {
+      document.getElementById(`in-${n.id}`).innerHTML = n.inputs(simData, pt);
+      document.getElementById(`out-${n.id}`).innerHTML = n.outputs(simData, pt);
+
+      const card = document.getElementById(`card-${n.id}`);
+      const layerOk = (activeLayer === 'ALL' || n.layer === activeLayer || n.id === selectedNodeId);
+      card.classList.toggle('selected', n.id === selectedNodeId);
+      card.classList.toggle('upstream', upstreamIds.has(n.id) && n.id !== selectedNodeId);
+      card.classList.toggle('downstream', downstreamIds.has(n.id) && n.id !== selectedNodeId);
+      card.classList.toggle('dimmed', !layerOk);
+    });
+
+    drawSvgWires(pt);
+    refreshBottomDock(idx);
+  }
+
+  function drawSvgWires(pt) {
+    const board = document.getElementById('board-inner');
+    const svg = document.getElementById('wires-svg');
+    const bw = board.scrollWidth, bh = board.scrollHeight;
+    svg.setAttribute('viewBox', `0 0 ${bw} ${bh}`);
+    svg.setAttribute('width', bw);
+    svg.setAttribute('height', bh);
+
+    const rectMap = {};
+    NODES.forEach(n => {
+      rectMap[n.id] = posRelativeToBoard(document.getElementById(`card-${n.id}`), board);
+    });
+
+    let pathsHtml = '';
+    EDGES.forEach(e => {
+      const r1 = rectMap[e.from], r2 = rectMap[e.to];
+      if (!r1 || !r2) return;
+
+      const layerOk = (activeLayer === 'ALL' || e.layer === activeLayer);
+      const isDirect = (e.from === selectedNodeId || e.to === selectedNodeId);
+      const isAct = e.active(pt.t);
+      const crisisBoost = (e.feedback === 1 && crisisData);
+      const calBoost = (e.feedback === 2 && calData);
+
+      let d = '';
+      if (e.feedback === 1) {
+        // Feedback loop curving cleanly below Col 3 -> Col 2
+        const x1 = r1.x + r1.w * 0.4, y1 = r1.y + r1.h;
+        const x2 = r2.x + r2.w * 0.6, y2 = r2.y + r2.h;
+        const yBus = bh - 54;
+        d = `M ${x1} ${y1} C ${x1} ${yBus}, ${x2} ${yBus}, ${x2} ${y2}`;
+      } else if (e.feedback === 2) {
+        // Feedback loop from PY_CALIB bottom -> PY_ACIDO left port
+        const x1 = r1.x + r1.w, y1 = r1.y + r1.h * 0.65;
+        const x2 = r2.x, y2 = r2.y + r2.h * 0.5;
+        d = `M ${x1} ${y1} C ${x1 + 34} ${y1}, ${x2 - 34} ${y2}, ${x2} ${y2}`;
+      } else {
+        const x1 = r1.x + r1.w, y1 = r1.y + r1.h * 0.5;
+        const x2 = r2.x, y2 = r2.y + r2.h * 0.5;
+        const dx = Math.max(28, Math.abs(x2 - x1) * 0.52);
+        d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      }
+
+      const opacity = !layerOk ? 0.08 : (isDirect || crisisBoost || calBoost ? 0.95 : 0.38);
+      const baseStroke = crisisBoost ? '#fbbf24' : (calBoost ? '#c084fc' : (isDirect ? e.col : '#475569'));
+      const width = (crisisBoost || calBoost) ? 3.2 : (isDirect ? 2.6 : 1.5);
+      const dashAttr = e.feedback ? 'stroke-dasharray="6 4"' : '';
+
+      pathsHtml += `<path d="${d}" fill="none" stroke="${baseStroke}" stroke-width="${width}" stroke-opacity="${opacity}" ${dashAttr} />`;
+
+      if (layerOk && (isAct || crisisBoost || calBoost)) {
+        const pulseColor = crisisBoost ? '#fde047' : e.col;
+        const cls = (crisisBoost || calBoost) ? 'wire-flow fast' : 'wire-flow';
+        pathsHtml += `<path d="${d}" fill="none" stroke="${pulseColor}" stroke-width="${width + 1.2}" stroke-opacity="${isDirect || crisisBoost ? 1 : 0.75}" class="${cls}" />`;
+      }
+    });
+
+    svg.innerHTML = pathsHtml;
+  }
+
+  // ==================== CONTROLS & OSCILLOSCOPE ====================
+  function setZoom(z) {
+    const zVal = Math.max(0.5, Math.min(1.15, parseFloat(z)));
+    document.getElementById('board-inner').style.zoom = zVal;
+    document.getElementById('zoom-slider').value = Math.round(zVal * 100);
+    document.getElementById('zoom-lbl').textContent = Math.round(zVal * 100) + '%';
+    requestAnimationFrame(() => { if (simData) updateCardsAndWires(); });
+  }
+
+  function setLayerFilter(layer, btnEl) {
+    activeLayer = layer;
+    document.querySelectorAll('#layer-pills button').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+    updateCardsAndWires();
+  }
+
   function getSimPayload() {
     return {
       program_id: document.getElementById('sel-prog').value,
@@ -994,13 +1031,8 @@
 
     document.getElementById('t-scrub').max = simData.trajectory.length - 1;
     document.getElementById('chip-carbon').textContent = `Carbone : ${simData.carbon_balance.mass_balance_closure_pct.toFixed(1)} %`;
-    if (simData.is_calibrated) {
-      document.getElementById('chip-model').textContent = `Modèle : Auto-Calibré Clamart`;
-      document.getElementById('chip-model').className = 'chip';
-    } else {
-      document.getElementById('chip-model').textContent = `Modèle : Constantes Théoriques`;
-      document.getElementById('chip-model').className = 'chip amber';
-    }
+    document.getElementById('chip-model').textContent = simData.is_calibrated ? 'Modèle : Auto-Calibré Clamart' : 'Modèle : Constantes Théoriques';
+    document.getElementById('chip-model').className = simData.is_calibrated ? 'chip' : 'chip amber';
 
     onTimeScrub();
   }
@@ -1023,27 +1055,21 @@
       chip.className = 'chip rose';
       selectedNodeId = 'PY_NMPC';
     }
-    refreshDock();
+    updateCardsAndWires();
   }
 
   async function triggerLiveCalibration() {
     const btn = document.getElementById('btn-autocal');
-    btn.disabled = true;
-    btn.textContent = 'Apprentissage Nelder-Mead...';
+    btn.disabled = true; btn.textContent = 'Apprentissage...';
     const wRes = await fetch('/api/twin/wetlab_stream', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(getSimPayload())
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(getSimPayload())
     });
     const wet = await wRes.json();
     const cRes = await fetch('/api/twin/calibrate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ batch_id: wet.batch_id })
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ batch_id: wet.batch_id })
     });
     calData = await cRes.json();
-    btn.disabled = false;
-    btn.textContent = '✓ Calibré sur Lot Réel';
+    btn.disabled = false; btn.textContent = '✓ Calibré sur Lot Réel';
     selectedNodeId = 'PY_CALIB';
     await reloadAllData();
   }
@@ -1053,12 +1079,6 @@
     calData = null;
     document.getElementById('btn-autocal').textContent = '🔬 Auto-Calibrer sur Lot Réel';
     await reloadAllData();
-  }
-
-  function setLayerFilter(layer, btnEl) {
-    activeLayer = layer;
-    document.querySelectorAll('#layer-pills button').forEach(b => b.classList.remove('active'));
-    btnEl.classList.add('active');
   }
 
   function jumpHour(h) {
@@ -1081,7 +1101,7 @@
     const pIdx = pt.t < 2 ? 0 : (pt.t < 36 ? 1 : (pt.t < 37 ? 2 : (pt.t < 72 ? 3 : 4)));
     document.querySelectorAll('#phase-btns .phase-mini').forEach((b, i) => b.classList.toggle('active', i === pIdx));
 
-    refreshDock();
+    updateCardsAndWires();
   }
 
   function togglePlay() {
@@ -1103,248 +1123,23 @@
         return;
       }
       sc.value = v; onTimeScrub();
-    }, 65);
+    }, 75);
   }
 
-  // ==================== 60 FPS MASTER SYNOPTIC CANVAS RENDERER ====================
-  function cubicPt(p0, p1, p2, p3, u) {
-    const m = 1 - u;
-    return {
-      x: m*m*m*p0.x + 3*m*m*u*p1.x + 3*m*u*u*p2.x + u*u*u*p3.x,
-      y: m*m*m*p0.y + 3*m*m*u*p1.y + 3*m*u*u*p2.y + u*u*u*p3.y
-    };
-  }
-
-  function renderMasterGraph() {
-    if (!simData) {
-      requestAnimationFrame(renderMasterGraph);
-      return;
-    }
-    const cv = document.getElementById('synoptic-master');
-    const ctx = cv.getContext('2d');
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const idx = parseInt(document.getElementById('t-scrub').value);
-    const pt = simData.trajectory[Math.min(idx, simData.trajectory.length - 1)];
-    const now = performance.now() / 1000.0;
-
-    // Column Headers
-    const cols = [
-      { x: 107, t: '1. GISEMENTS & INTRANTS' },
-      { x: 335, t: '2. MATÉRIEL ESP32 (HOLON 1)' },
-      { x: 565, t: '3. OBSERVATEURS & IA' },
-      { x: 797, t: '4. BIORÉACTEUR & EXTRACTION' },
-      { x: 1029, t: '5. QUALITÉ LASER & PRODUITS' },
-      { x: 1266, t: '6. BIOÉCONOMIE CLAMART' }
-    ];
-    ctx.fillStyle = '#64748b';
-    ctx.font = 'bold 10px Inter, Segoe UI, sans-serif';
-    ctx.textAlign = 'center';
-    cols.forEach(c => ctx.fillText(c.t, c.x, 22));
-    ctx.textAlign = 'left';
-
-    const map = {};
-    NODES.forEach(n => { map[n.id] = n; });
-
-    // Connected neighbors of selectedNodeId for causal highlighting
-    const upstreamIds = new Set();
-    const downstreamIds = new Set();
-    EDGES.forEach(e => {
-      if (e.to === selectedNodeId) upstreamIds.add(e.from);
-      if (e.from === selectedNodeId) downstreamIds.add(e.to);
-    });
-
-    // 1. Draw Edges & Flowing Data/Matter Particles
-    EDGES.forEach((e, eIdx) => {
-      const n1 = map[e.from], n2 = map[e.to];
-      const layerMatch = (activeLayer === 'ALL' || e.layer === activeLayer);
-      const isDirect = (e.from === selectedNodeId || e.to === selectedNodeId);
-      const isActiveNow = e.active(pt.t);
-
-      let p0, p1, p2, p3;
-      if (e.feedbackBus === 1) {
-        // Feedback Bus 1: PY_NMPC -> HW_DRUM along y = 526
-        p0 = { x: n1.x + 55, y: n1.y + n1.h };
-        p3 = { x: n2.x + 95, y: n2.y + n2.h };
-        p1 = { x: p0.x, y: 534 };
-        p2 = { x: p3.x, y: 534 };
-      } else if (e.feedbackBus === 2) {
-        // Feedback Bus 2: PY_CALIB -> PY_ACIDO curving via bottom-right channel
-        p0 = { x: n1.x + n1.w - 30, y: n1.y + n1.h };
-        p3 = { x: n2.x + 20, y: n2.y + n2.h };
-        p1 = { x: p0.x + 30, y: 548 };
-        p2 = { x: p3.x - 30, y: 400 };
-      } else {
-        p0 = { x: n1.x + n1.w, y: n1.y + n1.h / 2 };
-        p3 = { x: n2.x, y: n2.y + n2.h / 2 };
-        const dx = Math.max(22, Math.abs(p3.x - p0.x) * 0.5);
-        p1 = { x: p0.x + dx, y: p0.y };
-        p2 = { x: p3.x - dx, y: p3.y };
-      }
-
-      const crisisPulse = (e.feedbackBus === 1 && crisisData);
-      const calPulse = (e.feedbackBus === 2 && calData);
-
-      ctx.save();
-      ctx.globalAlpha = !layerMatch ? 0.12 : (isDirect || crisisPulse || calPulse ? 1.0 : 0.45);
-      ctx.beginPath();
-      ctx.moveTo(p0.x, p0.y);
-      ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
-
-      ctx.strokeStyle = crisisPulse ? '#fbbf24' : (calPulse ? '#c084fc' : (isDirect ? e.col : '#475569'));
-      ctx.lineWidth = (crisisPulse || calPulse) ? 3.0 : (isDirect ? 2.3 : 1.3);
-      if (e.feedbackBus) ctx.setLineDash([5, 4]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      if (layerMatch && (isActiveNow || crisisPulse || calPulse)) {
-        const pCount = (crisisPulse || calPulse) ? 4 : 2;
-        const speed = (crisisPulse || calPulse) ? 0.72 : 0.34;
-        for (let k = 0; k < pCount; k++) {
-          const u = (now * speed + k / pCount + eIdx * 0.11) % 1.0;
-          const ptPos = cubicPt(p0, p1, p2, p3, u);
-          ctx.fillStyle = crisisPulse ? '#fde047' : e.col;
-          ctx.beginPath();
-          ctx.arc(ptPos.x, ptPos.y, isDirect || crisisPulse ? 3.5 : 2.3, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.restore();
-    });
-
-    // Bottom Feedback Bus Labels
-    ctx.fillStyle = crisisData ? '#fbbf24' : '#64748b';
-    ctx.font = 'bold 10px Inter, Segoe UI, sans-serif';
-    ctx.fillText(
-      crisisData
-        ? `⚡ BOUCLE NMPC EN ACTION : ${crisisData.interventions_log[0]?.action || 'CORRECTION AUTO'}`
-        : '↺ Boucle Fermée 1 : Autopilote Prédictif NMPC (6h) → Actionneurs Tambour',
-      250,
-      548
-    );
-    ctx.fillStyle = calData ? '#c084fc' : '#64748b';
-    ctx.fillText(
-      calData
-        ? `✓ BOUCLE SQLITE CALIBRÉE : Constantes apprises injectées dans RK4 (RMSE ${calData.rmse_after_pct}%)`
-        : '↺ Boucle Fermée 2 : Auto-Calibration SQLite (Nelder-Mead) → Paramètres Cinétiques RK4',
-      770,
-      548
-    );
-
-    // 2. Draw All 22 Nodes
-    NODES.forEach(n => {
-      const isSel = (n.id === selectedNodeId);
-      const isHov = (n.id === hoveredNodeId);
-      const isUp = upstreamIds.has(n.id);
-      const isDown = downstreamIds.has(n.id);
-      const layerMatch = (activeLayer === 'ALL' || n.layer === activeLayer);
-
-      ctx.save();
-      if (!layerMatch && !isSel) ctx.globalAlpha = 0.24;
-
-      // Card background & border
-      ctx.fillStyle = isSel ? '#19263e' : '#0f172a';
-      let borderCol = 'rgba(148, 163, 184, 0.26)';
-      if (isSel) borderCol = '#ffffff';
-      else if (isHov) borderCol = n.color;
-      else if (isUp) borderCol = '#38bdf8';
-      else if (isDown) borderCol = '#10b981';
-
-      ctx.strokeStyle = borderCol;
-      ctx.lineWidth = isSel ? 2.5 : ((isUp || isDown || isHov) ? 1.9 : 1.1);
-
-      ctx.beginPath();
-      ctx.roundRect(n.x, n.y, n.w, n.h, 9);
-      ctx.fill();
-      ctx.stroke();
-
-      // Top colored accent strip
-      ctx.fillStyle = n.color;
-      ctx.beginPath();
-      ctx.roundRect(n.x + 1, n.y + 1, n.w - 2, 4, [8, 8, 0, 0]);
-      ctx.fill();
-
-      // Holon tag + Category + Live Status LED
-      const st = n.status(simData, pt);
-      const ledCol = st === 'WARN' ? '#f59e0b' : (st === 'ACTIVE' ? '#10b981' : '#38bdf8');
-      ctx.fillStyle = ledCol;
-      ctx.beginPath();
-      ctx.arc(n.x + n.w - 11, n.y + 15, 3.6, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 8px Inter, Segoe UI, sans-serif';
-      ctx.fillText(`${n.holon} • ${n.cat}`, n.x + 8, n.y + 17);
-
-      // Block Title
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 11px Inter, Segoe UI, sans-serif';
-      ctx.fillText(n.title, n.x + 8, n.y + 33);
-
-      // Python Module Filename
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = '9.5px Consolas, monospace';
-      ctx.fillText(n.files[0], n.x + 8, n.y + 46);
-
-      // Telemetry Readout Lines (2 lines, or 3 on tall Col 6 cards)
-      const lines = n.metrics(simData, pt);
-      ctx.fillStyle = '#090f1c';
-      ctx.beginPath();
-      ctx.roundRect(n.x + 6, n.y + 53, n.w - 12, n.h - 65, 5);
-      ctx.fill();
-
-      ctx.fillStyle = st === 'WARN' ? '#fbbf24' : '#34d399';
-      ctx.font = 'bold 9.5px Consolas, monospace';
-      lines.forEach((ln, li) => {
-        ctx.fillText(ln, n.x + 10, n.y + 66 + li * 14);
-      });
-
-      // Mini bottom progress bar inside block
-      const pct = Math.max(2, Math.min(100, n.barPct(simData, pt) || 0));
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(n.x + 8, n.y + n.h - 7, n.w - 16, 3);
-      ctx.fillStyle = n.color;
-      ctx.fillRect(n.x + 8, n.y + n.h - 7, ((n.w - 16) * pct) / 100.0, 3);
-
-      ctx.restore();
-    });
-
-    requestAnimationFrame(renderMasterGraph);
-  }
-
-  // ==================== BOTTOM ANALYTICAL DOCK & CONTEXTUAL OSCILLOSCOPE ====================
-  function refreshDock() {
-    if (!simData) return;
-    const idx = parseInt(document.getElementById('t-scrub').value);
-    const pt = simData.trajectory[Math.min(idx, simData.trajectory.length - 1)];
+  function refreshBottomDock(activeIdx) {
     const node = NODES.find(n => n.id === selectedNodeId) || NODES[13];
+    document.getElementById('scope-eyebrow').textContent = `OSCILLOSCOPE CONTEXTUEL — ${node.title.toUpperCase()} (${node.file})`;
+    drawContextualScope(node, activeIdx);
 
-    // Panel 1: X-Ray Inspector
-    const info = node.inspect(simData, pt);
-    document.getElementById('dk-cat').textContent = `${node.holon} • ${node.cat} (INSPECTÉ À T = ${pt.t} H)`;
-    document.getElementById('dk-title').textContent = node.title;
-    document.getElementById('dk-files').innerHTML = node.files.map(f => `<span class="py-badge">${f}</span>`).join('');
-    document.getElementById('dk-in').innerHTML = info.inHtml;
-    document.getElementById('dk-out').innerHTML = info.outHtml;
-    document.getElementById('dk-formula').innerHTML = info.formulaHtml;
-
-    // Panel 2: Contextual Oscilloscope dedicated to node.scopeType
-    drawContextualScope(node, idx);
-
-    // Panel 3: Global Cycle KPIs
     const p = simData.products, ec = simData.economics, cb = simData.carbon_balance;
     document.getElementById('sum-prog-name').textContent = `${simData.program.code} — ${p.grade_a_label}`;
-    document.getElementById('sum-batch-id').textContent = simData.batch_id.slice(-12);
     document.getElementById('sum-kpi-tbody').innerHTML = `
-      <tr><td>Grade A Purifié (${p.grade_a_purity_pct}%)</td><td style="color:#34d399;">${p.grade_a_mass_g} g (+${p.grade_a_value_eur.toFixed(2)} €)</td></tr>
+      <tr><td>Produit Grade A (${p.grade_a_purity_pct}% pur)</td><td style="color:#34d399;">${p.grade_a_mass_g} g (+${p.grade_a_value_eur.toFixed(2)} €)</td></tr>
       <tr><td>Co-produits B (${p.grade_b_biostimulant_l}L) &amp; C (${p.grade_c_substrate_kg}kg)</td><td style="color:#38bdf8;">+${p.secondary_co_products_eur.toFixed(2)} €</td></tr>
-      <tr><td>OpEx Énergie (${ec.energy_kwh} kWh) + Eau/Soude</td><td style="color:#fda4af;">-${ec.opex_batch_eur.toFixed(2)} €</td></tr>
-      <tr><td><strong>Marge Nette / Cycle &amp; Projection 1 Tambour</strong></td><td style="color:#34d399;">+${ec.net_margin_batch_eur.toFixed(2)} € (+${ec.annual_net_cashflow_1drum_eur.toFixed(0)} €/an)</td></tr>
-      <tr><td>Clôture Carbone &amp; Bilan ISO-14040</td><td style="color:#c084fc;">${cb.mass_balance_closure_pct.toFixed(1)}% | -${simData.lca.total_co2_eq_avoided_kg} kg CO2e</td></tr>
+      <tr><td>Frais OpEx (${ec.energy_kwh} kWh + eau/soude)</td><td style="color:#fda4af;">-${ec.opex_batch_eur.toFixed(2)} €</td></tr>
+      <tr><td><strong>Marge Nette / Cycle &amp; Annuel 1 Tambour</strong></td><td style="color:#34d399;">+${ec.net_margin_batch_eur.toFixed(2)} € (+${ec.annual_net_cashflow_1drum_eur.toFixed(0)} €/an)</td></tr>
+      <tr><td>Clôture Carbone &amp; Climat ISO-14040</td><td style="color:#c084fc;">${cb.mass_balance_closure_pct.toFixed(1)}% | -${simData.lca.total_co2_eq_avoided_kg} kg CO2e</td></tr>
     `;
-    document.getElementById('sum-triggers').textContent =
-      `Plateau ΔEC : ${simData.events.acidogenesis_plateau_h || '--'}h | DO Spike : ${simData.events.do_spike_harvest_h || '--'}h`;
   }
 
   function drawContextualScope(node, activeIdx) {
@@ -1366,9 +1161,7 @@
         { l: '1724/1740 C=O Ester', c: '#f59e0b' },
         { l: '1655 Amide I (0%)', c: '#f43f5e' }
       ]);
-      const wn = coaData.spectrum_plot.wavenumbers_cm1;
-      const yv = coaData.spectrum_plot.intensity_clean;
-      plotXYSeries(ctx, W, H, wn, [{ y: yv, c: '#10b981', w: 2.2 }], 'cm⁻¹', null, [
+      plotXYSeries(ctx, W, H, coaData.spectrum_plot.wavenumbers_cm1, [{ y: coaData.spectrum_plot.intensity_clean, c: '#10b981', w: 2.2 }], 'cm⁻¹', null, [
         { x: 1453, l: '1453 C-H', c: '#a855f7' },
         { x: 1655, l: '1655 Amide', c: '#f43f5e' },
         { x: 1724, l: '1724 Pur', c: '#f59e0b' }
@@ -1382,8 +1175,7 @@
         { l: 'PHBV Sans NMPC (Crash)', c: '#f43f5e' },
         { l: 'pH Protégé', c: '#fde047' }
       ]);
-      const xs = crisisData.nmpc_trajectory.map(p => p.t);
-      plotXYSeries(ctx, W, H, xs, [
+      plotXYSeries(ctx, W, H, crisisData.nmpc_trajectory.map(p => p.t), [
         { y: crisisData.nmpc_trajectory.map(p => p.pha_g_l), c: '#10b981', w: 2.6 },
         { y: crisisData.open_loop_trajectory.map(p => p.pha_g_l), c: '#f43f5e', w: 2, dash: true },
         { y: crisisData.nmpc_trajectory.map(p => p.ph), c: '#fde047', w: 1.5 }
@@ -1392,13 +1184,12 @@
     }
 
     if (node.scopeType === 'CALIBRATION' && calData) {
-      setHdr('Identification Système Nelder-Mead : Sondes ESP32 vs Modèle Recalé', [
-        { l: 'Modèle Non-Calibré', c: '#64748b' },
-        { l: 'Modèle Calibré SQLite', c: '#10b981' },
-        { l: 'Sondes ESP32 Réelles', c: '#38bdf8' }
+      setHdr('Identification Nelder-Mead : Sondes ESP32 vs Modèle Recalé', [
+        { l: 'Non-Calibré', c: '#64748b' },
+        { l: 'Calibré SQLite', c: '#10b981' },
+        { l: 'Points ESP32', c: '#38bdf8' }
       ]);
-      const xs = calData.calibrated_twin.trajectory.map(p => p.t);
-      plotXYSeries(ctx, W, H, xs, [
+      plotXYSeries(ctx, W, H, calData.calibrated_twin.trajectory.map(p => p.t), [
         { y: calData.uncalibrated_twin.trajectory.map(p => p.delta_ec_ms), c: '#64748b', w: 1.8, dash: true },
         { y: calData.calibrated_twin.trajectory.map(p => p.delta_ec_ms), c: '#10b981', w: 2.6 },
         { y: calData.esp32_telemetry.map(p => p.delta_ec_ms_cm), x: calData.esp32_telemetry.map(p => p.t_h), c: '#38bdf8', dots: true }
@@ -1407,30 +1198,45 @@
     }
 
     if (node.scopeType === 'EMERGENCE' && emData) {
-      setHdr('Émergence Autofinancée sur les 6 Quartiers de Clamart (M+1 → M+36)', [
+      setHdr('Émergence Autofinancée sur Clamart (M+1 → M+36)', [
         { l: 'Tambours Actifs (Sans dette)', c: '#10b981' },
         { l: 'Gain IA Fédérée (%)', c: '#f59e0b' }
       ]);
-      const xs = emData.timeline.map(p => p.month);
-      plotXYSeries(ctx, W, H, xs, [
+      plotXYSeries(ctx, W, H, emData.timeline.map(p => p.month), [
         { y: emData.timeline.map(p => p.active_drums), c: '#10b981', w: 2.6 },
         { y: emData.timeline.map(p => p.federated_efficiency_boost_pct), c: '#f59e0b', w: 2 }
       ], 'M+');
       return;
     }
 
-    if (node.scopeType === 'CARBON' || node.scopeType === 'THERMAL') {
-      setHdr('Répartition Exacte des Atomes de Carbone (100,0 % Conservés)', [
-        { l: 'Grade A Noble', c: '#10b981' },
-        { l: 'Grade B Peptides', c: '#06b6d4' },
-        { l: 'Grade C Pleurotes', c: '#84cc16' },
-        { l: 'CO2 Biogénique', c: '#64748b' }
+    if (node.scopeType === 'CARBON') {
+      setHdr('Comptabilité Atomique Exacte du Carbone (100,0 % Conservés)', [
+        { l: 'Grade A', c: '#10b981' },
+        { l: 'Grade B', c: '#06b6d4' },
+        { l: 'Grade C', c: '#84cc16' },
+        { l: 'CO2 Respiré', c: '#64748b' }
       ]);
-      drawCarbonBars(ctx, W, H, simData.carbon_balance);
+      const cb = simData.carbon_balance;
+      const items = [
+        { l: 'Grade A (Molécule)', v: cb.c_out_grade_a_molecule_g, c: '#10b981' },
+        { l: 'Grade B (Peptides)', v: cb.c_out_grade_b_biostimulant_g, c: '#06b6d4' },
+        { l: 'Grade C (Pleurotes)', v: cb.c_out_grade_c_myco_substrate_g, c: '#84cc16' },
+        { l: 'CO2 Biogénique', v: cb.c_out_biogenic_co2_g, c: '#64748b' }
+      ];
+      const tot = Math.max(1, cb.total_carbon_input_g);
+      ctx.font = 'bold 11px Inter, Segoe UI, sans-serif';
+      items.forEach((it, idx) => {
+        const y = 18 + idx * 37;
+        const bw = ((W - 200) * it.v) / tot;
+        ctx.fillStyle = '#cbd5e1'; ctx.fillText(it.l, 12, y + 15);
+        ctx.fillStyle = '#162033'; ctx.fillRect(145, y, W - 180, 22);
+        ctx.fillStyle = it.c; ctx.fillRect(145, y, bw, 22);
+        ctx.fillStyle = '#ffffff'; ctx.fillText(`${it.v} g C (${((it.v / tot) * 100).toFixed(1)}%)`, 154, y + 15);
+      });
       return;
     }
 
-    if (node.scopeType === 'STOICH' || node.scopeType === 'SALT_IMMUNITY') {
+    if (node.scopeType === 'STOICH') {
       setHdr('Signaux Loi Produit : ΔEC(t) Insensible au Sel, CO2 & Oxygène DO', [
         { l: 'ΔEC × 3 (mS/cm)', c: '#22d3ee' },
         { l: 'DO (mg/L)', c: '#10b981' },
@@ -1444,11 +1250,11 @@
       return;
     }
 
-    if (node.scopeType === 'SENSORS' || node.scopeType === 'PH_BUFFER' || node.scopeType === 'EKF') {
-      setHdr('Télémétrie Capteurs & Observateur de Kalman (EKF vs Réel)', [
+    if (node.scopeType === 'SENSORS' || node.scopeType === 'EKF') {
+      setHdr('Télémétrie Sondes & Filtre de Kalman (EKF vs Réel)', [
         { l: 'AGV Réel (g/L)', c: '#06b6d4' },
         { l: 'Estim. EKF (g/L)', c: '#a855f7' },
-        { l: 'pH Tamponné CaCO3', c: '#fde047' }
+        { l: 'pH Tamponné', c: '#fde047' }
       ]);
       plotXYSeries(ctx, W, H, traj.map(p => p.t), [
         { y: traj.map(p => p.vfa), c: '#06b6d4', w: 2.4 },
@@ -1458,7 +1264,6 @@
       return;
     }
 
-    // Default: KINETICS / ECONOMICS / ACTUATORS
     setHdr('Cinétique Biochimique Complète (0h → 73h)', [
       { l: 'Sucres (g/L)', c: '#f59e0b' },
       { l: 'AGV (g/L)', c: '#38bdf8' },
@@ -1472,16 +1277,14 @@
   }
 
   function plotXYSeries(ctx, W, H, xs, series, unitX, cursorX = null, vMarks = []) {
-    const pad = { l: 38, r: 14, t: 16, b: 22 };
+    const pad = { l: 40, r: 16, t: 16, b: 22 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
     const minX = xs[0] || 0, maxX = xs[xs.length - 1] || 1;
     let maxY = 5.0;
     series.forEach(s => s.y.forEach(v => { if (v > maxY) maxY = v; }));
     maxY *= 1.14;
 
-    ctx.strokeStyle = '#162033';
-    ctx.fillStyle = '#64748b';
-    ctx.font = '10px Inter, Segoe UI, sans-serif';
+    ctx.strokeStyle = '#162033'; ctx.fillStyle = '#64748b'; ctx.font = '10px Inter, Segoe UI, sans-serif';
     for (let i = 0; i <= 3; i++) {
       const y = pad.t + ph - (i / 3) * ph;
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
@@ -1534,29 +1337,6 @@
     }
   }
 
-  function drawCarbonBars(ctx, W, H, cb) {
-    const items = [
-      { l: 'Grade A (Molécule)', v: cb.c_out_grade_a_molecule_g, c: '#10b981' },
-      { l: 'Grade B (Peptides)', v: cb.c_out_grade_b_biostimulant_g, c: '#06b6d4' },
-      { l: 'Grade C (Pleurotes)', v: cb.c_out_grade_c_myco_substrate_g, c: '#84cc16' },
-      { l: 'CO2 Respiré', v: cb.c_out_biogenic_co2_g, c: '#64748b' }
-    ];
-    const tot = Math.max(1, cb.total_carbon_input_g);
-    ctx.font = 'bold 11px Inter, Segoe UI, sans-serif';
-    items.forEach((it, idx) => {
-      const y = 24 + idx * 38;
-      const bw = ((W - 190) * it.v) / tot;
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillText(it.l, 12, y + 15);
-      ctx.fillStyle = '#162033';
-      ctx.fillRect(135, y, W - 185, 22);
-      ctx.fillStyle = it.c;
-      ctx.fillRect(135, y, bw, 22);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(`${it.v} g C (${((it.v / tot) * 100).toFixed(1)}%)`, 142, y + 15);
-    });
-  }
-
   function exportFullSnapshot() {
     if (!simData) return;
     const bundle = { exported_at: new Date().toISOString(), simulation: simData, certificate_dpp: coaData, arbitrage_clamart: arbData };
@@ -1567,35 +1347,11 @@
     a.click();
   }
 
-  function toggleHelpModal() {
-    document.getElementById('help-modal').classList.toggle('open');
-  }
+  window.addEventListener('resize', () => { if (simData) updateCardsAndWires(); });
 
-  // ==================== CANVAS INTERACTION EVENTS ====================
   window.addEventListener('DOMContentLoaded', () => {
-    const cv = document.getElementById('synoptic-master');
-    cv.addEventListener('click', (e) => {
-      const rect = cv.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (cv.width / rect.width);
-      const my = (e.clientY - rect.top) * (cv.height / rect.height);
-      const hit = NODES.find(n => mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h);
-      if (hit) {
-        selectedNodeId = hit.id;
-        refreshDock();
-      }
-    });
-
-    cv.addEventListener('mousemove', (e) => {
-      const rect = cv.getBoundingClientRect();
-      const mx = (e.clientX - rect.left) * (cv.width / rect.width);
-      const my = (e.clientY - rect.top) * (cv.height / rect.height);
-      const hit = NODES.find(n => mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h);
-      hoveredNodeId = hit ? hit.id : null;
-      cv.style.cursor = hit ? 'pointer' : 'default';
-    });
-
+    buildInitialCards();
     reloadAllData();
-    requestAnimationFrame(renderMasterGraph);
   });
 </script>
 </body>
