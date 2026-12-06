@@ -523,7 +523,8 @@
   </div>
 
   <div class="board-viewport" id="board-viewport">
-    <div class="board-inner" id="board-inner" style="zoom: 0.82;">
+    <div id="board-sizer" style="position:relative; overflow:hidden;">
+    <div class="board-inner" id="board-inner" style="transform: scale(0.82); transform-origin: 0 0;">
       <svg id="wires-svg"></svg>
       <!-- 6 columns injected dynamically with all 22 rich 4-section cards -->
       <div class="board-col" id="col-1"><div class="col-header">1. Gisements &amp; Intrants</div></div>
@@ -537,6 +538,7 @@
         <span id="fb1-label" style="color:#fbbf24; font-weight:700;">&#8634; Boucle Rétroaction 1 (Orange) : Autopilote Prédictif NMPC (Col. 3) &rarr; Actionneurs Tambour (Col. 2)</span>
         <span id="fb2-label" style="color:#c084fc; font-weight:700;">&#8634; Boucle Rétroaction 2 (Violet) : Auto-Calibration SQLite (Col. 3) &rarr; Cinétique Acidogenèse RK4 (Col. 4)</span>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -900,17 +902,43 @@
     refreshBottomDock(idx);
   }
 
+  let currentZoom = 0.82;
+
+  function syncSizer() {
+    const board = document.getElementById('board-inner');
+    const sizer = document.getElementById('board-sizer');
+    sizer.style.width = Math.ceil(board.offsetWidth * currentZoom) + 'px';
+    sizer.style.height = Math.ceil(board.offsetHeight * currentZoom) + 'px';
+  }
+
   function drawSvgWires(pt) {
     const board = document.getElementById('board-inner');
     const svg = document.getElementById('wires-svg');
-    const bw = board.scrollWidth, bh = board.scrollHeight;
+    const bw = board.offsetWidth, bh = board.offsetHeight;
     svg.setAttribute('viewBox', `0 0 ${bw} ${bh}`);
     svg.setAttribute('width', bw);
     svg.setAttribute('height', bh);
+    syncSizer();
 
+    const bRect = board.getBoundingClientRect();
     const rectMap = {};
     NODES.forEach(n => {
-      rectMap[n.id] = posRelativeToBoard(document.getElementById(`card-${n.id}`), board);
+      const cardEl = document.getElementById(`card-${n.id}`);
+      const cr = cardEl.getBoundingClientRect();
+      const pIn = cardEl.querySelector('.port-in');
+      const pOut = cardEl.querySelector('.port-out');
+      const inR = pIn ? pIn.getBoundingClientRect() : null;
+      const outR = pOut ? pOut.getBoundingClientRect() : null;
+      rectMap[n.id] = {
+        x: (cr.left - bRect.left) / currentZoom,
+        y: (cr.top - bRect.top) / currentZoom,
+        w: cr.width / currentZoom,
+        h: cr.height / currentZoom,
+        inX: inR ? (inR.left + inR.width / 2 - bRect.left) / currentZoom : (cr.left - bRect.left) / currentZoom,
+        inY: inR ? (inR.top + inR.height / 2 - bRect.top) / currentZoom : (cr.top + cr.height / 2 - bRect.top) / currentZoom,
+        outX: outR ? (outR.left + outR.width / 2 - bRect.left) / currentZoom : (cr.right - bRect.left) / currentZoom,
+        outY: outR ? (outR.top + outR.height / 2 - bRect.top) / currentZoom : (cr.top + cr.height / 2 - bRect.top) / currentZoom
+      };
     });
 
     let pathsHtml = '';
@@ -926,19 +954,17 @@
 
       let d = '';
       if (e.feedback === 1) {
-        // Feedback loop curving cleanly below Col 3 -> Col 2
         const x1 = r1.x + r1.w * 0.4, y1 = r1.y + r1.h;
         const x2 = r2.x + r2.w * 0.6, y2 = r2.y + r2.h;
         const yBus = bh - 54;
         d = `M ${x1} ${y1} C ${x1} ${yBus}, ${x2} ${yBus}, ${x2} ${y2}`;
       } else if (e.feedback === 2) {
-        // Feedback loop from PY_CALIB bottom -> PY_ACIDO left port
-        const x1 = r1.x + r1.w, y1 = r1.y + r1.h * 0.65;
-        const x2 = r2.x, y2 = r2.y + r2.h * 0.5;
+        const x1 = r1.outX, y1 = r1.outY;
+        const x2 = r2.inX, y2 = r2.inY;
         d = `M ${x1} ${y1} C ${x1 + 34} ${y1}, ${x2 - 34} ${y2}, ${x2} ${y2}`;
       } else {
-        const x1 = r1.x + r1.w, y1 = r1.y + r1.h * 0.5;
-        const x2 = r2.x, y2 = r2.y + r2.h * 0.5;
+        const x1 = r1.outX, y1 = r1.outY;
+        const x2 = r2.inX, y2 = r2.inY;
         const dx = Math.max(28, Math.abs(x2 - x1) * 0.52);
         d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
       }
@@ -962,10 +988,11 @@
 
   // ==================== CONTROLS & OSCILLOSCOPE ====================
   function setZoom(z) {
-    const zVal = Math.max(0.5, Math.min(1.15, parseFloat(z)));
-    document.getElementById('board-inner').style.zoom = zVal;
-    document.getElementById('zoom-slider').value = Math.round(zVal * 100);
-    document.getElementById('zoom-lbl').textContent = Math.round(zVal * 100) + '%';
+    currentZoom = Math.max(0.5, Math.min(1.15, parseFloat(z)));
+    document.getElementById('board-inner').style.transform = `scale(${currentZoom})`;
+    document.getElementById('zoom-slider').value = Math.round(currentZoom * 100);
+    document.getElementById('zoom-lbl').textContent = Math.round(currentZoom * 100) + '%';
+    syncSizer();
     requestAnimationFrame(() => { if (simData) updateCardsAndWires(); });
   }
 
