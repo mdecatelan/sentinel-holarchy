@@ -3,163 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synoptique à Concordance Stricte (B1–B22) — Jumeau Numérique de Clamart</title>
+  <title>Bioraffinerie de Clamart — Graphe Systémique (B1–B22)</title>
   <style>
     :root {
-      --bg: #060a12;
-      --board-bg: #080e1a;
-      --panel: #0f172a;
-      --panel-2: #162136;
-      --panel-3: #1e293b;
-      --border: #283852;
-      --border-strong: #435b82;
+      --bg: #090d16;
+      --surface: #0f1624;
+      --surface-elev: #151e30;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(148, 163, 184, 0.34);
       --text: #f1f5f9;
-      --muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --muted: #64748b;
       --emerald: #10b981;
-      --cyan: #06b6d4;
       --sky: #38bdf8;
       --amber: #f59e0b;
-      --rose: #f43f5e;
       --violet: #8b5cf6;
+      --rose: #f43f5e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
+      height: 100%;
+      overflow: hidden;
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.44;
       -webkit-font-smoothing: antialiased;
     }
 
-    header.top-ribbon {
-      background: #0b1221;
-      border-bottom: 1px solid var(--border);
-      padding: 9px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .brand-cluster { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-    .brand-cluster h1 { font-size: 0.95rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    /* Sleek Subtle Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
 
-    .chip {
-      font-size: 0.7rem;
+    /* ==================== SINGLE MINIMAL 50PX TOP BAR ==================== */
+    header.topbar {
+      height: 50px;
+      background: rgba(15, 22, 36, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 50;
+    }
+
+    .top-left, .top-center, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-title {
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #fff;
+      letter-spacing: -0.01em;
       white-space: nowrap;
     }
-    .chip.amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
-    .chip.cyan { background: rgba(56, 189, 248, 0.14); color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
-    .chip.rose { background: rgba(244, 63, 94, 0.16); color: #fda4af; border-color: rgba(244, 63, 94, 0.45); }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      display: inline-block;
+    }
 
-    .ctrl-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    select.ribbon-select {
-      background: var(--panel-2);
+    select.clean-select {
+      background: var(--surface-elev);
       color: var(--text);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
+      outline: none;
     }
-    .btn {
+    select.clean-select:hover { border-color: var(--border-hover); }
+
+    /* Compact Unified Timeline Pill in Center */
+    .time-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+    }
+    .play-icon-btn {
       background: var(--emerald);
       color: #022c22;
       border: none;
-      font-weight: 700;
-      font-size: 0.76rem;
-      padding: 6px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: filter 0.15s;
-      white-space: nowrap;
-    }
-    .btn:hover { filter: brightness(1.1); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-ghost { background: var(--panel-2); color: #cbd5e1; border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--border-strong); color: #fff; }
-    .btn-ghost.active { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border-color: #38bdf8; }
-    .btn-violet { background: var(--violet); color: #fff; }
-
-    .param-bar {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 7px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.75rem;
-    }
-    .inline-slider { display: flex; align-items: center; gap: 6px; color: #cbd5e1; font-weight: 600; }
-    .inline-slider input[type="range"] { width: 72px; accent-color: var(--emerald); cursor: pointer; height: 5px; }
-    .inline-slider .v { font-family: Consolas, monospace; color: var(--sky); font-weight: 700; min-width: 42px; }
-
-    .transport-bar {
-      background: #0a101d;
-      border-bottom: 1px solid var(--border);
-      padding: 7px 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .phase-mini {
-      background: var(--panel);
-      color: var(--muted);
-      border: 1px solid var(--border);
       border-radius: 5px;
-      padding: 3px 8px;
+      width: 24px;
+      height: 24px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-chip {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 5px;
+      padding: 3px 7px;
       font-size: 0.71rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.12s;
     }
-    .phase-mini.active { background: var(--emerald); color: #022c22; border-color: var(--emerald); font-weight: 800; }
+    .step-chip:hover { color: var(--text-soft); }
+    .step-chip.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+    .clock-readout {
+      font-family: Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sky);
+      min-width: 52px;
+      text-align: right;
+    }
 
-    .graph-section { padding: 10px 16px 8px; }
-    .toolbar-row {
-      display: flex;
-      justify-content: space-between;
+    .top-btn {
+      background: var(--surface-elev);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 6px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .top-btn:hover { border-color: var(--border-hover); color: #fff; }
+    .top-btn.open {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+
+    /* ==================== FULL-SCREEN GRAPH CANVAS (94% OF VIEWPORT) ==================== */
+    .workspace {
+      position: relative;
+      width: 100vw;
+      height: calc(100vh - 50px);
     }
 
     .board-viewport {
       width: 100%;
-      max-height: 67vh;
+      height: 100%;
       overflow: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      cursor: grab;
       background:
-        radial-gradient(circle, rgba(148, 163, 184, 0.11) 1px, transparent 1px) 0 0 / 20px 20px,
-        var(--board-bg);
-      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
-      position: relative;
+        radial-gradient(circle, rgba(148, 163, 184, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--bg);
     }
+    .board-viewport.dragging { cursor: grabbing; user-select: none; }
 
     .board-inner {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(6, 352px);
-      gap: 64px;
-      padding: 20px 28px 66px;
+      grid-template-columns: repeat(6, 340px);
+      gap: 72px;
+      padding: 28px 44px 90px;
       width: max-content;
       transform-origin: 0 0;
     }
@@ -174,342 +195,408 @@
       overflow: visible;
     }
 
-    @keyframes dashPulse {
-      from { stroke-dashoffset: 32; }
+    @keyframes flowAnim {
+      from { stroke-dashoffset: 28; }
       to { stroke-dashoffset: 0; }
     }
-    .wire-flow {
-      stroke-dasharray: 5 27;
+    .wire-active-flow {
+      stroke-dasharray: 5 23;
       stroke-linecap: round;
-      animation: dashPulse 1.15s linear infinite;
-    }
-    .wire-flow.fast {
-      stroke-dasharray: 7 21;
-      animation: dashPulse 0.55s linear infinite;
+      animation: flowAnim 0.9s linear infinite;
     }
 
-    .board-col { display: flex; flex-direction: column; gap: 16px; z-index: 2; }
+    .board-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 2;
+    }
     .col-header {
-      text-align: center;
-      font-size: 0.73rem;
-      font-weight: 800;
+      font-size: 0.69rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 4px 4px;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* ==================== STRICT-CONCORDANCE BLOCK CARD ==================== */
+    /* ==================== CLEAN, BREATHABLE, DECLUTTERED BLOCK CARD ==================== */
     .node-card {
       position: relative;
-      background: #0f172a;
-      border: 1.5px solid rgba(148, 163, 184, 0.28);
-      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
       cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s, opacity 0.2s;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.16s, box-shadow 0.16s, opacity 0.2s, background 0.16s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     }
-    .node-card:hover { border-color: #94a3b8; }
+    .node-card:hover {
+      border-color: var(--border-hover);
+      background: #121b2d;
+    }
     .node-card.selected {
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3), 0 8px 24px rgba(0, 0, 0, 0.55);
-      background: #13203a;
+      border-color: #ffffff;
+      background: #141f35;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16), 0 12px 28px rgba(0, 0, 0, 0.5);
     }
-    .node-card.upstream { border-color: var(--sky); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.24); }
-    .node-card.downstream { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.24); }
-    .node-card.dimmed { opacity: 0.2; }
+    .node-card.upstream {
+      border-color: rgba(56, 189, 248, 0.7);
+    }
+    .node-card.downstream {
+      border-color: rgba(16, 185, 129, 0.7);
+    }
+    .node-card.dimmed { opacity: 0.18; }
 
+    /* Minimal Ports */
     .port-in, .port-out {
       position: absolute;
       top: 50%;
-      width: 11px;
-      height: 11px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #1e293b;
-      border: 2px solid #64748b;
+      background: var(--bg);
+      border: 2px solid #475569;
       transform: translateY(-50%);
       z-index: 3;
+      transition: all 0.15s;
     }
-    .port-in { left: -6.5px; }
-    .port-out { right: -6.5px; }
+    .port-in { left: -5px; }
+    .port-out { right: -5px; }
     .node-card.selected .port-in, .node-card.upstream .port-out { border-color: var(--sky); background: var(--sky); }
     .node-card.selected .port-out, .node-card.downstream .port-in { border-color: var(--emerald); background: var(--emerald); }
 
-    .nc-top-bar { height: 5px; border-radius: 9px 9px 0 0; width: 100%; }
+    /* Card Header */
     .nc-head {
-      padding: 8px 11px 7px;
-      border-bottom: 1px solid #1e293b;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
     }
-    .nc-id-badge {
-      display: inline-block;
-      font-family: Consolas, monospace;
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: #022c22;
-      background: #34d399;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-right: 5px;
-    }
-    .nc-title { font-size: 0.88rem; font-weight: 800; color: #ffffff; line-height: 1.25; margin-top: 2px; }
-    .nc-file {
+    .nc-title-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .nc-badge {
       font-family: Consolas, monospace;
       font-size: 0.68rem;
-      color: #7dd3fc;
-      background: #17253d;
-      padding: 2px 6px;
-      border-radius: 4px;
-      white-space: nowrap;
-      border: 1px solid #263b5e;
-    }
-
-    .nc-body {
-      padding: 8px 11px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.73rem;
-    }
-    .sec-block {
-      border-radius: 6px;
-      padding: 5px 8px;
-      background: rgba(9, 15, 28, 0.7);
-      border-left: 2.5px solid #475569;
-    }
-    .sec-block.s-desc { border-left-color: #94a3b8; background: rgba(30, 41, 59, 0.36); }
-    .sec-block.s-in   { border-left-color: #38bdf8; }
-    .sec-block.s-out  { border-left-color: #10b981; }
-    .sec-block.s-tf   { border-left-color: #a855f7; background: rgba(88, 28, 135, 0.15); }
-
-    .sec-lbl {
-      font-size: 0.61rem;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 3px;
-      display: block;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fff;
+      flex-shrink: 0;
     }
-    .s-desc .sec-lbl { color: #cbd5e1; }
-    .s-in .sec-lbl   { color: #7dd3fc; }
-    .s-out .sec-lbl  { color: #6ee7b7; }
-    .s-tf .sec-lbl   { color: #d8b4fe; }
+    .nc-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nc-file {
+      font-family: Consolas, monospace;
+      font-size: 0.66rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
 
-    .sig-list { display: flex; flex-direction: column; gap: 2.5px; }
-    .sig-row {
+    /* 1. Description (Clean airy subtitle, no heavy inner box!) */
+    .nc-desc {
+      font-size: 0.73rem;
+      color: #94a3b8;
+      line-height: 1.42;
+      padding-bottom: 9px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    /* 2. Inputs & 3. Outputs (Clean minimal sections separated by whitespace) */
+    .nc-io-section { margin-bottom: 9px; }
+    .nc-sec-label {
+      font-size: 0.61rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+    }
+    .lbl-in { color: #7dd3fc; }
+    .lbl-out { color: #6ee7b7; }
+    .lbl-tf { color: #c4b5fd; }
+
+    .sig-row {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
       align-items: baseline;
       gap: 6px;
       font-family: Consolas, monospace;
-      font-size: 0.7rem;
-      padding: 1px 0;
-      border-bottom: 1px dotted rgba(148, 163, 184, 0.12);
-    }
-    .sig-row:last-child { border-bottom: none; }
-    .sig-origin {
-      font-size: 0.64rem;
-      color: #94a3b8;
-      background: rgba(30, 41, 59, 0.85);
-      padding: 0 4px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-    .sig-sym { color: #e2e8f0; font-weight: 600; }
-    .sig-val-in { color: #38bdf8; font-weight: 700; text-align: right; }
-    .sig-val-out { color: #34d399; font-weight: 700; text-align: right; }
-
-    .sec-txt { color: #e2e8f0; line-height: 1.38; font-size: 0.72rem; }
-    .sec-txt code {
-      font-family: Consolas, monospace;
       font-size: 0.69rem;
-      color: #fde047;
-      background: rgba(15, 23, 42, 0.85);
-      padding: 0 4px;
+      padding: 2px 0;
+    }
+    .sig-tag {
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+    .sig-sym { color: var(--text-soft); }
+    .sig-v-in { color: var(--sky); font-weight: 600; text-align: right; }
+    .sig-v-out { color: #34d399; font-weight: 600; text-align: right; }
+
+    /* 4. Transformation (Clean subtle footer) */
+    .nc-tf {
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      font-size: 0.71rem;
+      color: var(--text-soft);
+      line-height: 1.42;
+    }
+    .nc-tf code {
+      font-family: Consolas, monospace;
+      font-size: 0.68rem;
+      color: #fde68a;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1px 4px;
       border-radius: 3px;
     }
 
-    .feedback-legend-bar {
-      grid-column: 1 / -1;
+    /* ==================== FLOATING FIGMA-STYLE CORNER PILLS ==================== */
+    .floating-pill {
+      position: absolute;
+      bottom: 16px;
+      background: rgba(15, 22, 36, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px;
       display: flex;
-      justify-content: space-around;
       align-items: center;
-      padding: 8px 16px;
-      margin-top: 8px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px dashed #334155;
+      gap: 3px;
+      z-index: 30;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .floating-pill.left { left: 16px; }
+    .floating-pill.right { right: 16px; }
+
+    .fp-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fp-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .fp-btn.active { background: var(--surface-elev); color: #fff; }
+
+    /* ==================== ON-DEMAND FLOATING POPOVERS & DRAWER ==================== */
+    .popover-panel {
+      display: none;
+      position: absolute;
+      top: 58px;
+      right: 16px;
+      width: 340px;
+      background: rgba(15, 22, 36, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hover);
+      border-radius: 12px;
+      padding: 16px;
+      z-index: 45;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+    .popover-panel.open { display: block; }
+    .pop-row { margin-bottom: 12px; }
+    .pop-hdr { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-soft); margin-bottom: 4px; font-weight: 600; }
+    .pop-hdr span:last-child { font-family: Consolas, monospace; color: var(--sky); }
+    .pop-row input[type="range"] { width: 100%; accent-color: var(--emerald); cursor: pointer; height: 5px; }
+
+    /* Collapsible Bottom Analysis Drawer (Hidden by default to keep screen 100% clean!) */
+    .analysis-drawer {
+      display: none;
+      position: absolute;
+      bottom: 60px;
+      left: 16px;
+      right: 16px;
+      max-width: 1120px;
+      margin: 0 auto;
+      background: rgba(15, 22, 36, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hover);
+      border-radius: 14px;
+      padding: 14px 18px;
+      z-index: 40;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+    }
+    .analysis-drawer.open { display: grid; }
+    @media (max-width: 960px) { .analysis-drawer.open { grid-template-columns: 1fr; } }
+
+    canvas#block-scope {
+      width: 100%;
+      height: 165px;
+      display: block;
+      background: #080c14;
       border-radius: 8px;
-      font-size: 0.74rem;
-      color: #94a3b8;
-      z-index: 2;
+      border: 1px solid var(--border);
     }
-
-    .bottom-dock {
-      padding: 4px 16px 24px;
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 1080px) { .bottom-dock { grid-template-columns: 1fr; } }
-
-    .dock-card { background: var(--panel); border: 1px solid var(--border); border-radius: 11px; padding: 12px 16px; }
-    .dock-hdr {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #1e293b;
-    }
-    canvas#block-scope { width: 100%; height: 175px; display: block; background: #080d19; border-radius: 8px; border: 1px solid #1e293b; }
-    .kpi-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-    .kpi-table td { padding: 6px 4px; border-bottom: 1px solid #1a263b; }
-    .kpi-table td:last-child { text-align: right; font-weight: 700; font-family: Consolas, monospace; }
+    .kpi-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    .kpi-table td { padding: 5px 4px; border-bottom: 1px solid var(--border); color: var(--text-soft); }
+    .kpi-table td:last-child { text-align: right; font-weight: 700; font-family: Consolas, monospace; color: #fff; }
   </style>
 </head>
 <body>
 
-<header class="top-ribbon">
-  <div class="brand-cluster">
-    <h1>Synoptique à Concordance Stricte (B1&ndash;B22)</h1>
-    <span class="chip" id="chip-concordance">Concordance Signaux : 100 % Exacte (Output B_i === Input B_j)</span>
-    <span class="chip" id="chip-carbon">Carbone : 100,0 %</span>
-    <span class="chip amber" id="chip-model">Modèle : Constantes Théoriques</span>
+<!-- ==================== SINGLE SLEEK 50PX TOP BAR ==================== -->
+<header class="topbar">
+  <div class="top-left">
+    <span class="status-dot" title="Concordance 100 % active"></span>
+    <span class="app-title">Bioraffinerie Clamart</span>
+    <select class="clean-select" id="sel-prog" onchange="reloadAllData()">
+      <option value="PROG_1_PHBV_COSMETIC_PIEZO">Prog 1 &bull; Poudre Cosmétique PHBV</option>
+      <option value="PROG_2_CHIRAL_R3HB_MONOMER">Prog 2 &bull; Monomère Pharma (R)-3HB</option>
+      <option value="PROG_3_CAPROIC_C6_OIL">Prog 3 &bull; Huile C6/C8 Sans Palme</option>
+      <option value="PROG_4_RHAMNOLIPIDS_COFFEE">Prog 4 &bull; Savon Rhamnolipides Café</option>
+    </select>
   </div>
 
-  <div class="ctrl-cluster">
-    <select class="ribbon-select" id="sel-prog" onchange="reloadAllData()">
-      <option value="PROG_1_PHBV_COSMETIC_PIEZO">Prog 1 &bull; Poudre Cosmétique &amp; Piézo PHBV</option>
-      <option value="PROG_2_CHIRAL_R3HB_MONOMER">Prog 2 &bull; Monomère Chiral Pharma (R)-3HB</option>
-      <option value="PROG_3_CAPROIC_C6_OIL">Prog 3 &bull; Huile Caproïque C6/C8 Sans Palme</option>
-      <option value="PROG_4_RHAMNOLIPIDS_COFFEE">Prog 4 &bull; Rhamnolipides &amp; Polyphénols Café</option>
-    </select>
+  <div class="top-center">
+    <div class="time-pill">
+      <button class="play-icon-btn" id="btn-play" onclick="togglePlay()" title="Animer le cycle">&#9654;</button>
+      <button class="step-chip" onclick="jumpHour(0.5)">0,5h</button>
+      <button class="step-chip" onclick="jumpHour(18.0)">18h</button>
+      <button class="step-chip" onclick="jumpHour(36.0)">36h</button>
+      <button class="step-chip" onclick="jumpHour(52.0)">52h</button>
+      <button class="step-chip active" onclick="jumpHour(999)">73h (Bilan)</button>
+      <input type="range" id="t-scrub" min="0" max="146" value="146" oninput="onTimeScrub()" style="width:110px; accent-color:#38bdf8; cursor:pointer;" />
+      <span class="clock-readout" id="lbl-clock">73,0 h</span>
+    </div>
+  </div>
 
-    <select class="ribbon-select" id="sel-crisis" onchange="onCrisisChanged()" style="border-color:#b45309;">
-      <option value="NONE">Stress-Test : Aucun (Cycle Nominal)</option>
-      <option value="CRISIS_ACID_OVERLOAD">Crise 1 : Surdose Pain Sucré + CaCO3 Bas</option>
-      <option value="CRISIS_AERATION_FOULING">Crise 2 : Colmatage Bulleur (-80% O2)</option>
-      <option value="CRISIS_WINTER_COLD_SNAP">Crise 3 : Panne Chauffage Hiver (6 °C)</option>
-      <option value="CRISIS_HIGH_SALT_CANTEEN">Crise 4 : Cantine Ultra-Salée (EC0=9,4)</option>
-    </select>
-
-    <button class="btn btn-violet" id="btn-autocal" onclick="triggerLiveCalibration()">&#128300; Auto-Calibrer sur Lot Réel</button>
-    <button class="btn btn-ghost" onclick="exportFullSnapshot()">&#128190; Export JSON</button>
+  <div class="top-right">
+    <button class="top-btn" id="btn-toggle-scope" onclick="toggleDrawer()">&#128200; Courbes &amp; Bilan (<span id="hdr-net-eur">+43,32 €</span>)</button>
+    <button class="top-btn" id="btn-toggle-settings" onclick="toggleSettings()">&#9881; Paramètres &amp; Tests</button>
   </div>
 </header>
 
-<div class="param-bar">
-  <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
-    <label class="inline-slider">Biodéchets : <input type="range" id="p-waste" min="1.0" max="10.0" step="0.5" value="5.0" oninput="onParamSlide()" /><span class="v" id="v-waste">5,0 kg</span></label>
-    <label class="inline-slider">Part Sec : <input type="range" id="p-brown" min="15" max="55" step="1" value="33" oninput="onParamSlide()" /><span class="v" id="v-brown">33 %</span></label>
-    <label class="inline-slider">Marc Café : <input type="range" id="p-coffee" min="10" max="65" step="5" value="30" oninput="onParamSlide()" /><span class="v" id="v-coffee">30 %</span></label>
-    <label class="inline-slider">Sel EC<sub>0</sub> : <input type="range" id="p-ec0" min="2.0" max="9.5" step="0.5" value="4.2" oninput="onParamSlide()" /><span class="v" id="v-ec0">4,2 mS</span></label>
-    <label class="inline-slider">Panier CaCO<sub>3</sub> : <input type="range" id="p-caco3" min="60" max="250" step="10" value="250" oninput="onParamSlide()" /><span class="v" id="v-caco3">250 g</span></label>
-    <label class="inline-slider">T° Local : <input type="range" id="p-amb" min="5" max="28" step="1" value="16" oninput="onParamSlide()" /><span class="v" id="v-amb">16 °C</span></label>
-  </div>
-  <div style="font-size:0.73rem; color:#94a3b8;">
-    Chaque variable <code>Symbole = Valeur</code> émise en <strong>Outputs</strong> d'un bloc <code>[Bi]</code> est reprise <strong>à l'identique</strong> en <strong>Inputs</strong> des blocs <code>[Bj]</code> connectés.
-  </div>
-</div>
+<!-- ==================== FULL-VIEWPORT SERENE WORKSPACE ==================== -->
+<div class="workspace">
 
-<div class="transport-bar">
-  <button class="btn" id="btn-play" onclick="togglePlay()" style="min-width:118px; justify-content:center;">&#9654; Lecture 0h&rarr;73h</button>
-
-  <div style="display:flex; gap:4px;" id="phase-btns">
-    <button class="phase-mini" onclick="jumpHour(0.5)">1. Tare (0,5h)</button>
-    <button class="phase-mini" onclick="jumpHour(18.0)">2. Acides (18h)</button>
-    <button class="phase-mini" onclick="jumpHour(36.0)">3. Essorage (36h)</button>
-    <button class="phase-mini" onclick="jumpHour(52.0)">4. Air / Billes (52h)</button>
-    <button class="phase-mini active" onclick="jumpHour(999)">5. Fin de Cycle (73h &bull; Bilan Complet)</button>
-  </div>
-
-  <input type="range" id="t-scrub" min="0" max="146" value="146" oninput="onTimeScrub()" style="flex:1; min-width:150px; accent-color:#38bdf8; cursor:pointer;" />
-  <span style="font-family:Consolas,monospace; font-size:0.82rem; font-weight:800; color:#38bdf8; min-width:175px; text-align:right;" id="lbl-clock">t = 73,0 h / 73,0 h</span>
-</div>
-
-<section class="graph-section">
-  <div class="toolbar-row">
-    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;" id="layer-pills">
-      <span style="font-size:0.72rem; font-weight:700; color:var(--muted);">Couches :</span>
-      <button class="btn btn-ghost active" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('ALL', this)">Tous les blocs (B1&ndash;B22)</button>
-      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('MATTER', this)">Matière &amp; Carbone</button>
-      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('CONTROL', this)">Capteurs, EKF &amp; IA</button>
-      <button class="btn btn-ghost" style="padding:3px 10px; font-size:0.72rem;" onclick="setLayerFilter('VALUE', this)">Qualité Laser &amp; Valeur</button>
+  <!-- On-Demand Settings Popover (Hidden by default!) -->
+  <div class="popover-panel" id="settings-popover">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <strong style="font-size:0.84rem;">Intrants &amp; Scénarios de Test</strong>
+      <button class="fp-btn" onclick="toggleSettings()">&#10005;</button>
     </div>
 
-    <div style="display:flex; gap:8px; align-items:center;">
-      <span style="font-size:0.73rem; color:var(--muted); font-weight:600;">Zoom :</span>
-      <button class="btn btn-ghost" style="padding:3px 8px; font-size:0.71rem;" onclick="setZoom(0.56)">Vue 6 colonnes (56%)</button>
-      <button class="btn btn-ghost active" style="padding:3px 8px; font-size:0.71rem;" onclick="setZoom(0.80)">Confort (80%)</button>
-      <button class="btn btn-ghost" style="padding:3px 8px; font-size:0.71rem;" onclick="setZoom(1.0)">100 %</button>
-      <input type="range" id="zoom-slider" min="50" max="110" value="80" oninput="setZoom(this.value / 100)" style="width:80px; accent-color:#38bdf8; cursor:pointer;" />
-      <span id="zoom-lbl" style="font-family:Consolas,monospace; font-size:0.74rem; color:#38bdf8; min-width:36px;">80%</span>
+    <div class="pop-row">
+      <div class="pop-hdr"><span>Masse Biodéchets (Seau)</span><span id="v-waste">5,0 kg</span></div>
+      <input type="range" id="p-waste" min="1.0" max="10.0" step="0.5" value="5.0" oninput="onParamSlide()" />
+    </div>
+    <div class="pop-row">
+      <div class="pop-hdr"><span>Part Sec (Pain / Féculents)</span><span id="v-brown">33 %</span></div>
+      <input type="range" id="p-brown" min="15" max="55" step="1" value="33" oninput="onParamSlide()" />
+    </div>
+    <div class="pop-row">
+      <div class="pop-hdr"><span>Part Marc de Café</span><span id="v-coffee">30 %</span></div>
+      <input type="range" id="p-coffee" min="10" max="65" step="5" value="30" oninput="onParamSlide()" />
+    </div>
+    <div class="pop-row">
+      <div class="pop-hdr"><span>Salinité Initiale (Tare EC<sub>0</sub>)</span><span id="v-ec0">4,2 mS/cm</span></div>
+      <input type="range" id="p-ec0" min="2.0" max="9.5" step="0.5" value="4.2" oninput="onParamSlide()" />
+    </div>
+    <div class="pop-row">
+      <div class="pop-hdr"><span>Panier Coquilles CaCO<sub>3</sub></span><span id="v-caco3">250 g</span></div>
+      <input type="range" id="p-caco3" min="60" max="250" step="10" value="250" oninput="onParamSlide()" />
+    </div>
+    <div class="pop-row">
+      <div class="pop-hdr"><span>Température Local Atelier</span><span id="v-amb">16 °C</span></div>
+      <input type="range" id="p-amb" min="5" max="28" step="1" value="16" oninput="onParamSlide()" />
+    </div>
+
+    <div style="padding-top:10px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
+      <select class="clean-select" id="sel-crisis" onchange="onCrisisChanged()" style="width:100%;">
+        <option value="NONE">Stress-Test : Aucun (Nominal)</option>
+        <option value="CRISIS_ACID_OVERLOAD">Crise 1 : Surdose Pain Sucré</option>
+        <option value="CRISIS_AERATION_FOULING">Crise 2 : Colmatage Bulleur (-80%)</option>
+        <option value="CRISIS_WINTER_COLD_SNAP">Crise 3 : Atelier Hiver (6 °C)</option>
+        <option value="CRISIS_HIGH_SALT_CANTEEN">Crise 4 : Cantine Salée (EC0=9,4)</option>
+      </select>
+
+      <div style="display:flex; gap:6px;">
+        <button class="top-btn" style="flex:1; justify-content:center; border-color:#8b5cf6; color:#c4b5fd;" id="btn-autocal" onclick="triggerLiveCalibration()">Auto-Calibrer IA</button>
+        <button class="top-btn" onclick="resetCalibration()">Reset</button>
+        <button class="top-btn" onclick="exportFullSnapshot()">JSON</button>
+      </div>
     </div>
   </div>
 
+  <!-- Pure Graph Viewport -->
   <div class="board-viewport" id="board-viewport">
     <div id="board-sizer" style="position:relative; overflow:hidden;">
-      <div class="board-inner" id="board-inner" style="transform: scale(0.80);">
+      <div class="board-inner" id="board-inner" style="transform: scale(0.78);">
         <svg id="wires-svg"></svg>
-        <div class="board-col" id="col-1"><div class="col-header">1. Gisements &amp; Réactifs (B1&ndash;B4)</div></div>
-        <div class="board-col" id="col-2"><div class="col-header">2. Matériel ESP32 (B5&ndash;B8)</div></div>
-        <div class="board-col" id="col-3"><div class="col-header">3. Observateurs &amp; IA (B9&ndash;B12)</div></div>
-        <div class="board-col" id="col-4"><div class="col-header">4. Bioréacteur &amp; Lyse (B13&ndash;B16)</div></div>
-        <div class="board-col" id="col-5"><div class="col-header">5. Qualité &amp; Produits (B17&ndash;B20)</div></div>
-        <div class="board-col" id="col-6"><div class="col-header">6. Bioéconomie Clamart (B21&ndash;B22)</div></div>
+        <div class="board-col" id="col-1"><div class="col-header">1. Gisements &amp; Réactifs</div></div>
+        <div class="board-col" id="col-2"><div class="col-header">2. Matériel ESP32</div></div>
+        <div class="board-col" id="col-3"><div class="col-header">3. Observateurs &amp; IA</div></div>
+        <div class="board-col" id="col-4"><div class="col-header">4. Bioréacteur &amp; Lyse</div></div>
+        <div class="board-col" id="col-5"><div class="col-header">5. Qualité &amp; Produits</div></div>
+        <div class="board-col" id="col-6"><div class="col-header">6. Échelle Ville</div></div>
+      </div>
+    </div>
+  </div>
 
-        <div class="feedback-legend-bar">
-          <span style="color:#fbbf24; font-weight:700;">&#8634; Rétroaction 1 : <code>u_autopilote</code> émis par [B11] &rarr; reçu à l'identique par [B8]</span>
-          <span style="color:#c084fc; font-weight:700;">&#8634; Rétroaction 2 : <code>θ_cinétique</code> émis par [B12] &rarr; reçu à l'identique par [B13] &amp; [B14]</span>
+  <!-- On-Demand Collapsible Oscilloscope & Accounting Drawer -->
+  <div class="analysis-drawer" id="analysis-drawer">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <div>
+          <div style="font-size:0.65rem; font-weight:700; color:var(--sky); text-transform:uppercase;" id="scope-eyebrow">OSCILLOSCOPE DU BLOC</div>
+          <div style="font-size:0.86rem; font-weight:700;" id="scope-title">--</div>
         </div>
+        <div id="scope-legend" style="display:flex; gap:10px; font-size:0.71rem;"></div>
       </div>
+      <canvas id="block-scope" width="660" height="165"></canvas>
     </div>
-  </div>
-</section>
 
-<section class="bottom-dock">
-  <div class="dock-card">
-    <div class="dock-hdr">
-      <div>
-        <div style="font-size:0.67rem; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.05em;" id="scope-eyebrow">OSCILLOSCOPE DU BLOC SÉLECTIONNÉ</div>
-        <div style="font-size:0.9rem; font-weight:800; color:#fff;" id="scope-title">Courbe temporelle dédiée</div>
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:0.84rem;" id="sum-prog-name">Synthèse Comptable &amp; Carbone</strong>
+        <button class="fp-btn" onclick="toggleDrawer()">Fermer &#10005;</button>
       </div>
-      <div id="scope-legend" style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.72rem;"></div>
+      <table class="kpi-table"><tbody id="sum-kpi-tbody"></tbody></table>
     </div>
-    <canvas id="block-scope" width="760" height="175"></canvas>
   </div>
 
-  <div class="dock-card">
-    <div class="dock-hdr">
-      <div>
-        <div style="font-size:0.67rem; font-weight:800; color:#34d399; text-transform:uppercase; letter-spacing:0.05em;">VÉRIFICATION COMPTABLE GLOBALE</div>
-        <div style="font-size:0.9rem; font-weight:800; color:#fff;" id="sum-prog-name">--</div>
-      </div>
-      <button class="btn btn-ghost" style="padding:3px 9px; font-size:0.7rem;" onclick="resetCalibration()">Reset Calib.</button>
-    </div>
-    <table class="kpi-table"><tbody id="sum-kpi-tbody"></tbody></table>
+  <!-- Minimal Corner Pills (Left: Layers | Right: Zoom) -->
+  <div class="floating-pill left" id="layer-pills">
+    <button class="fp-btn active" onclick="setLayerFilter('ALL', this)">Tous (22)</button>
+    <button class="fp-btn" onclick="setLayerFilter('MATTER', this)">Matière</button>
+    <button class="fp-btn" onclick="setLayerFilter('CONTROL', this)">Contrôle</button>
+    <button class="fp-btn" onclick="setLayerFilter('VALUE', this)">Valeur</button>
   </div>
-</section>
+
+  <div class="floating-pill right">
+    <button class="fp-btn" onclick="setZoom(currentZoom - 0.1)" title="Dézoomer">&minus;</button>
+    <span id="zoom-lbl" style="font-family:Consolas,monospace; font-size:0.72rem; color:var(--text-soft); min-width:38px; text-align:center;">78%</span>
+    <button class="fp-btn" onclick="setZoom(currentZoom + 0.1)" title="Zoomer">+</button>
+    <button class="fp-btn" onclick="setZoom(0.55)">Vue Globale</button>
+    <button class="fp-btn" onclick="setZoom(0.85)">Lecture</button>
+  </div>
+</div>
 
 <script>
   let simData = null, coaData = null, crisisData = null, arbData = null, emData = null, calData = null;
   let selectedNodeId = 'B14';
+  let hoveredNodeId = null;
   let activeLayer = 'ALL';
-  let currentZoom = 0.80;
+  let currentZoom = 0.78;
   let playInterval = null, debounceTimer = null;
 
   // ============================================================================
-  // 1. SINGLE CANONICAL SIGNAL BUS (S_BUS)
-  // Every signal has ONE definition, ONE symbol, ONE value at instant t, ONE emitter!
-  // Both the Output rows of [emitter] and Input rows of [consumers] read THIS exact object.
+  // CANONICAL SIGNAL BUS (100% Strict Concordance Output B_i === Input B_j)
   // ============================================================================
   function buildCanonicalSignalBus(s, pt) {
     const wKg = s.feedstock.waste_kg;
@@ -523,7 +610,6 @@
     const volL = s.feedstock.effective_volume_l;
     const dryMatterG = Math.round(wKg * (s.feedstock.dry_matter_pct / 100.0) * 1000);
 
-    // Time-consistent physical state at current hour pt.t:
     const caco3RemG_t = Math.round(pt.caco3_g_l * volL * 10) / 10;
     const caco3DissG_t = Math.max(0, Math.round((caco3InitG - caco3RemG_t) * 10) / 10);
     const isSpun36h = pt.t >= 36.0;
@@ -535,315 +621,202 @@
     const biostimB_L_t = isLysed72h ? s.products.grade_b_biostimulant_l : 0.0;
 
     const valGradeAEur_t = isLysed72h ? s.products.grade_a_value_eur : 0.0;
-    const valCakeCEur_t = isSpun36h
-      ? Math.round((s.products.secondary_co_products_eur - s.products.grade_b_biostimulant_l * (s.program.program_id === 'PROG_2_CHIRAL_R3HB_MONOMER' ? 6.0 : (s.program.program_id === 'PROG_3_CAPROIC_C6_OIL' ? 4.0 : (s.program.program_id === 'PROG_4_RHAMNOLIPIDS_COFFEE' ? 4.2 : 4.5)))) * 100) / 100
-      : 0.0;
-    const valBiostimBEur_t = isLysed72h
-      ? Math.round((s.products.secondary_co_products_eur - valCakeCEur_t) * 100) / 100
-      : 0.0;
+    const bUnitEur = s.program.program_id === 'PROG_2_CHIRAL_R3HB_MONOMER' ? 6.0 : (s.program.program_id === 'PROG_3_CAPROIC_C6_OIL' ? 4.0 : (s.program.program_id === 'PROG_4_RHAMNOLIPIDS_COFFEE' ? 4.2 : 4.5));
+    const valCakeCEur_t = isSpun36h ? Math.round((s.products.secondary_co_products_eur - s.products.grade_b_biostimulant_l * bUnitEur) * 100) / 100 : 0.0;
+    const valBiostimBEur_t = isLysed72h ? Math.round((s.products.secondary_co_products_eur - valCakeCEur_t) * 100) / 100 : 0.0;
     const revBC_Eur_t = Math.round((valCakeCEur_t + valBiostimBEur_t) * 100) / 100;
 
-    // Fraction of energy spent up to hour pt.t
     const maxT = s.trajectory[s.trajectory.length - 1].t;
     const energyKwh_t = Math.round(s.economics.energy_kwh * (pt.t / maxT) * 100) / 100;
     const opexEur_t = Math.round((energyKwh_t * 0.22 + 0.18 + waterL * 0.004) * 100) / 100;
     const netMarginEur_t = Math.round((valGradeAEur_t + revBC_Eur_t - opexEur_t) * 100) / 100;
 
     const ramanPurPct = coaData ? coaData.raman_analysis.purity_estimate_pct : s.products.grade_a_purity_pct;
-    const shaShort = coaData ? coaData.coa_sha256.slice(0, 12) + '…' : 'En attente';
+    const shaShort = coaData ? coaData.coa_sha256.slice(0, 10) + '…' : 'En attente';
 
     return {
-      // External operator / environment inputs (source = 'EXT')
-      EXT_SEAU:    { from: 'EXT', sym: 'm_seau, r_sec, r_café', val: `${wKg} kg (${brownPct}% sec, ${coffeePct}% café)` },
-      EXT_SEL:     { from: 'EXT', sym: 'EC_eau_salée(0,5h)',    val: `${ec0} mS/cm` },
-      EXT_COQ:     { from: 'EXT', sym: 'm_coquilles_init',      val: `${caco3InitG} g` },
-      EXT_LOCAL:   { from: 'EXT', sym: 'T_local, Na2CO3',       val: `${ambC} °C | 0,08 M (liège 25mm)` },
-      EXT_B2B:     { from: 'EXT', sym: 'Flux_Clamart & Prix',   val: `6 tambours | Grille B2B IDF` },
+      EXT_SEAU:    { from: 'EXT', sym: 'm_seau, r_sec',   val: `${wKg} kg (${brownPct}% sec)` },
+      EXT_SEL:     { from: 'EXT', sym: 'EC_eau(0,5h)',    val: `${ec0} mS/cm` },
+      EXT_COQ:     { from: 'EXT', sym: 'm_coquilles_0',   val: `${caco3InitG} g` },
+      EXT_LOCAL:   { from: 'EXT', sym: 'T_local, Soude',  val: `${ambC} °C | Na2CO3 0,08M` },
+      EXT_B2B:     { from: 'EXT', sym: 'Flotte_Clamart',  val: `6 tambours | Prix IDF` },
 
-      // Emitted by B1 (Gisement Biodéchets)
-      S_M_BRUT:    { from: 'B1', sym: 'm_brut',       val: `${wKg.toFixed(2)} kg` },
-      S_MS_INIT:   { from: 'B1', sym: 'MS_totale',    val: `${dryMatterG} g (${s.feedstock.dry_matter_pct}%)` },
-      S_CN_RATIO:  { from: 'B1', sym: 'Ratio_C/N',    val: `${s.feedstock.cn_ratio} ( impairs: ${(s.feedstock.odd_vfa_ratio*100).toFixed(1)}% )` },
+      S_M_BRUT:    { from: 'B1', sym: 'm_brut',          val: `${wKg.toFixed(2)} kg` },
+      S_MS_INIT:   { from: 'B1', sym: 'MS_totale',       val: `${dryMatterG} g (${s.feedstock.dry_matter_pct}%)` },
+      S_CN_RATIO:  { from: 'B1', sym: 'Ratio_C/N',       val: `${s.feedstock.cn_ratio}` },
 
-      // Emitted by B5 (HX711 & Vanne Eau)
-      S_V_EAU:     { from: 'B5', sym: 'V_eau_ajout',  val: `${waterL.toFixed(2)} L` },
-      S_M_CUVE:    { from: 'B5', sym: 'm_cuve_HX711', val: `${(wKg + waterL).toFixed(2)} kg` },
+      S_V_EAU:     { from: 'B5', sym: 'V_eau_ajout',     val: `${waterL.toFixed(2)} L` },
+      S_M_CUVE:    { from: 'B5', sym: 'm_cuve_HX711',    val: `${(wKg + waterL).toFixed(2)} kg` },
 
-      // Emitted by B2 (Préparation Moût & Tare EC0)
-      S_V_LIQ:     { from: 'B2', sym: 'V_liquide',    val: `${volL.toFixed(2)} L` },
-      S_GLUC_0:    { from: 'B2', sym: 'S_0 (sucres)', val: `${s.feedstock.carbohydrates_g_l} g/L` },
-      S_AZOTE_0:   { from: 'B2', sym: 'N_0 (azote)',  val: `${s.feedstock.nitrogen_g_l} g/L` },
-      S_FIBRES_0:  { from: 'B2', sym: 'm_fibres_0',   val: `${s.feedstock.grade_c_wet_cake_kg} kg humides` },
-      S_EC0:       { from: 'B2', sym: 'Tare_EC0',     val: `${ec0.toFixed(2)} mS/cm` },
+      S_V_LIQ:     { from: 'B2', sym: 'V_liquide',       val: `${volL.toFixed(2)} L` },
+      S_GLUC_0:    { from: 'B2', sym: 'S_0 (sucres)',    val: `${s.feedstock.carbohydrates_g_l} g/L` },
+      S_AZOTE_0:   { from: 'B2', sym: 'N_0 (azote)',     val: `${s.feedstock.nitrogen_g_l} g/L` },
+      S_FIBRES_0:  { from: 'B2', sym: 'm_fibres_0',      val: `${s.feedstock.grade_c_wet_cake_kg} kg` },
+      S_EC0:       { from: 'B2', sym: 'Tare_EC0',        val: `${ec0.toFixed(2)} mS/cm` },
 
-      // Emitted by B3 (Panier Passif CaCO3)
-      S_CACO3_T:   { from: 'B3', sym: 'CaCO3_diss(t)', val: `${caco3DissG_t} g fondus (reste ${caco3RemG_t} g)` },
-      S_PH_BAIN:   { from: 'B3', sym: 'pH_bain(t)',    val: `${pt.ph.toFixed(2)}` },
+      S_CACO3_T:   { from: 'B3', sym: 'CaCO3_diss(t)',   val: `${caco3DissG_t} g` },
+      S_PH_BAIN:   { from: 'B3', sym: 'pH_bain(t)',      val: `${pt.ph.toFixed(2)}` },
 
-      // Emitted by B4 (Atelier & Réactifs Verts)
-      S_U_THERM:   { from: 'B4', sym: 'U_isol, T_amb', val: `2,4 W/m²K @ ${ambC} °C` },
-      S_LYSE_REA:  { from: 'B4', sym: 'Réactif_lyse',  val: `Na2CO3 0,08 M (0 mL solvant)` },
+      S_U_THERM:   { from: 'B4', sym: 'U_isol, T_amb',   val: `2,4 W/m²K @ ${ambC}°C` },
+      S_LYSE_REA:  { from: 'B4', sym: 'Réactif_lyse',    val: `Na2CO3 0,08 M` },
 
-      // Emitted by B6 (Sondes Liquides ESP32)
-      S_EC_MES:    { from: 'B6', sym: 'EC_mes(t)',     val: `${pt.ec_ms.toFixed(2)} mS/cm` },
-      S_PH_ORP:    { from: 'B6', sym: 'pH_m, ORP_m',   val: `pH ${pt.ph.toFixed(2)} | ${pt.orp_mv} mV` },
-      S_DO_MES:    { from: 'B6', sym: 'DO_mes(t)',     val: `${pt.do_mg_l.toFixed(2)} mg/L` },
+      S_EC_MES:    { from: 'B6', sym: 'EC_mes(t)',       val: `${pt.ec_ms.toFixed(2)} mS/cm` },
+      S_PH_ORP:    { from: 'B6', sym: 'pH_m, ORP_m',     val: `${pt.ph.toFixed(2)} | ${pt.orp_mv} mV` },
+      S_DO_MES:    { from: 'B6', sym: 'DO_mes(t)',       val: `${pt.do_mg_l.toFixed(2)} mg/L` },
 
-      // Emitted by B7 (Évent CO2 & PT100)
-      S_Q_CO2:     { from: 'B7', sym: 'Q_CO2(t)',      val: `${pt.co2_ml_min.toFixed(1)} mL/min` },
-      S_T_CUVE:    { from: 'B7', sym: 'T_cuve(t)',     val: `${pt.temp_c.toFixed(1)} °C` },
+      S_Q_CO2:     { from: 'B7', sym: 'Q_CO2(t)',        val: `${pt.co2_ml_min.toFixed(1)} mL/min` },
+      S_T_CUVE:    { from: 'B7', sym: 'T_cuve(t)',       val: `${pt.temp_c.toFixed(1)} °C` },
 
-      // Emitted by B8 (Actionneurs Tambour 60L)
-      S_REGIME_M:  { from: 'B8', sym: 'RPM, Air(t)',   val: `${pt.rpm} RPM (${pt.rcf_g}G) | Air:${pt.aerated ? 'ON' : 'OFF'}` },
-      S_FIBRE_36H: { from: 'B8', sym: 'm_gâteau_C(t)', val: `${cakeOutKg_t.toFixed(2)} kg${isSpun36h ? '' : ' (attente 36h)'}` },
-      S_E_ELEC:    { from: 'B8', sym: 'E_élec(t)',     val: `${energyKwh_t.toFixed(2)} kWh` },
+      S_REGIME_M:  { from: 'B8', sym: 'RPM, Air(t)',     val: `${pt.rpm} RPM | Air:${pt.aerated ? 'ON' : 'OFF'}` },
+      S_FIBRE_36H: { from: 'B8', sym: 'm_gâteau_C(t)',   val: `${cakeOutKg_t.toFixed(2)} kg` },
+      S_E_ELEC:    { from: 'B8', sym: 'E_élec(t)',       val: `${energyKwh_t.toFixed(2)} kWh` },
 
-      // Emitted by B9 (Loi Produit ΔEC & Triggers)
-      S_DELTA_EC:  { from: 'B9', sym: 'ΔEC(t), AGV_ec', val: `+${pt.delta_ec_ms.toFixed(2)} mS (${pt.stoich_vfa_g_l} g/L)` },
-      S_PHASE_CMD: { from: 'B9', sym: 'Ordre_phase(t)', val: pt.do_spike ? 'RÉCOLTE_DO_SPIKE' : (pt.delta_ec_plateau ? 'FIN_ACIDES_OK' : pt.fsm_state.slice(0, 15)) },
+      S_DELTA_EC:  { from: 'B9', sym: 'ΔEC(t)',          val: `+${pt.delta_ec_ms.toFixed(2)} mS (${pt.stoich_vfa_g_l} g/L)` },
+      S_PHASE_CMD: { from: 'B9', sym: 'Ordre_phase',     val: pt.do_spike ? 'RÉCOLTE_OK' : (pt.delta_ec_plateau ? 'FIN_ACIDES' : 'EN_COURS') },
 
-      // Emitted by B10 (Filtre de Kalman EKF)
-      S_EKF_EST:   { from: 'B10', sym: 'AGV_ekf, DO_ekf', val: `${pt.ekf_vfa} g/L | ${pt.ekf_do} mg/L` },
+      S_EKF_EST:   { from: 'B10', sym: 'AGV_ekf(t)',     val: `${pt.ekf_vfa} g/L` },
+      S_U_NMPC:    { from: 'B11', sym: 'u_autopilote',   val: crisisData ? `ALERTE (+${crisisData.comparison.value_saved_by_nmpc_eur}€)` : `Nominal` },
+      S_THETA_CAL: { from: 'B12', sym: 'θ_cinétique',    val: `μ=${s.parameters_used.mu_max_acid}, Y=${s.parameters_used.y_vfa_carb}` },
 
-      // Emitted by B11 (Autopilote NMPC — Rétroaction 1)
-      S_U_NMPC:    { from: 'B11', sym: 'u_autopilote', val: crisisData ? `ALERTE (+${crisisData.comparison.value_saved_by_nmpc_eur}€ sauvés)` : `Nominal (Horizon +6h OK)` },
+      S_AGV_T:     { from: 'B13', sym: 'AGV(t)',         val: `${pt.vfa.toFixed(2)} g/L` },
+      S_ODD_3HV:   { from: 'B13', sym: 'Part_3HV',       val: `${s.products.hv_mol_pct} mol%` },
 
-      // Emitted by B12 (Auto-Calibration SQLite — Rétroaction 2)
-      S_THETA_CAL: { from: 'B12', sym: 'θ_cinétique',  val: `μ=${s.parameters_used.mu_max_acid} | Y=${s.parameters_used.y_vfa_carb} | q=${s.parameters_used.q_pha_max}` },
+      S_MOL_CUVE:  { from: 'B14', sym: 'm_cible_cuve',   val: `${intracellMolG_t.toFixed(2)} g` },
+      S_DO_REEL:   { from: 'B14', sym: 'DO_réel(t)',     val: `${pt.do_mg_l.toFixed(2)} mg/L` },
 
-      // Emitted by B13 (Cinétique Acidogenèse RK4)
-      S_AGV_T:     { from: 'B13', sym: 'AGV(t), S(t)', val: `AGV ${pt.vfa.toFixed(2)} g/L (S=${pt.carb.toFixed(1)} g/L)` },
-      S_ODD_3HV:   { from: 'B13', sym: 'Part_3HV',     val: `${s.products.hv_mol_pct} mol%` },
+      S_C_BILAN:   { from: 'B15', sym: 'Clôture_C',      val: `${s.carbon_balance.mass_balance_closure_pct.toFixed(1)}% (${s.carbon_balance.total_carbon_input_g}g)` },
+      S_Q_CHAUFFE: { from: 'B15', sym: 'E_therm_tot',    val: `${s.thermal_balance.thermal_heating_kwh} kWh` },
 
-      // Emitted by B14 (Moteur Multi-Molécules 4 Prog.)
-      S_MOL_CUVE:  { from: 'B14', sym: 'm_cible_cuve(t)', val: `${intracellMolG_t.toFixed(2)} g (${pt.target_mol_g_l} g/L)` },
-      S_DO_REEL:   { from: 'B14', sym: 'DO_réel(t)',      val: `${pt.do_mg_l.toFixed(2)} mg/L` },
+      S_MASSE_A:   { from: 'B16', sym: 'm_GradeA(t)',    val: `${extractedGradeAG_t.toFixed(2)} g` },
+      S_VOL_B:     { from: 'B16', sym: 'V_GradeB(t)',    val: `${biostimB_L_t.toFixed(2)} L` },
 
-      // Emitted by B15 (Bilan Carbone 100% & Thermique)
-      S_C_BILAN:   { from: 'B15', sym: 'Clôture_C',    val: `${s.carbon_balance.mass_balance_closure_pct.toFixed(1)}% (${s.carbon_balance.total_carbon_input_g} g C)` },
-      S_Q_CHAUFFE: { from: 'B15', sym: 'E_therm_tot',  val: `${s.thermal_balance.thermal_heating_kwh} kWh (-${s.thermal_balance.insulation_energy_saved_pct}%)` },
+      S_RAMAN_PUR: { from: 'B17', sym: 'Pureté_Raman',   val: isLysed72h ? `${ramanPurPct} %` : `Attente 72h` },
+      S_CERT_DPP:  { from: 'B18', sym: 'Passeport_UE',   val: isLysed72h ? `SHA:${shaShort}` : `Attente 73h` },
 
-      // Emitted by B16 (Lyse Alcaline & Séparation 72h)
-      S_MASSE_A:   { from: 'B16', sym: 'm_GradeA(t)',  val: `${extractedGradeAG_t.toFixed(2)} g${isLysed72h ? ` (Mw ${s.products.grade_a_mw_kda}kDa)` : ' (lyse à 72h)'}` },
-      S_VOL_B:     { from: 'B16', sym: 'V_GradeB(t)',  val: `${biostimB_L_t.toFixed(2)} L${isLysed72h ? '' : ' (lyse à 72h)'}` },
+      S_CA_A:      { from: 'B19', sym: 'CA_GradeA(t)',   val: `+${valGradeAEur_t.toFixed(2)} €` },
+      S_CA_BC:     { from: 'B20', sym: 'CA_GradesBC(t)', val: `+${revBC_Eur_t.toFixed(2)} €` },
 
-      // Emitted by B17 (Spectromètre OpenRAMAN 532nm)
-      S_RAMAN_PUR: { from: 'B17', sym: 'Pureté_Raman', val: isLysed72h ? `${ramanPurPct}% (Xc ${s.products.crystallinity_pct}%)` : `Attente poudre 72h` },
-
-      // Emitted by B18 (Audit Ecocert & Passeport SHA-256)
-      S_CERT_DPP:  { from: 'B18', sym: 'Passeport_DPP', val: isLysed72h ? `UAB OK | SHA:${shaShort}` : `Scellé à 73h` },
-
-      // Emitted by B19 (Produit Grade A Commercialisable)
-      S_CA_A:      { from: 'B19', sym: 'CA_GradeA(t)', val: `+${valGradeAEur_t.toFixed(2)} € (${s.products.grade_a_unit_price_eur_kg} €/kg)` },
-
-      // Emitted by B20 (Co-produits Circulaires B & C)
-      S_CA_BC:     { from: 'B20', sym: 'CA_GradesBC(t)', val: `+${revBC_Eur_t.toFixed(2)} € (B:${valBiostimBEur_t.toFixed(2)}€ + C:${valCakeCEur_t.toFixed(2)}€)` },
-
-      // Emitted by B21 (Arbitrage B2B Clamart)
-      S_GAIN_ARB:  { from: 'B21', sym: 'Arbitrage_Flotte', val: arbData ? `×${arbData.cycle_economics.bioeconomy_value_multiplier_x} vs compost (+${arbData.cycle_economics.annual_fleet_net_cashflow_eur}€/an)` : `--` },
-
-      // Emitted by B22 (Émergence Autofinancée & LCA)
-      S_BILAN_NET: { from: 'B22', sym: 'Marge_Nette(t)', val: `${netMarginEur_t >= 0 ? '+' : ''}${netMarginEur_t.toFixed(2)} € (OpEx -${opexEur_t.toFixed(2)}€) | -${s.lca.total_co2_eq_avoided_kg} kg CO2e` }
+      S_GAIN_ARB:  { from: 'B21', sym: 'Gain_Arbitrage', val: arbData ? `×${arbData.cycle_economics.bioeconomy_value_multiplier_x} vs compost` : `--` },
+      S_BILAN_NET: { from: 'B22', sym: 'Marge_Nette(t)', val: `${netMarginEur_t >= 0 ? '+' : ''}${netMarginEur_t.toFixed(2)} € (-${s.lca.total_co2_eq_avoided_kg}kg CO2)` }
     };
   }
 
-  // ============================================================================
-  // 2. THE 22 BLOCKS — DECLARING ONLY `consumes` KEYS AND `emits` KEYS!
-  // Impossible for any Input and Output to ever diverge!
-  // ============================================================================
   const NODES = [
-    // --- COL 1 ---
-    {
-      id: 'B1', col: 1, title: 'Gisement Biodéchets', file: 'multi_molecules.py', color: '#f59e0b', layer: 'MATTER', scopeType: 'KINETICS',
-      desc: "Traduit le seau de déchets ménagers jeté selon la règle visuelle 1/3 sec - 2/3 humide.",
-      consumes: ['EXT_SEAU'],
-      emits: ['S_M_BRUT', 'S_MS_INIT', 'S_CN_RATIO'],
-      transform: "<code>MS = m_seau × (0,16 + 0,34·r_sec)</code> et <code>C/N = 18 + 30·r_sec</code>."
-    },
-    {
-      id: 'B2', col: 1, title: 'Moût Initial & Tare Sel EC0', file: 'auto_dosing.py', color: '#0ea5e9', layer: 'CONTROL', scopeType: 'STOICH',
-      desc: "Calcule les concentrations de départ après dilution automatique et fige le zéro de sel à 30 min.",
-      consumes: ['S_M_BRUT', 'S_MS_INIT', 'S_CN_RATIO', 'S_V_EAU', 'EXT_SEL'],
-      emits: ['S_V_LIQ', 'S_GLUC_0', 'S_AZOTE_0', 'S_FIBRES_0', 'S_EC0'],
-      transform: "<code>V_liquide = V_eau_ajout + eau_intrinsèque</code> ; <code>S_0 = MS_fermentescible / V_liquide</code> ; fige <code>Tare_EC0</code>."
-    },
-    {
-      id: 'B3', col: 1, title: 'Panier Passif Coquilles CaCO3', file: 'auto_dosing.py', color: '#eab308', layer: 'MATTER', scopeType: 'SENSORS',
-      desc: "Neutralise passivement les acides produits par dissolution stœchiométrique de coquilles d'œufs.",
-      consumes: ['EXT_COQ', 'S_AGV_T', 'S_V_LIQ'],
-      emits: ['S_CACO3_T', 'S_PH_BAIN'],
-      transform: "Insoluble à pH 7 ; sous attaque acide : <code>2 R-COOH + CaCO3 → Ca²⁺ + 2 R-COO⁻ + CO2</code>, stabilisant <code>pH_bain(t)</code>."
-    },
-    {
-      id: 'B4', col: 1, title: 'Atelier Isolé & Soude Verte', file: 'thermodynamics_flux.py', color: '#64748b', layer: 'MATTER', scopeType: 'CARBON',
-      desc: "Fournit les conditions limites thermiques du local et le carbonate de sodium sans solvant chloré.",
-      consumes: ['EXT_LOCAL'],
-      emits: ['S_U_THERM', 'S_LYSE_REA'],
-      transform: "Le manteau liège 25 mm divise les pertes thermiques par 4 (<code>U = 2,4 W/m²K</code>) ; tampon alcalin <code>Na2CO3</code>."
-    },
+    { id: 'B1', col: 1, title: 'Gisement Biodéchets', file: 'multi_molecules.py', color: '#d97706', layer: 'MATTER', scopeType: 'KINETICS',
+      desc: "Déchets ménagers versés selon la règle visuelle 1/3 sec - 2/3 humide.",
+      consumes: ['EXT_SEAU'], emits: ['S_M_BRUT', 'S_MS_INIT', 'S_CN_RATIO'],
+      transform: "<code>MS = m_seau × (0,16 + 0,34·r_sec)</code> ; verrouille <code>C/N ∈ [22, 36]</code>." },
+    { id: 'B2', col: 1, title: 'Moût Initial & Tare EC0', file: 'auto_dosing.py', color: '#0284c7', layer: 'CONTROL', scopeType: 'STOICH',
+      desc: "Concentrations initiales après dilution et mémorisation du sel à 30 min.",
+      consumes: ['S_M_BRUT', 'S_MS_INIT', 'S_CN_RATIO', 'S_V_EAU', 'EXT_SEL'], emits: ['S_V_LIQ', 'S_GLUC_0', 'S_AZOTE_0', 'S_FIBRES_0', 'S_EC0'],
+      transform: "<code>S_0 = MS_fermentescible / V_liquide</code> et fige la référence <code>Tare_EC0</code>." },
+    { id: 'B3', col: 1, title: 'Panier Coquilles CaCO3', file: 'auto_dosing.py', color: '#ca8a04', layer: 'MATTER', scopeType: 'SENSORS',
+      desc: "Tampon calcaire passif neutralisant les acides sans pompe doseuse.",
+      consumes: ['EXT_COQ', 'S_AGV_T', 'S_V_LIQ'], emits: ['S_CACO3_T', 'S_PH_BAIN'],
+      transform: "Dissolution auto-régulée si pH &lt; 5,8 : <code>2 R-COOH + CaCO3 → Ca²⁺ + 2 R-COO⁻</code>." },
+    { id: 'B4', col: 1, title: 'Atelier & Soude Verte', file: 'thermodynamics_flux.py', color: '#475569', layer: 'MATTER', scopeType: 'CARBON',
+      desc: "Conditions thermiques du local isolé et réactif alcalin sans solvant.",
+      consumes: ['EXT_LOCAL'], emits: ['S_U_THERM', 'S_LYSE_REA'],
+      transform: "Isolation liège 25 mm abaissant les pertes à <code>U = 2,4 W/m²K</code>." },
 
-    // --- COL 2 ---
-    {
-      id: 'B5', col: 2, title: 'Pieds HX711 & Vanne Eau', file: 'telemetry.py', color: '#0284c7', layer: 'CONTROL', scopeType: 'SENSORS',
-      desc: "Pèse automatiquement le seau versé et injecte exactement 1,5 L d'eau par kg de biodéchets.",
-      consumes: ['S_M_BRUT'],
-      emits: ['S_V_EAU', 'S_M_CUVE'],
-      transform: "<code>V_eau_ajout = 1,5 × m_brut</code> et <code>m_cuve_HX711 = m_brut + V_eau_ajout</code>."
-    },
-    {
-      id: 'B6', col: 2, title: 'Sondes Liquides ESP32-S3', file: 'telemetry.py', color: '#0284c7', layer: 'CONTROL', scopeType: 'SENSORS',
-      desc: "Convertit l'état chimique du moût en tensions électriques numérisées toutes les secondes.",
-      consumes: ['S_EC0', 'S_PH_BAIN', 'S_AGV_T', 'S_DO_REEL'],
-      emits: ['S_EC_MES', 'S_PH_ORP', 'S_DO_MES'],
-      transform: "<code>EC_mes(t) = Tare_EC0 + AGV_ion(t) / 12,2</code> et loi de Nernst redox <code>ORP_m(pH, DO)</code>."
-    },
-    {
-      id: 'B7', col: 2, title: 'Évent CO2, PT100 & Charbon', file: 'auto_dosing.py', color: '#0369a1', layer: 'CONTROL', scopeType: 'STOICH',
-      desc: "Mesure le dégazage fermentaire et la température cuve en bloquant 99 % des odeurs sur charbon actif.",
-      consumes: ['S_AGV_T', 'S_REGIME_M'],
-      emits: ['S_Q_CO2', 'S_T_CUVE'],
-      transform: "<code>Q_CO2(t)</code> proportionnel à la vitesse instantanée de dégradation des sucres <code>-dS/dt × V_liquide</code>."
-    },
-    {
-      id: 'B8', col: 2, title: 'Actionneurs Tambour 60 L', file: 'pid_controller.py', color: '#0369a1', layer: 'CONTROL', scopeType: 'KINETICS',
-      desc: "Exécute les vitesses moteur (8 ou 650 RPM), l'essorage des fibres à 36h, le bulleur et la chauffe.",
-      consumes: ['S_M_CUVE', 'S_FIBRES_0', 'S_PHASE_CMD', 'S_U_NMPC'],
-      emits: ['S_REGIME_M', 'S_FIBRE_36H', 'S_E_ELEC'],
-      transform: "Applique <code>Ordre_phase(t)</code> + corrections <code>u_autopilote</code> ; à <code>t ≥ 36h</code>, essore <code>m_fibres_0 → m_gâteau_C(t)</code>."
-    },
+    { id: 'B5', col: 2, title: 'Pieds HX711 & Vanne Eau', file: 'telemetry.py', color: '#0284c7', layer: 'CONTROL', scopeType: 'SENSORS',
+      desc: "Pèse le seau versé et injecte automatiquement la dose exacte d'eau.",
+      consumes: ['S_M_BRUT'], emits: ['S_V_EAU', 'S_M_CUVE'],
+      transform: "<code>V_eau_ajout = 1,5 × m_brut</code> ; ferme l'électrovanne dès la masse atteinte." },
+    { id: 'B6', col: 2, title: 'Sondes Liquides ESP32', file: 'telemetry.py', color: '#0284c7', layer: 'CONTROL', scopeType: 'SENSORS',
+      desc: "Mesure électrique continue immergée dans la cuve (pH, EC, DO, ORP).",
+      consumes: ['S_EC0', 'S_PH_BAIN', 'S_AGV_T', 'S_DO_REEL'], emits: ['S_EC_MES', 'S_PH_ORP', 'S_DO_MES'],
+      transform: "<code>EC_mes(t) = Tare_EC0 + AGV(t)/12,2</code> et loi électrochimique de Nernst." },
+    { id: 'B7', col: 2, title: 'Évent CO2 & Charbon', file: 'auto_dosing.py', color: '#0369a1', layer: 'CONTROL', scopeType: 'STOICH',
+      desc: "Mesure le débit de gaz fermentaire tout en bloquant 99 % des odeurs.",
+      consumes: ['S_AGV_T', 'S_REGIME_M'], emits: ['S_Q_CO2', 'S_T_CUVE'],
+      transform: "<code>Q_CO2(t)</code> proportionnel à la vitesse de consommation des sucres." },
+    { id: 'B8', col: 2, title: 'Actionneurs Tambour 60L', file: 'pid_controller.py', color: '#0369a1', layer: 'CONTROL', scopeType: 'KINETICS',
+      desc: "Pilote rotation (8 ou 650 RPM), essorage des fibres à 36h, air et chauffe.",
+      consumes: ['S_M_CUVE', 'S_FIBRES_0', 'S_PHASE_CMD', 'S_U_NMPC'], emits: ['S_REGIME_M', 'S_FIBRE_36H', 'S_E_ELEC'],
+      transform: "Exécute <code>Ordre_phase</code> + <code>u_autopilote</code> ; sépare <code>m_gâteau_C</code> à 36h." },
 
-    // --- COL 3 ---
-    {
-      id: 'B9', col: 3, title: 'Loi Produit ΔEC & DO Spike', file: 'auto_dosing.py', color: '#14b8a6', layer: 'CONTROL', scopeType: 'STOICH',
-      desc: "Élimine l'effet du sel de cuisine et déclenche automatiquement l'essorage puis la récolte.",
-      consumes: ['S_EC_MES', 'S_EC0', 'S_Q_CO2', 'S_DO_MES'],
-      emits: ['S_DELTA_EC', 'S_PHASE_CMD'],
-      transform: "<code>ΔEC(t) = EC_mes(t) - Tare_EC0</code> (<code>×12,2 = AGV g/L</code>) ; récolte dès rebond <code>DO_mes ≥ 7,8 mg/L</code>."
-    },
-    {
-      id: 'B10', col: 3, title: 'Filtre de Kalman (EKF)', file: 'soft_sensor.py', color: '#06b6d4', layer: 'CONTROL', scopeType: 'EKF',
-      desc: "Reconstruit par calcul bayésien les AGV et l'O2 dissous filtrés du bruit électrique des sondes.",
-      consumes: ['S_PH_ORP', 'S_REGIME_M'],
-      emits: ['S_EKF_EST'],
-      transform: "Mise à jour matricielle de covariance <code>x̂_k = f(x̂) + K_k · (y_mes - h(x̂))</code>."
-    },
-    {
-      id: 'B11', col: 3, title: 'Autopilote Prédictif NMPC', file: 'nmpc_autopilot.py', color: '#f59e0b', layer: 'CONTROL', scopeType: 'NMPC',
-      desc: "Simule le bioréacteur 6h en avance à chaque pas et corrige seul un choc acide ou un colmatage.",
-      consumes: ['S_DELTA_EC', 'S_EKF_EST'],
-      emits: ['S_U_NMPC'],
-      transform: "Optimise <code>max J(u)</code> sur <code>[t, t+6h]</code> sous contrainte <code>pH &gt; 4,9</code> et renvoie <code>u_autopilote</code> vers [B8]."
-    },
-    {
-      id: 'B12', col: 3, title: 'Auto-Calibration & SQLite', file: 'digital_twin.py', color: '#8b5cf6', layer: 'CONTROL', scopeType: 'CALIBRATION',
-      desc: "Mémorise les courbes réelles dans SQLite et ajuste les constantes biologiques à vos bactéries de Clamart.",
-      consumes: ['S_EC_MES', 'S_DO_MES', 'S_MASSE_A'],
-      emits: ['S_THETA_CAL'],
-      transform: "Simplexe de <code>Nelder-Mead</code> minimisant l'erreur RMSE et mettant à jour <code>θ_cinétique</code> vers [B13] &amp; [B14]."
-    },
+    { id: 'B9', col: 3, title: 'Loi Produit ΔEC & DO', file: 'auto_dosing.py', color: '#0d9488', layer: 'CONTROL', scopeType: 'STOICH',
+      desc: "Soustrait le sel initial et détecte la fin des sucres puis la récolte.",
+      consumes: ['S_EC_MES', 'S_EC0', 'S_Q_CO2', 'S_DO_MES'], emits: ['S_DELTA_EC', 'S_PHASE_CMD'],
+      transform: "<code>ΔEC = EC_mes - Tare_EC0</code> ; récolte déclenchée au rebond <code>DO ≥ 7,8 mg/L</code>." },
+    { id: 'B10', col: 3, title: 'Filtre de Kalman (EKF)', file: 'soft_sensor.py', color: '#0891b2', layer: 'CONTROL', scopeType: 'EKF',
+      desc: "Estime les AGV réels sans bruit à partir des sondes bon marché pH/ORP.",
+      consumes: ['S_PH_ORP', 'S_REGIME_M'], emits: ['S_EKF_EST'],
+      transform: "Correction bayésienne continue <code>x̂_k = f(x̂) + K_k·(y_mes - h(x̂))</code>." },
+    { id: 'B11', col: 3, title: 'Autopilote NMPC (6h)', file: 'nmpc_autopilot.py', color: '#d97706', layer: 'CONTROL', scopeType: 'NMPC',
+      desc: "Simule 6h en avance pour prévenir tout crash d'acidité ou d'oxygène.",
+      consumes: ['S_DELTA_EC', 'S_EKF_EST'], emits: ['S_U_NMPC'],
+      transform: "Maximise le gain futur sous contrainte <code>pH &gt; 4,9</code> et corrige [B8]." },
+    { id: 'B12', col: 3, title: 'Auto-Calibration SQLite', file: 'digital_twin.py', color: '#7c3aed', layer: 'CONTROL', scopeType: 'CALIBRATION',
+      desc: "Archive les lots et recale les constantes biologiques sur le réel.",
+      consumes: ['S_EC_MES', 'S_DO_MES', 'S_MASSE_A'], emits: ['S_THETA_CAL'],
+      transform: "Optimisation <code>Nelder-Mead</code> minimisant le RMSE et recalant [B13]/[B14]." },
 
-    // --- COL 4 ---
-    {
-      id: 'B13', col: 4, title: 'Cinétique Acidogenèse RK4', file: 'kinetics.py', color: '#10b981', layer: 'MATTER', scopeType: 'KINETICS',
-      desc: "Convertit les sucres initiaux S_0 en acides gras volatils AGV(t) durant la phase sans air.",
-      consumes: ['S_GLUC_0', 'S_AZOTE_0', 'S_CN_RATIO', 'S_THETA_CAL'],
-      emits: ['S_AGV_T', 'S_ODD_3HV'],
-      transform: "Intègre <code>dS/dt = -μ(S, HVFA)·X</code> et <code>dAGV/dt = Y_vfa·(-dS/dt)</code> par Runge-Kutta d'ordre 4."
-    },
-    {
-      id: 'B14', col: 4, title: 'Moteur Multi-Molécules (4 Prog.)', file: 'multi_molecules.py', color: '#10b981', layer: 'MATTER', scopeType: 'KINETICS',
-      desc: "Synthétise la molécule noble dans la cuve (PHBV, R-3HB, huile C6/C8 ou rhamnolipides) à partir des AGV.",
-      consumes: ['S_AGV_T', 'S_ODD_3HV', 'S_V_LIQ', 'S_REGIME_M', 'S_THETA_CAL'],
-      emits: ['S_MOL_CUVE', 'S_DO_REEL'],
-      transform: "<code>m_cible_cuve(t) = C_cible(t) × V_liquide</code> via polymérisation aérobie (Prog 1-2) ou élongation C6 (Prog 3)."
-    },
-    {
-      id: 'B15', col: 4, title: 'Bilan Carbone 100% & Thermique', file: 'thermodynamics_flux.py', color: '#22c55e', layer: 'MATTER', scopeType: 'CARBON',
-      desc: "Vérifie à chaque cycle la conservation stricte de 100 % des atomes de carbone et le besoin de chauffe.",
-      consumes: ['S_MS_INIT', 'S_CACO3_T', 'S_MOL_CUVE', 'S_Q_CO2', 'S_U_THERM', 'S_T_CUVE'],
-      emits: ['S_C_BILAN', 'S_Q_CHAUFFE'],
-      transform: "<code>C_déchets + C_CaCO3 === C_GradeA + C_GradeB + C_GradeC + C_CO2 (100,0%)</code>."
-    },
-    {
-      id: 'B16', col: 4, title: 'Lyse Alcaline 70°C & Extraction', file: 'downstream_extraction.py', color: '#059669', layer: 'MATTER', scopeType: 'KINETICS',
-      desc: "À t ≥ 72h, ouvre les cellules au carbonate de sodium pour séparer la molécule pure A du liquide B.",
-      consumes: ['S_MOL_CUVE', 'S_V_LIQ', 'S_LYSE_REA'],
-      emits: ['S_MASSE_A', 'S_VOL_B'],
-      transform: "À <code>t ≥ 72h</code> : <code>m_GradeA = Rendement_centri × m_cible_cuve</code> et <code>V_GradeB = 0,78 × V_liquide</code>."
-    },
+    { id: 'B13', col: 4, title: 'Cinétique Acidogenèse', file: 'kinetics.py', color: '#059669', layer: 'MATTER', scopeType: 'KINETICS',
+      desc: "Digestion sans air transformant les sucres S_0 en acides gras volatils.",
+      consumes: ['S_GLUC_0', 'S_AZOTE_0', 'S_CN_RATIO', 'S_THETA_CAL'], emits: ['S_AGV_T', 'S_ODD_3HV'],
+      transform: "Intégration RK4 de Monod-Haldane freinée par les acides protonés HVFA." },
+    { id: 'B14', col: 4, title: 'Moteur 4 Programmes', file: 'multi_molecules.py', color: '#059669', layer: 'MATTER', scopeType: 'KINETICS',
+      desc: "Convertit les AGV en molécule cible (PHBV, R-3HB, huile C6 ou savon).",
+      consumes: ['S_AGV_T', 'S_ODD_3HV', 'S_V_LIQ', 'S_REGIME_M', 'S_THETA_CAL'], emits: ['S_MOL_CUVE', 'S_DO_REEL'],
+      transform: "<code>m_cible_cuve = C_cible(t) × V_liquide</code> sous carence azotée ou élongation." },
+    { id: 'B15', col: 4, title: 'Bilan Carbone & Therm.', file: 'thermodynamics_flux.py', color: '#16a34a', layer: 'MATTER', scopeType: 'CARBON',
+      desc: "Vérifie la conservation stricte de 100 % des atomes de carbone.",
+      consumes: ['S_MS_INIT', 'S_CACO3_T', 'S_MOL_CUVE', 'S_Q_CO2', 'S_U_THERM', 'S_T_CUVE'], emits: ['S_C_BILAN', 'S_Q_CHAUFFE'],
+      transform: "<code>C_entrant === C_GradeA + C_GradeB + C_GradeC + C_CO2 (100,0%)</code>." },
+    { id: 'B16', col: 4, title: 'Lyse 70°C & Extraction', file: 'downstream_extraction.py', color: '#047857', layer: 'MATTER', scopeType: 'KINETICS',
+      desc: "Ouvre les bactéries aux cristaux de soude à 72h pour isoler la poudre pure.",
+      consumes: ['S_MOL_CUVE', 'S_V_LIQ', 'S_LYSE_REA'], emits: ['S_MASSE_A', 'S_VOL_B'],
+      transform: "<code>m_GradeA = η_centri × m_cible_cuve</code> et <code>V_GradeB = 0,78 × V_liquide</code>." },
 
-    // --- COL 5 ---
-    {
-      id: 'B17', col: 5, title: 'Spectromètre OpenRAMAN 532nm', file: 'openraman.py', color: '#06b6d4', layer: 'VALUE', scopeType: 'RAMAN',
-      desc: "Mesure optique directe de la pureté et de la cristallinité sur la poudre extraite en fin de cycle.",
-      consumes: ['S_MASSE_A'],
-      emits: ['S_RAMAN_PUR'],
-      transform: "Déconvolution des bandes ester <code>1724 / 1740 cm⁻¹</code> ramenées au pic C-H <code>1453 cm⁻¹</code>."
-    },
-    {
-      id: 'B18', col: 5, title: 'Audit Ecocert & Passeport UE', file: 'ecocert_validator.py', color: '#6366f1', layer: 'VALUE', scopeType: 'RAMAN',
-      desc: "Génère le Passeport Numérique de Produit Européen (DPP) scellé par empreinte SHA-256.",
-      consumes: ['S_RAMAN_PUR', 'S_VOL_B', 'S_C_BILAN'],
-      emits: ['S_CERT_DPP'],
-      transform: "Vérifie les plafonds UE 2019/1009 et calcule <code>SHA256(Lot + Spectre + Bilan_C + Hash_précédent)</code>."
-    },
-    {
-      id: 'B19', col: 5, title: 'Valorisation Produit Grade A', file: 'Marché B2B IDF', color: '#10b981', layer: 'VALUE', scopeType: 'KINETICS',
-      desc: "Convertit les grammes certifiés de molécule Grade A en chiffre d'affaires selon le tarif B2B du programme.",
-      consumes: ['S_MASSE_A', 'S_CERT_DPP'],
-      emits: ['S_CA_A'],
-      transform: "<code>CA_GradeA(t) = (m_GradeA(t) / 1000) × Prix_kg_programme</code>."
-    },
-    {
-      id: 'B20', col: 5, title: 'Valorisation Co-produits B & C', file: 'Maraîchers & Pleurotes', color: '#84cc16', layer: 'VALUE', scopeType: 'CARBON',
-      desc: "Additionne la valeur du gâteau fibreux essoré à 36h (C) et de l'engrais peptidique issu à 72h (B).",
-      consumes: ['S_VOL_B', 'S_FIBRE_36H'],
-      emits: ['S_CA_BC'],
-      transform: "<code>CA_GradesBC(t) = V_GradeB(t) × Prix_L + m_gâteau_C(t) × Prix_kg</code>."
-    },
+    { id: 'B17', col: 5, title: 'Laser OpenRAMAN 532nm', file: 'openraman.py', color: '#0891b2', layer: 'VALUE', scopeType: 'RAMAN',
+      desc: "Vérifie optiquement en 30 s la pureté (> 95 %) de la poudre extraite.",
+      consumes: ['S_MASSE_A'], emits: ['S_RAMAN_PUR'],
+      transform: "Déconvolution spectrale des pics ester <code>1724 / 1740 cm⁻¹</code> sans fluorescence." },
+    { id: 'B18', col: 5, title: 'Ecocert & Passeport UE', file: 'ecocert_validator.py', color: '#4f46e5', layer: 'VALUE', scopeType: 'RAMAN',
+      desc: "Émet le Passeport Produit Européen scellé par empreinte SHA-256.",
+      consumes: ['S_RAMAN_PUR', 'S_VOL_B', 'S_C_BILAN'], emits: ['S_CERT_DPP'],
+      transform: "Audit normes bio UE 2019/1009 + hachage <code>SHA256</code> chaîné." },
+    { id: 'B19', col: 5, title: 'Vente Produit Grade A', file: 'Marché B2B IDF', color: '#059669', layer: 'VALUE', scopeType: 'KINETICS',
+      desc: "Chiffre d'affaires généré par l'ingrédient noble certifié.",
+      consumes: ['S_MASSE_A', 'S_CERT_DPP'], emits: ['S_CA_A'],
+      transform: "<code>CA_GradeA = (m_GradeA / 1000) × Tarif_kg_programme</code>." },
+    { id: 'B20', col: 5, title: 'Vente Co-produits B & C', file: 'Circuit Court', color: '#65a30d', layer: 'VALUE', scopeType: 'CARBON',
+      desc: "Revenu circulaire de l'engrais liquide B et du substrat pleurotes C.",
+      consumes: ['S_VOL_B', 'S_FIBRE_36H'], emits: ['S_CA_BC'],
+      transform: "<code>CA_GradesBC = V_GradeB × Prix_L + m_gâteau_C × Prix_kg</code>." },
 
-    // --- COL 6 ---
-    {
-      id: 'B21', col: 6, title: 'Arbitrage Flotte B2B Clamart', file: 'bioeconomy_os.py', color: '#8b5cf6', layer: 'VALUE', scopeType: 'EMERGENCE',
-      desc: "Compare la valeur créée au compostage classique et répartit une flotte de 6 tambours sur les flux locaux.",
-      consumes: ['EXT_B2B', 'S_CA_A', 'S_CA_BC'],
-      emits: ['S_GAIN_ARB'],
-      transform: "Optimisation linéaire par marge horaire (€/h) et calcul des kg de plastiques fossiles / palme substitués."
-    },
-    {
-      id: 'B22', col: 6, title: 'Bilan Net, Climat & Émergence', file: 'impact_metrics.py', color: '#ec4899', layer: 'VALUE', scopeType: 'EMERGENCE',
-      desc: "Calcule le résultat net exact du cycle (CA − OpEx) et l'autofinancement de 1 à 48 machines dans Clamart.",
-      consumes: ['S_CA_A', 'S_CA_BC', 'S_E_ELEC', 'S_Q_CHAUFFE', 'S_GAIN_ARB'],
-      emits: ['S_BILAN_NET'],
-      transform: "<code>Marge_Nette(t) = CA_GradeA(t) + CA_GradesBC(t) - OpEx(E_élec, eau, soude)</code> ; 65% réinvestis → +1 machine / 1 100 €."
-    }
+    { id: 'B21', col: 6, title: 'Arbitrage Flotte Clamart', file: 'bioeconomy_os.py', color: '#7c3aed', layer: 'VALUE', scopeType: 'EMERGENCE',
+      desc: "Alloue optimalement une flotte locale face au compostage classique.",
+      consumes: ['EXT_B2B', 'S_CA_A', 'S_CA_BC'], emits: ['S_GAIN_ARB'],
+      transform: "Classement par marge horaire (€/h) et bilan de substitution fossile." },
+    { id: 'B22', col: 6, title: 'Résultat Net & Émergence', file: 'impact_metrics.py', color: '#db2777', layer: 'VALUE', scopeType: 'EMERGENCE',
+      desc: "Bénéfice net exact du cycle et autofinancement de 1 à 48 machines.",
+      consumes: ['S_CA_A', 'S_CA_BC', 'S_E_ELEC', 'S_Q_CHAUFFE', 'S_GAIN_ARB'], emits: ['S_BILAN_NET'],
+      transform: "<code>Marge_Nette = CA_A + CA_BC - OpEx</code> ; 65% réinvestis → +1 machine / 1 100 €." }
   ];
 
-  // Automatically derive directed edges from `emits` -> `consumes` so topology is 100% mathematically consistent!
   let AUTO_EDGES = [];
   function computeAutoTopology() {
     const emitterOf = {};
-    NODES.forEach(n => n.emits.forEach(sigKey => { emitterOf[sigKey] = n.id; }));
-
+    NODES.forEach(n => n.emits.forEach(k => { emitterOf[k] = n.id; }));
     const pairMap = {};
-    NODES.forEach(targetNode => {
-      targetNode.consumes.forEach(sigKey => {
-        const srcId = emitterOf[sigKey];
-        if (!srcId || srcId === targetNode.id) return;
-        const key = `${srcId}->${targetNode.id}`;
+    NODES.forEach(dst => {
+      dst.consumes.forEach(k => {
+        const srcId = emitterOf[k];
+        if (!srcId || srcId === dst.id) return;
+        const key = `${srcId}->${dst.id}`;
         if (!pairMap[key]) {
-          const srcNode = NODES.find(x => x.id === srcId);
-          const isBackwards = srcNode.col > targetNode.col || (srcId === 'B12' && targetNode.col === 4);
+          const src = NODES.find(x => x.id === srcId);
           pairMap[key] = {
             from: srcId,
-            to: targetNode.id,
-            signals: [],
-            col: srcNode.color,
-            layer: targetNode.layer,
-            feedback: srcId === 'B11' ? 1 : (srcId === 'B12' ? 2 : (srcNode.col > targetNode.col ? 3 : 0))
+            to: dst.id,
+            col: src.color,
+            layer: dst.layer,
+            feedback: srcId === 'B11' ? 1 : (srcId === 'B12' ? 2 : (src.col > dst.col ? 3 : 0))
           };
         }
-        pairMap[key].signals.push(sigKey);
       });
     });
     AUTO_EDGES = Object.values(pairMap);
@@ -856,40 +829,38 @@
       const card = document.createElement('div');
       card.className = 'node-card';
       card.id = `card-${n.id}`;
-      card.onclick = () => { selectedNodeId = n.id; updateCardsAndWires(); };
+      card.onclick = () => {
+        selectedNodeId = n.id;
+        updateCardsAndWires();
+      };
+      card.onmouseenter = () => { hoveredNodeId = n.id; drawSvgWires(); };
+      card.onmouseleave = () => { hoveredNodeId = null; drawSvgWires(); };
 
-      const hasNodeInputs = n.consumes.some(k => !k.startsWith('EXT_'));
-      const hasNodeOutputs = AUTO_EDGES.some(e => e.from === n.id);
+      const hasIn = n.consumes.some(k => !k.startsWith('EXT_'));
+      const hasOut = AUTO_EDGES.some(e => e.from === n.id);
 
       card.innerHTML = `
-        ${hasNodeInputs ? '<span class="port-in"></span>' : ''}
-        ${hasNodeOutputs ? '<span class="port-out"></span>' : ''}
-        <div class="nc-top-bar" style="background:${n.color};"></div>
+        ${hasIn ? '<span class="port-in"></span>' : ''}
+        ${hasOut ? '<span class="port-out"></span>' : ''}
         <div class="nc-head">
-          <div>
-            <span class="nc-id-badge" style="background:${n.color}; color:#04131d;">${n.id}</span>
-            <span style="font-size:0.68rem; font-weight:700; color:#94a3b8;">${n.layer}</span>
-            <div class="nc-title">${n.title}</div>
+          <div class="nc-title-wrap">
+            <span class="nc-badge" style="background:${n.color};">${n.id}</span>
+            <span class="nc-title" title="${n.title}">${n.title}</span>
           </div>
           <span class="nc-file">${n.file}</span>
         </div>
-        <div class="nc-body">
-          <div class="sec-block s-desc">
-            <span class="sec-lbl">1. Description</span>
-            <div class="sec-txt">${n.desc}</div>
-          </div>
-          <div class="sec-block s-in">
-            <span class="sec-lbl">2. Inputs (Reçus à l'identique)</span>
-            <div class="sig-list" id="in-${n.id}"></div>
-          </div>
-          <div class="sec-block s-out">
-            <span class="sec-lbl">3. Outputs (Émis vers aval)</span>
-            <div class="sig-list" id="out-${n.id}"></div>
-          </div>
-          <div class="sec-block s-tf">
-            <span class="sec-lbl">4. Transformation (Inputs &rarr; Outputs)</span>
-            <div class="sec-txt">${n.transform}</div>
-          </div>
+        <div class="nc-desc">${n.desc}</div>
+        <div class="nc-io-section">
+          <span class="nc-sec-label lbl-in">2. Inputs</span>
+          <div id="in-${n.id}"></div>
+        </div>
+        <div class="nc-io-section">
+          <span class="nc-sec-label lbl-out">3. Outputs</span>
+          <div id="out-${n.id}"></div>
+        </div>
+        <div class="nc-tf">
+          <span class="nc-sec-label lbl-tf">4. Transformation</span>
+          ${n.transform}
         </div>
       `;
       colEl.appendChild(card);
@@ -909,38 +880,34 @@
     const pt = simData.trajectory[Math.min(idx, simData.trajectory.length - 1)];
     const BUS = buildCanonicalSignalBus(simData, pt);
 
-    // Map each signal key to all consumer block IDs for exact `-> [B9, B12]` tags!
-    const consumersOf = {};
-    NODES.forEach(n => {
-      n.consumes.forEach(k => {
-        if (!consumersOf[k]) consumersOf[k] = [];
-        consumersOf[k].push(n.id);
-      });
-    });
+    document.getElementById('hdr-net-eur').textContent = `+${simData.economics.net_margin_batch_eur.toFixed(2).replace('.', ',')} €`;
 
+    const consumersOf = {};
+    NODES.forEach(n => n.consumes.forEach(k => {
+      if (!consumersOf[k]) consumersOf[k] = [];
+      consumersOf[k].push(n.id);
+    }));
+
+    const focusId = hoveredNodeId || selectedNodeId;
     const upstreamIds = new Set();
     const downstreamIds = new Set();
     AUTO_EDGES.forEach(e => {
-      if (e.to === selectedNodeId) upstreamIds.add(e.from);
-      if (e.from === selectedNodeId) downstreamIds.add(e.to);
+      if (e.to === focusId) upstreamIds.add(e.from);
+      if (e.from === focusId) downstreamIds.add(e.to);
     });
 
     NODES.forEach(n => {
-      // Populate 2. INPUTS directly from BUS
-      const inHtml = n.consumes.map(k => {
+      document.getElementById(`in-${n.id}`).innerHTML = n.consumes.map(k => {
         const sig = BUS[k];
-        const tag = sig.from === 'EXT' ? 'Externe' : `&larr; ${sig.from}`;
-        return `<div class="sig-row"><span class="sig-origin">${tag}</span><span class="sig-sym">${sig.sym}</span><span class="sig-val-in">${sig.val}</span></div>`;
+        const tag = sig.from === 'EXT' ? 'Ext.' : `&larr; ${sig.from}`;
+        return `<div class="sig-row"><span class="sig-tag">${tag}</span><span class="sig-sym">${sig.sym}</span><span class="sig-v-in">${sig.val}</span></div>`;
       }).join('');
-      document.getElementById(`in-${n.id}`).innerHTML = inHtml;
 
-      // Populate 3. OUTPUTS directly from the EXACT SAME BUS object!
-      const outHtml = n.emits.map(k => {
+      document.getElementById(`out-${n.id}`).innerHTML = n.emits.map(k => {
         const sig = BUS[k];
-        const targets = consumersOf[k] ? `&rarr; ${consumersOf[k].join(',')}` : 'Sortie finale';
-        return `<div class="sig-row"><span class="sig-origin">${targets}</span><span class="sig-sym">${sig.sym}</span><span class="sig-val-out">${sig.val}</span></div>`;
+        const targets = consumersOf[k] ? `&rarr; ${consumersOf[k].join(',')}` : 'Final';
+        return `<div class="sig-row"><span class="sig-tag">${targets}</span><span class="sig-sym">${sig.sym}</span><span class="sig-v-out">${sig.val}</span></div>`;
       }).join('');
-      document.getElementById(`out-${n.id}`).innerHTML = outHtml;
 
       const card = document.getElementById(`card-${n.id}`);
       const layerOk = (activeLayer === 'ALL' || n.layer === activeLayer || n.id === selectedNodeId);
@@ -951,9 +918,12 @@
     });
 
     requestAnimationFrame(() => drawSvgWires());
-    refreshBottomDock(idx);
+    if (document.getElementById('analysis-drawer').classList.contains('open')) {
+      refreshBottomDock(idx);
+    }
   }
 
+  // Calm wires by default; ONLY animate & illuminate wires connected to the focused block!
   function drawSvgWires() {
     const board = document.getElementById('board-inner');
     const svg = document.getElementById('wires-svg');
@@ -963,13 +933,14 @@
     svg.setAttribute('height', bh);
     syncSizer();
 
+    const focusId = hoveredNodeId || selectedNodeId;
     const bRect = board.getBoundingClientRect();
     const rectMap = {};
     NODES.forEach(n => {
-      const cardEl = document.getElementById(`card-${n.id}`);
-      const cr = cardEl.getBoundingClientRect();
-      const pIn = cardEl.querySelector('.port-in');
-      const pOut = cardEl.querySelector('.port-out');
+      const el = document.getElementById(`card-${n.id}`);
+      const cr = el.getBoundingClientRect();
+      const pIn = el.querySelector('.port-in');
+      const pOut = el.querySelector('.port-out');
       const inR = pIn ? pIn.getBoundingClientRect() : null;
       const outR = pOut ? pOut.getBoundingClientRect() : null;
       rectMap[n.id] = {
@@ -984,56 +955,71 @@
       };
     });
 
-    let pathsHtml = '';
+    let paths = '';
     AUTO_EDGES.forEach(e => {
       const r1 = rectMap[e.from], r2 = rectMap[e.to];
       if (!r1 || !r2) return;
 
       const layerOk = (activeLayer === 'ALL' || e.layer === activeLayer);
-      const isDirect = (e.from === selectedNodeId || e.to === selectedNodeId);
-      const crisisBoost = (e.feedback === 1 && crisisData);
-      const calBoost = (e.feedback === 2 && calData);
+      const isUp = (e.to === focusId);
+      const isDown = (e.from === focusId);
+      const isFocused = isUp || isDown;
+      const crisisOn = (e.feedback === 1 && crisisData);
+      const calOn = (e.feedback === 2 && calData);
 
-      let d = '';
       const srcCol = NODES.find(x => x.id === e.from).col;
       const dstCol = NODES.find(x => x.id === e.to).col;
+      let d = '';
       if (srcCol === dstCol) {
-        // Clean right-gutter arc between stacked blocks of the same column (never crosses card text!)
-        const x1 = r1.outX, y1 = r1.outY;
-        const x2 = r2.outX, y2 = r2.outY;
-        const bulge = 26 + Math.min(22, Math.abs(y2 - y1) * 0.06);
-        d = `M ${x1} ${y1} C ${x1 + bulge} ${y1}, ${x2 + bulge} ${y2}, ${x2} ${y2}`;
+        const bulge = 28 + Math.min(20, Math.abs(r2.outY - r1.outY) * 0.05);
+        d = `M ${r1.outX} ${r1.outY} C ${r1.outX + bulge} ${r1.outY}, ${r2.outX + bulge} ${r2.outY}, ${r2.outX} ${r2.outY}`;
       } else if (e.feedback === 1 || e.feedback === 3) {
         const x1 = r1.x + r1.w * 0.45, y1 = r1.y + r1.h;
         const x2 = r2.x + r2.w * 0.55, y2 = r2.y + r2.h;
-        const yBus = e.feedback === 1 ? bh - 54 : Math.min(bh - 28, Math.max(y1, y2) + 38);
+        const yBus = e.feedback === 1 ? bh - 36 : Math.min(bh - 20, Math.max(y1, y2) + 36);
         d = `M ${x1} ${y1} C ${x1} ${yBus}, ${x2} ${yBus}, ${x2} ${y2}`;
       } else {
-        const x1 = r1.outX, y1 = r1.outY;
-        const x2 = r2.inX, y2 = r2.inY;
-        const dx = Math.max(28, Math.abs(x2 - x1) * 0.5);
-        d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+        const dx = Math.max(30, Math.abs(r2.inX - r1.outX) * 0.5);
+        d = `M ${r1.outX} ${r1.outY} C ${r1.outX + dx} ${r1.outY}, ${r2.inX - dx} ${r2.inY}, ${r2.inX} ${r2.inY}`;
       }
 
-      const opacity = !layerOk ? 0.07 : (isDirect || crisisBoost || calBoost ? 0.96 : 0.34);
-      const stroke = crisisBoost ? '#fbbf24' : (calBoost ? '#c084fc' : (isDirect ? e.col : '#475569'));
-      const width = (crisisBoost || calBoost) ? 3.2 : (isDirect ? 2.6 : 1.4);
-      const dash = e.feedback ? 'stroke-dasharray="6 4"' : '';
+      if (!layerOk) {
+        paths += `<path d="${d}" fill="none" stroke="#334155" stroke-width="1" stroke-opacity="0.06" />`;
+        return;
+      }
 
-      pathsHtml += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-opacity="${opacity}" ${dash} />`;
-      if (layerOk && (isDirect || crisisBoost || calBoost || !e.feedback)) {
-        const cls = (crisisBoost || calBoost) ? 'wire-flow fast' : 'wire-flow';
-        pathsHtml += `<path d="${d}" fill="none" stroke="${crisisBoost ? '#fde047' : e.col}" stroke-width="${width + 1}" stroke-opacity="${isDirect || crisisBoost ? 0.95 : 0.55}" class="${cls}" />`;
+      if (isFocused || crisisOn || calOn) {
+        const glowCol = crisisOn ? '#f59e0b' : (calOn ? '#a855f7' : (isUp ? '#38bdf8' : '#10b981'));
+        paths += `<path d="${d}" fill="none" stroke="${glowCol}" stroke-width="2.2" stroke-opacity="0.55" />`;
+        paths += `<path d="${d}" fill="none" stroke="${glowCol}" stroke-width="2.6" stroke-opacity="1" class="wire-active-flow" />`;
+      } else {
+        // Serene, non-distracting static background curve
+        paths += `<path d="${d}" fill="none" stroke="#64748b" stroke-width="1.2" stroke-opacity="0.20" />`;
       }
     });
-    svg.innerHTML = pathsHtml;
+
+    svg.innerHTML = paths;
   }
 
-  // ==================== CONTROLS & OSCILLOSCOPE ====================
+  // ==================== UI POPOVERS, DRAG-TO-PAN & CONTROLS ====================
+  function toggleSettings() {
+    const p = document.getElementById('settings-popover');
+    p.classList.toggle('open');
+    document.getElementById('btn-toggle-settings').classList.toggle('open', p.classList.contains('open'));
+  }
+
+  function toggleDrawer() {
+    const d = document.getElementById('analysis-drawer');
+    d.classList.toggle('open');
+    document.getElementById('btn-toggle-scope').classList.toggle('open', d.classList.contains('open'));
+    if (d.classList.contains('open') && simData) {
+      refreshBottomDock(parseInt(document.getElementById('t-scrub').value));
+    }
+  }
+
   function setZoom(z) {
-    currentZoom = Math.max(0.5, Math.min(1.15, parseFloat(z)));
+    currentZoom = Math.max(0.48, Math.min(1.15, Math.round(z * 100) / 100));
     document.getElementById('board-inner').style.transform = `scale(${currentZoom})`;
-    document.getElementById('zoom-slider').value = Math.round(currentZoom * 100);
     document.getElementById('zoom-lbl').textContent = Math.round(currentZoom * 100) + '%';
     syncSizer();
     requestAnimationFrame(() => { if (simData) drawSvgWires(); });
@@ -1041,7 +1027,7 @@
 
   function setLayerFilter(layer, btnEl) {
     activeLayer = layer;
-    document.querySelectorAll('#layer-pills button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#layer-pills .fp-btn').forEach(b => b.classList.remove('active'));
     btnEl.classList.add('active');
     updateCardsAndWires();
   }
@@ -1063,16 +1049,16 @@
     document.getElementById('v-waste').textContent = parseFloat(document.getElementById('p-waste').value).toFixed(1).replace('.', ',') + ' kg';
     document.getElementById('v-brown').textContent = document.getElementById('p-brown').value + ' %';
     document.getElementById('v-coffee').textContent = document.getElementById('p-coffee').value + ' %';
-    document.getElementById('v-ec0').textContent = parseFloat(document.getElementById('p-ec0').value).toFixed(1).replace('.', ',') + ' mS';
+    document.getElementById('v-ec0').textContent = parseFloat(document.getElementById('p-ec0').value).toFixed(1).replace('.', ',') + ' mS/cm';
     document.getElementById('v-caco3').textContent = document.getElementById('p-caco3').value + ' g';
     document.getElementById('v-amb').textContent = document.getElementById('p-amb').value + ' °C';
-
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(reloadAllData, 90);
+    debounceTimer = setTimeout(reloadAllData, 80);
   }
 
   async function reloadAllData() {
-    const wasAtEnd = parseInt(document.getElementById('t-scrub').value) >= parseInt(document.getElementById('t-scrub').max) - 1;
+    const sc = document.getElementById('t-scrub');
+    const wasAtEnd = parseInt(sc.value) >= parseInt(sc.max) - 1;
     const payload = getSimPayload();
     const [simRes, arbRes, emRes] = await Promise.all([
       fetch('/api/twin/simulate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }),
@@ -1088,14 +1074,8 @@
     });
     coaData = await coaRes.json();
 
-    const sc = document.getElementById('t-scrub');
     sc.max = simData.trajectory.length - 1;
     if (wasAtEnd) sc.value = sc.max;
-
-    document.getElementById('chip-carbon').textContent = `Carbone : ${simData.carbon_balance.mass_balance_closure_pct.toFixed(1)} %`;
-    document.getElementById('chip-model').textContent = simData.is_calibrated ? 'Modèle : Auto-Calibré Clamart' : 'Modèle : Constantes Théoriques';
-    document.getElementById('chip-model').className = simData.is_calibrated ? 'chip' : 'chip amber';
-
     onTimeScrub();
   }
 
@@ -1115,7 +1095,7 @@
 
   async function triggerLiveCalibration() {
     const btn = document.getElementById('btn-autocal');
-    btn.disabled = true; btn.textContent = 'Apprentissage...';
+    btn.disabled = true; btn.textContent = 'Calcul...';
     const wRes = await fetch('/api/twin/wetlab_stream', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(getSimPayload())
     });
@@ -1124,7 +1104,7 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ batch_id: wet.batch_id })
     });
     calData = await cRes.json();
-    btn.disabled = false; btn.textContent = '✓ Calibré sur Lot Réel';
+    btn.disabled = false; btn.textContent = '✓ Calibré';
     selectedNodeId = 'B12';
     await reloadAllData();
   }
@@ -1132,7 +1112,7 @@
   async function resetCalibration() {
     await fetch('/api/twin/reset_calibration', { method: 'POST', body: '{}' });
     calData = null;
-    document.getElementById('btn-autocal').textContent = '🔬 Auto-Calibrer sur Lot Réel';
+    document.getElementById('btn-autocal').textContent = 'Auto-Calibrer IA';
     await reloadAllData();
   }
 
@@ -1155,12 +1135,10 @@
     if (!simData) return;
     const idx = parseInt(document.getElementById('t-scrub').value);
     const pt = simData.trajectory[Math.min(idx, simData.trajectory.length - 1)];
-    const maxT = simData.trajectory[simData.trajectory.length - 1].t;
-    document.getElementById('lbl-clock').textContent = `t = ${pt.t.toFixed(1).replace('.', ',')} h / ${maxT.toFixed(1).replace('.', ',')} h`;
+    document.getElementById('lbl-clock').textContent = `${pt.t.toFixed(1).replace('.', ',')} h`;
 
     const pIdx = pt.t < 2 ? 0 : (pt.t < 36 ? 1 : (pt.t < 37 ? 2 : (pt.t < 72 ? 3 : 4)));
-    document.querySelectorAll('#phase-btns .phase-mini').forEach((b, i) => b.classList.toggle('active', i === pIdx));
-
+    document.querySelectorAll('.step-chip').forEach((b, i) => b.classList.toggle('active', i === pIdx));
     updateCardsAndWires();
   }
 
@@ -1168,10 +1146,10 @@
     const btn = document.getElementById('btn-play');
     if (playInterval) {
       clearInterval(playInterval); playInterval = null;
-      btn.innerHTML = '&#9654; Lecture 0h&rarr;73h';
+      btn.innerHTML = '&#9654;';
       return;
     }
-    btn.innerHTML = '&#9208; Pause';
+    btn.innerHTML = '&#9208;';
     const sc = document.getElementById('t-scrub');
     if (parseInt(sc.value) >= parseInt(sc.max)) sc.value = 0;
     playInterval = setInterval(() => {
@@ -1179,26 +1157,26 @@
       if (v >= parseInt(sc.max)) {
         sc.value = sc.max; onTimeScrub();
         clearInterval(playInterval); playInterval = null;
-        btn.innerHTML = '&#9654; Rejouer 0h&rarr;73h';
+        btn.innerHTML = '&#9654;';
         return;
       }
       sc.value = v; onTimeScrub();
-    }, 70);
+    }, 65);
   }
 
   function refreshBottomDock(activeIdx) {
     const node = NODES.find(n => n.id === selectedNodeId) || NODES[13];
-    document.getElementById('scope-eyebrow').textContent = `OSCILLOSCOPE CONTEXTUEL — [${node.id}] ${node.title.toUpperCase()} (${node.file})`;
+    document.getElementById('scope-eyebrow').textContent = `[${node.id}] ${node.title} (${node.file})`;
     drawContextualScope(node, activeIdx);
 
     const p = simData.products, ec = simData.economics, cb = simData.carbon_balance;
     document.getElementById('sum-prog-name').textContent = `${simData.program.code} — ${p.grade_a_label}`;
     document.getElementById('sum-kpi-tbody').innerHTML = `
-      <tr><td>[B19] CA Grade A (${p.grade_a_mass_g} g @ ${p.grade_a_purity_pct}%)</td><td style="color:#34d399;">+${p.grade_a_value_eur.toFixed(2)} €</td></tr>
-      <tr><td>[B20] CA Grades B (${p.grade_b_biostimulant_l}L) &amp; C (${p.grade_c_substrate_kg}kg)</td><td style="color:#38bdf8;">+${p.secondary_co_products_eur.toFixed(2)} €</td></tr>
-      <tr><td>[B8/B4] Frais OpEx (${ec.energy_kwh} kWh + eau + soude)</td><td style="color:#fda4af;">-${ec.opex_batch_eur.toFixed(2)} €</td></tr>
-      <tr><td><strong>[B22] Marge Nette Exacte (CA_A + CA_BC &minus; OpEx)</strong></td><td style="color:#34d399;">+${ec.net_margin_batch_eur.toFixed(2)} €</td></tr>
-      <tr><td>[B15] Fermeture Carbone &amp; Climat ISO-14040</td><td style="color:#c084fc;">${cb.mass_balance_closure_pct.toFixed(1)}% | -${simData.lca.total_co2_eq_avoided_kg} kg CO2e</td></tr>
+      <tr><td>[B19] Produit Grade A (${p.grade_a_mass_g} g)</td><td style="color:#34d399;">+${p.grade_a_value_eur.toFixed(2)} €</td></tr>
+      <tr><td>[B20] Co-produits B (${p.grade_b_biostimulant_l}L) &amp; C (${p.grade_c_substrate_kg}kg)</td><td style="color:#38bdf8;">+${p.secondary_co_products_eur.toFixed(2)} €</td></tr>
+      <tr><td>[B8] Frais OpEx (${ec.energy_kwh} kWh + eau + soude)</td><td style="color:#fda4af;">-${ec.opex_batch_eur.toFixed(2)} €</td></tr>
+      <tr><td><strong>[B22] Marge Nette Exacte du Cycle</strong></td><td style="color:#34d399;">+${ec.net_margin_batch_eur.toFixed(2)} €</td></tr>
+      <tr><td>[B15] Bilan Carbone &amp; Climat ISO-14040</td><td>${cb.mass_balance_closure_pct.toFixed(1)}% | -${simData.lca.total_co2_eq_avoided_kg} kg CO2e</td></tr>
     `;
   }
 
@@ -1208,138 +1186,75 @@
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
     const traj = simData.trajectory;
-
     const setHdr = (title, items) => {
       document.getElementById('scope-title').textContent = title;
-      document.getElementById('scope-legend').innerHTML = items.map(it => `<span style="color:${it.c}; font-weight:700;">&#9644; ${it.l}</span>`).join('');
+      document.getElementById('scope-legend').innerHTML = items.map(it => `<span style="color:${it.c}; font-weight:600;">&#9644; ${it.l}</span>`).join('');
     };
 
     if (node.scopeType === 'RAMAN' && coaData) {
-      setHdr('Spectre OpenRAMAN 532 nm (800 – 1850 cm⁻¹)', [{ l: 'Raman Net', c: '#10b981' }, { l: '1724 C=O', c: '#f59e0b' }]);
-      plotXYSeries(ctx, W, H, coaData.spectrum_plot.wavenumbers_cm1, [{ y: coaData.spectrum_plot.intensity_clean, c: '#10b981', w: 2.2 }], 'cm⁻¹', null, [
-        { x: 1453, l: '1453 C-H', c: '#a855f7' }, { x: 1655, l: '1655 Amide', c: '#f43f5e' }, { x: 1724, l: '1724 Pur', c: '#f59e0b' }
-      ]);
-      return;
-    }
-    if (node.scopeType === 'NMPC' && crisisData) {
-      setHdr(`Résilience Autopilote NMPC — ${crisisData.meta.title_fr}`, [{ l: 'Avec NMPC', c: '#10b981' }, { l: 'Sans NMPC', c: '#f43f5e' }]);
-      plotXYSeries(ctx, W, H, crisisData.nmpc_trajectory.map(p => p.t), [
-        { y: crisisData.nmpc_trajectory.map(p => p.pha_g_l), c: '#10b981', w: 2.6 },
-        { y: crisisData.open_loop_trajectory.map(p => p.pha_g_l), c: '#f43f5e', w: 2, dash: true }
-      ], 'h', traj[activeIdx]?.t);
-      return;
-    }
-    if (node.scopeType === 'CALIBRATION' && calData) {
-      setHdr('Identification Nelder-Mead : Sondes ESP32 vs Modèle Recalé', [{ l: 'Calibré', c: '#10b981' }, { l: 'ESP32', c: '#38bdf8' }]);
-      plotXYSeries(ctx, W, H, calData.calibrated_twin.trajectory.map(p => p.t), [
-        { y: calData.uncalibrated_twin.trajectory.map(p => p.delta_ec_ms), c: '#64748b', w: 1.8, dash: true },
-        { y: calData.calibrated_twin.trajectory.map(p => p.delta_ec_ms), c: '#10b981', w: 2.6 },
-        { y: calData.esp32_telemetry.map(p => p.delta_ec_ms_cm), x: calData.esp32_telemetry.map(p => p.t_h), c: '#38bdf8', dots: true }
-      ], 'h', traj[activeIdx]?.t);
-      return;
-    }
-    if (node.scopeType === 'EMERGENCE' && emData) {
-      setHdr('Émergence Autofinancée sur Clamart (M+1 → M+36)', [{ l: 'Tambours Actifs', c: '#10b981' }, { l: 'Gain IA (%)', c: '#f59e0b' }]);
-      plotXYSeries(ctx, W, H, emData.timeline.map(p => p.month), [
-        { y: emData.timeline.map(p => p.active_drums), c: '#10b981', w: 2.6 },
-        { y: emData.timeline.map(p => p.federated_efficiency_boost_pct), c: '#f59e0b', w: 2 }
-      ], 'M+');
+      setHdr('Spectre OpenRAMAN 532 nm', [{ l: 'Raman Net', c: '#10b981' }, { l: '1724 C=O', c: '#f59e0b' }]);
+      plotXYSeries(ctx, W, H, coaData.spectrum_plot.wavenumbers_cm1, [{ y: coaData.spectrum_plot.intensity_clean, c: '#10b981', w: 2.2 }], 'cm⁻¹');
       return;
     }
     if (node.scopeType === 'CARBON') {
-      setHdr('Comptabilité Atomique Exacte du Carbone (100,0 % Conservés)', [{ l: 'A', c: '#10b981' }, { l: 'B', c: '#06b6d4' }, { l: 'C', c: '#84cc16' }, { l: 'CO2', c: '#64748b' }]);
-      const cb = simData.carbon_balance;
-      const items = [
-        { l: 'Grade A (Molécule)', v: cb.c_out_grade_a_molecule_g, c: '#10b981' },
-        { l: 'Grade B (Peptides)', v: cb.c_out_grade_b_biostimulant_g, c: '#06b6d4' },
-        { l: 'Grade C (Pleurotes)', v: cb.c_out_grade_c_myco_substrate_g, c: '#84cc16' },
-        { l: 'CO2 Biogénique', v: cb.c_out_biogenic_co2_g, c: '#64748b' }
-      ];
-      const tot = Math.max(1, cb.total_carbon_input_g);
-      ctx.font = 'bold 11px Inter, Segoe UI, sans-serif';
-      items.forEach((it, idx) => {
-        const y = 18 + idx * 37, bw = ((W - 200) * it.v) / tot;
-        ctx.fillStyle = '#cbd5e1'; ctx.fillText(it.l, 12, y + 15);
-        ctx.fillStyle = '#162033'; ctx.fillRect(145, y, W - 180, 22);
-        ctx.fillStyle = it.c; ctx.fillRect(145, y, bw, 22);
-        ctx.fillStyle = '#ffffff'; ctx.fillText(`${it.v} g C (${((it.v / tot) * 100).toFixed(1)}%)`, 154, y + 15);
+      setHdr('Répartition des Atomes de Carbone (100,0 %)', [{ l: 'A', c: '#10b981' }, { l: 'B', c: '#06b6d4' }, { l: 'C', c: '#84cc16' }]);
+      const cb = simData.carbon_balance, tot = Math.max(1, cb.total_carbon_input_g);
+      [
+        { l: 'Grade A', v: cb.c_out_grade_a_molecule_g, c: '#10b981' },
+        { l: 'Grade B', v: cb.c_out_grade_b_biostimulant_g, c: '#06b6d4' },
+        { l: 'Grade C', v: cb.c_out_grade_c_myco_substrate_g, c: '#84cc16' },
+        { l: 'CO2 gaz', v: cb.c_out_biogenic_co2_g, c: '#64748b' }
+      ].forEach((it, i) => {
+        const y = 16 + i * 35, bw = ((W - 180) * it.v) / tot;
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px Inter, sans-serif'; ctx.fillText(it.l, 12, y + 15);
+        ctx.fillStyle = '#151e30'; ctx.fillRect(95, y, W - 120, 20);
+        ctx.fillStyle = it.c; ctx.fillRect(95, y, bw, 20);
+        ctx.fillStyle = '#fff'; ctx.fillText(`${it.v} g C`, 102, y + 14);
       });
       return;
     }
     if (node.scopeType === 'STOICH') {
-      setHdr('Signaux Loi Produit : ΔEC(t), Débit CO2 & Oxygène DO', [{ l: 'ΔEC × 3', c: '#22d3ee' }, { l: 'DO (mg/L)', c: '#10b981' }, { l: 'CO2 / 6', c: '#fb7185' }]);
+      setHdr('Signaux Loi Produit (ΔEC & Oxygène DO)', [{ l: 'ΔEC × 3', c: '#38bdf8' }, { l: 'DO (mg/L)', c: '#10b981' }]);
       plotXYSeries(ctx, W, H, traj.map(p => p.t), [
-        { y: traj.map(p => p.delta_ec_ms * 3.0), c: '#22d3ee', w: 2.4 },
-        { y: traj.map(p => p.do_mg_l), c: '#10b981', w: 2.0 },
-        { y: traj.map(p => p.co2_ml_min / 6.0), c: '#fb7185', w: 1.6 }
+        { y: traj.map(p => p.delta_ec_ms * 3.0), c: '#38bdf8', w: 2.2 },
+        { y: traj.map(p => p.do_mg_l), c: '#10b981', w: 2.0 }
       ], 'h', traj[activeIdx]?.t);
       return;
     }
-    if (node.scopeType === 'SENSORS' || node.scopeType === 'EKF') {
-      setHdr('Télémétrie Sondes & Filtre de Kalman (EKF vs Réel)', [{ l: 'AGV Réel', c: '#06b6d4' }, { l: 'Estim. EKF', c: '#a855f7' }, { l: 'pH', c: '#fde047' }]);
-      plotXYSeries(ctx, W, H, traj.map(p => p.t), [
-        { y: traj.map(p => p.vfa), c: '#06b6d4', w: 2.4 },
-        { y: traj.map(p => p.ekf_vfa), c: '#a855f7', w: 2.0, dash: true },
-        { y: traj.map(p => p.ph), c: '#fde047', w: 1.8 }
-      ], 'h', traj[activeIdx]?.t);
-      return;
-    }
-
-    setHdr('Cinétique Biochimique Complète (0h → 73h)', [{ l: 'Sucres (g/L)', c: '#f59e0b' }, { l: 'AGV (g/L)', c: '#38bdf8' }, { l: 'Molécule Cible (g/L)', c: '#10b981' }]);
+    setHdr('Cinétique Complète (0h → 73h)', [{ l: 'Sucres', c: '#f59e0b' }, { l: 'AGV', c: '#38bdf8' }, { l: 'Cible Grade A', c: '#10b981' }]);
     plotXYSeries(ctx, W, H, traj.map(p => p.t), [
-      { y: traj.map(p => p.carb), c: '#f59e0b', w: 2.0 },
-      { y: traj.map(p => p.vfa), c: '#38bdf8', w: 2.0 },
-      { y: traj.map(p => p.target_mol_g_l), c: '#10b981', w: 2.8 }
+      { y: traj.map(p => p.carb), c: '#f59e0b', w: 1.8 },
+      { y: traj.map(p => p.vfa), c: '#38bdf8', w: 1.8 },
+      { y: traj.map(p => p.target_mol_g_l), c: '#10b981', w: 2.6 }
     ], 'h', traj[activeIdx]?.t);
   }
 
-  function plotXYSeries(ctx, W, H, xs, series, unitX, cursorX = null, vMarks = []) {
-    const pad = { l: 40, r: 16, t: 16, b: 22 };
+  function plotXYSeries(ctx, W, H, xs, series, unitX, cursorX = null) {
+    const pad = { l: 38, r: 14, t: 14, b: 20 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
     const minX = xs[0] || 0, maxX = xs[xs.length - 1] || 1;
     let maxY = 5.0;
     series.forEach(s => s.y.forEach(v => { if (v > maxY) maxY = v; }));
-    maxY *= 1.14;
+    maxY *= 1.12;
 
-    ctx.strokeStyle = '#162033'; ctx.fillStyle = '#64748b'; ctx.font = '10px Inter, Segoe UI, sans-serif';
+    ctx.strokeStyle = 'rgba(148,163,184,0.1)'; ctx.fillStyle = '#64748b'; ctx.font = '10px Inter, sans-serif';
     for (let i = 0; i <= 3; i++) {
       const y = pad.t + ph - (i / 3) * ph;
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
-      ctx.fillText(((i / 3) * maxY).toFixed(1), 4, y + 3);
+      ctx.fillText(((i / 3) * maxY).toFixed(0), 6, y + 3);
     }
-    for (let i = 0; i <= 4; i++) {
-      const xv = minX + (i / 4) * (maxX - minX);
-      const x = pad.l + (i / 4) * pw;
-      ctx.fillText(unitX === 'M+' ? `M+${Math.round(xv)}` : `${Math.round(xv)}${unitX}`, x - 12, H - 5);
-    }
-    vMarks.forEach(m => {
-      const x = pad.l + ((m.x - minX) / (maxX - minX)) * pw;
-      ctx.save(); ctx.strokeStyle = m.c; ctx.setLineDash([3, 3]);
-      ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ph); ctx.stroke();
-      ctx.fillStyle = m.c; ctx.fillText(m.l, x - 24, pad.t + 10); ctx.restore();
-    });
     series.forEach(s => {
-      ctx.save(); ctx.strokeStyle = s.c; ctx.fillStyle = s.c; ctx.lineWidth = s.w || 2;
-      if (s.dash) ctx.setLineDash([5, 4]);
-      if (s.dots) {
-        for (let i = 0; i < s.y.length; i++) {
-          const xv = s.x ? s.x[i] : xs[i];
-          ctx.beginPath(); ctx.arc(pad.l + ((xv - minX) / (maxX - minX)) * pw, pad.t + ph - (s.y[i] / maxY) * ph, 2.5, 0, Math.PI * 2); ctx.fill();
-        }
-      } else {
-        ctx.beginPath();
-        for (let i = 0; i < s.y.length; i++) {
-          const xv = s.x ? s.x[i] : xs[i];
-          const x = pad.l + ((xv - minX) / (maxX - minX)) * pw, y = pad.t + ph - (s.y[i] / maxY) * ph;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+      ctx.strokeStyle = s.c; ctx.lineWidth = s.w || 2; ctx.beginPath();
+      for (let i = 0; i < s.y.length; i++) {
+        const x = pad.l + ((xs[i] - minX) / (maxX - minX)) * pw;
+        const y = pad.t + ph - (s.y[i] / maxY) * ph;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
-      ctx.restore();
+      ctx.stroke();
     });
     if (cursorX !== null && cursorX !== undefined) {
       const cx = pad.l + ((cursorX - minX) / (maxX - minX)) * pw;
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke(); ctx.setLineDash([]);
     }
   }
@@ -1349,13 +1264,31 @@
     const blob = new Blob([JSON.stringify({ simulation: simData, certificate_dpp: coaData, arbitrage_clamart: arbData }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `Analyse_Concordante_Clamart_${simData.batch_id}.json`;
+    a.download = `Graphe_Clamart_${simData.batch_id}.json`;
     a.click();
+  }
+
+  // Grab-to-pan on empty canvas space
+  function enableDragToPan() {
+    const vp = document.getElementById('board-viewport');
+    let isDown = false, startX = 0, startY = 0, scL = 0, scT = 0;
+    vp.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.node-card')) return;
+      isDown = true; vp.classList.add('dragging');
+      startX = e.pageX; startY = e.pageY; scL = vp.scrollLeft; scT = vp.scrollTop;
+    });
+    window.addEventListener('mouseup', () => { isDown = false; vp.classList.remove('dragging'); });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      vp.scrollLeft = scL - (e.pageX - startX);
+      vp.scrollTop = scT - (e.pageY - startY);
+    });
   }
 
   window.addEventListener('resize', () => { if (simData) drawSvgWires(); });
   window.addEventListener('DOMContentLoaded', () => {
     buildInitialCards();
+    enableDragToPan();
     reloadAllData();
   });
 </script>
